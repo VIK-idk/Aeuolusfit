@@ -50,10 +50,6 @@ public class OnboardingActivity extends AppCompatActivity {
     private double latitud = 39.4699; // Coordenadas por defecto (Valencia)
     private double longitud = -0.3763;
 
-    // Control de flujo: ¿Es el titular en su primera apertura o un nuevo familiar desde FamiliaFragment?
-    private boolean esNuevoFamiliar = false;
-    private String nombreFamiliar = "";
-
     private FirebaseFirestore db;
     private FirebaseUser user;
 
@@ -79,15 +75,22 @@ public class OnboardingActivity extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
         user = FirebaseAuth.getInstance().getCurrentUser();
 
-        // Leer si viene de FamiliaFragment para añadir un familiar secundario
-        Bundle extras = getIntent().getExtras();
-        if (extras != null) {
-            esNuevoFamiliar = extras.getBoolean("esNuevoFamiliar", false);
-            nombreFamiliar = extras.getString("nombreFamiliar", "");
-        }
-
         inicializarVistas();
         configurarEventos();
+        boolean repetir=getIntent().getBooleanExtra("repetir",false);
+        if (repetir && user!=null) {
+            btnFinalizarOnboarding.setEnabled(false);
+            db.collection("usuarios").document(user.getUid()).get().addOnSuccessListener(this,d->{
+                etEdadOnboarding.setText(java.util.Objects.toString(d.get("edad"),""));
+                etLocalidadOnboarding.setText(d.getString("localidad"));
+                seleccionarSensacion(!"Suele tener calor".equals(d.getString("sensacionTermica")));
+                seleccionarTipoUso(!"familiar".equals(d.getString("tipoUsoArmario")));
+                if (d.getDouble("latitud")!=null) latitud=d.getDouble("latitud");
+                if (d.getDouble("longitud")!=null) longitud=d.getDouble("longitud");
+                btnFinalizarOnboarding.setEnabled(true);
+            }).addOnFailureListener(this,e->finish());
+        }
+        guia(0);
     }
 
     private void inicializarVistas() {
@@ -106,13 +109,23 @@ public class OnboardingActivity extends AppCompatActivity {
         rbUsoFamiliar = findViewById(R.id.rbUsoFamiliar);
         btnFinalizarOnboarding = findViewById(R.id.btnFinalizarOnboarding);
 
-        // Adaptar textos si es un familiar secundario o el dueño de la cuenta
-        if (esNuevoFamiliar) {
-            tvTituloBienvenida.setText("Configurar perfil de " + nombreFamiliar);
-            btnFinalizarOnboarding.setText("Guardar perfil familiar  ✓");
-        } else if (user != null && user.getDisplayName() != null && !user.getDisplayName().isEmpty()) {
+        if (user != null && user.getDisplayName() != null && !user.getDisplayName().isEmpty()) {
             tvTituloBienvenida.setText("¡Hola, " + user.getDisplayName().split(" ")[0] + "!");
         }
+    }
+
+    private void guia(int paso) {
+        String[] titulos={"Tu armario, de un vistazo","Tu temperatura ideal","Avisos a tu medida"};
+        String[] info={
+                "En Hoy verás el clima y el conjunto sugerido. Armario muestra cuándo se recibió cada lectura.",
+                "En Familia crea un perfil para cada persona. Si sientes frío, baja los grados. El botón B del M5Stack cambia entre los perfiles en rotación.",
+                "Recibe avisos de puerta abierta, conexión, humedad, lluvia y tu conjunto diario. Puedes elegirlos en Cuenta y ajustes."};
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle((paso+1)+" / 3   ·   "+titulos[paso]).setMessage(info[paso])
+                .setNegativeButton("Saltar",null)
+                .setPositiveButton(paso==2 ? "Configurar mi cuenta" : "Siguiente",(d,i)->{
+                    if (paso<2) guia(paso+1);
+                }).show();
     }
 
     private void configurarEventos() {
@@ -258,28 +271,7 @@ public class OnboardingActivity extends AppCompatActivity {
 
         btnFinalizarOnboarding.setEnabled(false);
 
-        if (esNuevoFamiliar) {
-            // Caso 1: Creación de un familiar secundario desde FamiliaFragment
-            String idFamiliar = String.valueOf(System.currentTimeMillis());
-            String nombreFinal = (nombreFamiliar != null && !nombreFamiliar.isEmpty()) ? nombreFamiliar : "Familiar";
-
-            Familiar nuevo = new Familiar(idFamiliar, nombreFinal, "Familiar", "#D9E2D5", false, edad, sensacionSeleccionada);
-            nuevo.setTipoUso(tipoUsoSeleccionado);
-            nuevo.setHistorialMemoriaIA(new ArrayList<>());
-
-            db.collection("usuarios").document(user.getUid())
-                    .collection("familiares").document(idFamiliar)
-                    .set(nuevo)
-                    .addOnSuccessListener(aVoid -> {
-                        Toast.makeText(this, "Perfil de " + nuevo.getNombre() + " creado con éxito", Toast.LENGTH_SHORT).show();
-                        finish(); // Regresa a FamiliaFragment
-                    })
-                    .addOnFailureListener(e -> {
-                        btnFinalizarOnboarding.setEnabled(true);
-                        Toast.makeText(this, "Error al guardar familiar: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                    });
-        } else {
-            // Caso 2: Onboarding inicial del titular de la cuenta
+        {
             Map<String, Object> datos = new HashMap<>();
             datos.put("edad", edad);
             datos.put("sensacionTermica", sensacionSeleccionada);
@@ -288,7 +280,6 @@ public class OnboardingActivity extends AppCompatActivity {
             datos.put("longitud", longitud);
             datos.put("tipoUsoArmario", tipoUsoSeleccionado);
             datos.put("onboardingCompletado", true);
-            datos.put("historialMemoriaIA", new ArrayList<String>());
 
             final String locFinal = localidad;
             db.collection("usuarios").document(user.getUid())
@@ -299,8 +290,11 @@ public class OnboardingActivity extends AppCompatActivity {
                             ((Aplicacion) getApplication()).consultarMeteorologiaGlobal(latitud, longitud, locFinal);
                         }
 
+                        if (getIntent().getBooleanExtra("repetir",false)) { finish(); return; }
                         // Pasar a MainActivity y limpiar la pila de actividades
                         Intent intent = new Intent(OnboardingActivity.this, MainActivity.class);
+                        intent.putExtra("primerPerfil", true);
+                        intent.putExtra("ajuste",sensacionSeleccionada.contains("frío") ? -3.0 : 3.0);
                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         startActivity(intent);
                         finish();

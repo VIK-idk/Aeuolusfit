@@ -67,7 +67,12 @@ public class Familiar {
     public String getUltimaDescripcionConjunto() { return ultimaDescripcionConjunto; }
     public void setUltimaDescripcionConjunto(String ultimaDescripcionConjunto) { this.ultimaDescripcionConjunto = ultimaDescripcionConjunto; }
 
+    double ajuste;
+    String avatar = "";
+    boolean rotacion = true;
+
     public String getInicial() {
+        if (!avatar.isEmpty()) return avatar;
         if (nombre != null && !nombre.trim().isEmpty()) {
             return String.valueOf(nombre.trim().charAt(0)).toUpperCase();
         }

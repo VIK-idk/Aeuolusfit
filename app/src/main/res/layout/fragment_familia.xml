@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="16dp"
-        android:text="Gestiona quién comparte el armario inteligente."
+        android:text="Toca un perfil para ajustar su temperatura o cambiar la rotación."
         android:textSize="14sp"
         android:textColor="#686D65"/>
 
@@ -35,7 +35,7 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_marginTop="16dp"
-        android:text="+ Añadir miembro a la familia"
+        android:text="+ Crear perfil"
         android:textAllCaps="false"
         android:textSize="16sp"
         app:cornerRadius="14dp"

@@ -19,9 +19,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class FamiliaFragment extends Fragment {
 
+    private com.google.firebase.firestore.ListenerRegistration registro;
     private RecyclerView rvFamilia;
     private AdaptadorFamiliaLista adaptadorFamilia;
     private final List<Familiar> listaFamiliares = new ArrayList<>();
@@ -43,22 +45,24 @@ public class FamiliaFragment extends Fragment {
             rvFamilia.setLayoutManager(new LinearLayoutManager(getContext()));
 
             adaptadorFamilia = new AdaptadorFamiliaLista(listaFamiliares);
-
-            // 🔴 Aquí capturamos el clic y lanzamos EditarPerfilActivity con sus datos
             adaptadorFamilia.setOnItemClickListener(familiar -> {
                 Intent intent = new Intent(getContext(), EditarPerfilActivity.class);
-                intent.putExtra("id", familiar.getId()); // Ej: "perfil_1"
-                intent.putExtra("nombre", familiar.getNombre()); // Ej: "Lucía (Friolera)"
+                intent.putExtra("id", familiar.getId());
+                intent.putExtra("nombre", familiar.getNombre());
 
                 double ajusteVal = mapaAjustesPerfiles.containsKey(familiar.getId()) ? mapaAjustesPerfiles.get(familiar.getId()) : 0.0;
-                intent.putExtra("ajuste", ajusteVal); // Pasa el valor numérico (-5, +5, etc.)
+                intent.putExtra("ajuste", ajusteVal);
 
+                intent.putExtra("avatar", familiar.avatar);
+                intent.putExtra("rotacion", familiar.rotacion);
                 startActivity(intent);
             });
 
             rvFamilia.setAdapter(adaptadorFamilia);
         }
 
+        v.findViewById(R.id.btnAnadirFamiliar).setOnClickListener(x ->
+                startActivity(new Intent(requireContext(), EditarPerfilActivity.class)));
         cargarPerfilesEnFamilia();
 
         return v;
@@ -68,7 +72,7 @@ public class FamiliaFragment extends Fragment {
         if (currentUser == null) return;
         String uid = currentUser.getUid();
 
-        db.collection("usuarios").document(uid)
+        registro = db.collection("usuarios").document(uid)
                 .collection("configuracion").document("perfiles")
                 .addSnapshotListener((docPerfiles, error) -> {
                     if (docPerfiles == null || !docPerfiles.exists()) return;
@@ -76,8 +80,7 @@ public class FamiliaFragment extends Fragment {
                     listaFamiliares.clear();
                     mapaAjustesPerfiles.clear();
 
-                    for (int i = 1; i <= 4; i++) {
-                        String key = "perfil_" + i;
+                    for (String key : DatosInicialesFirestore.ids(docPerfiles)) {
                         if (docPerfiles.contains(key)) {
                             Map<String, Object> data = (Map<String, Object>) docPerfiles.get(key);
                             if (data != null) {
@@ -88,7 +91,9 @@ public class FamiliaFragment extends Fragment {
 
                                 Familiar f = new Familiar();
                                 f.setId(key);
-                                f.setNombre(nombre != null ? nombre : "Perfil " + i);
+                                f.avatar = Objects.toString(data.get("avatar"), "");
+                                f.rotacion = !Boolean.FALSE.equals(data.get("rotacion"));
+                                f.setNombre(nombre != null ? nombre : "Perfil");
                                 f.setSensacionTermica("Ajuste térmico: " + ajuste + "°C");
                                 f.setColorHex("#4F6342");
 
@@ -101,5 +106,10 @@ public class FamiliaFragment extends Fragment {
                         adaptadorFamilia.notifyDataSetChanged();
                     }
                 });
+    }
+
+    @Override public void onDestroyView() {
+        if (registro != null) registro.remove();
+        super.onDestroyView();
     }
 }

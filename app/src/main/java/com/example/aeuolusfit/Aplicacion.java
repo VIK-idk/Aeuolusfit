@@ -30,7 +30,7 @@ public class Aplicacion extends Application {
     private String consejoLluvia = "Revisando previsión...";
     private boolean esLecturaHardware = false;
 
-    private final List<OnClimaChangeListener> listeners = new ArrayList<>();
+    private final List<OnClimaChangeListener> listeners = new java.util.concurrent.CopyOnWriteArrayList<>();
 
     @Override
     public void onCreate() {

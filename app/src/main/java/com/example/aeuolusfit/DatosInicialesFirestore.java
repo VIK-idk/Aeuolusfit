@@ -1,52 +1,51 @@
 package com.example.aeuolusfit;
 
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.SetOptions;
-import java.util.HashMap;
-import java.util.Map;
+import com.google.firebase.firestore.*;
+import java.util.*;
 
-public class DatosInicialesFirestore {
+final class DatosInicialesFirestore {
+    static CollectionReference config(String uid) {
+        return FirebaseFirestore.getInstance().collection("usuarios").document(uid).collection("configuracion");
+    }
 
-    public static void cargarDatosCompletos(android.content.Context context) {
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
-        com.google.firebase.auth.FirebaseUser user = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+    static List<String> ids(DocumentSnapshot doc) {
+        List<String> ids = new ArrayList<>();
+        if (doc.exists()) for (String id : doc.getData().keySet()) {
+            if (id.matches("perfil_[A-Za-z0-9_-]+") && doc.get(id) instanceof Map) ids.add(id);
+        }
+        Collections.sort(ids);
+        return ids;
+    }
 
-        if (user == null) return;
+    // Solo retirar las plantillas intactas. Conservar perfiles personalizados y su historial.
+    static void migrar(String uid) {
+        DocumentReference ref = config(uid).document("perfiles");
+        DocumentReference estado = config(uid).document("estado_actual");
+        String[] originales = {"Lucía (Friolera)", "Pablo (Caluroso)", "Emma (Ext. Friolera)", "Carlos (Ext. Caluroso)"};
+        double[] grados = {-5,5,-10,10};
+        FirebaseFirestore.getInstance().runTransaction(tx -> {
+            DocumentSnapshot doc = tx.get(ref);
+            if (doc.contains("versionPerfiles")) return null;
+            String activo = tx.get(estado).getString("perfilActivo");
+            List<String> claves = ids(doc);
+            Map<String,Object> cambios = new HashMap<>();
+            cambios.put("versionPerfiles", 2);
+            for (int i=0; i<4; i++) {
+                String id = "perfil_" + (i+1);
+                if (claves.contains(id) && originales[i].equals(doc.getString(id+".nombre"))
+                        && Double.valueOf(grados[i]).equals(doc.getDouble(id+".ajuste"))
+                        && ((Map<?,?>)doc.get(id)).size()==2) {
+                    cambios.put(id, FieldValue.delete());
+                    claves.remove(id);
+                }
+            }
+            tx.set(ref, cambios, SetOptions.merge());
+            if (!claves.contains(activo)) activar(tx, estado, claves.isEmpty() ? "" : claves.get(0));
+            return null;
+        }).addOnFailureListener(e -> android.util.Log.w("Perfiles","Migración pendiente",e));
+    }
 
-        // Definimos los 4 perfiles térmicos oficiales
-        Map<String, Object> perfiles = new HashMap<>();
-
-        Map<String, Object> p1 = new HashMap<>();
-        p1.put("nombre", "Lucía (Friolera)");
-        p1.put("ajuste", -5.0);
-        perfiles.put("perfil_1", p1);
-
-        Map<String, Object> p2 = new HashMap<>();
-        p2.put("nombre", "Pablo (Caluroso)");
-        p2.put("ajuste", 5.0);
-        perfiles.put("perfil_2", p2);
-
-        Map<String, Object> p3 = new HashMap<>();
-        p3.put("nombre", "Emma (Ext. Friolera)");
-        p3.put("ajuste", -10.0);
-        perfiles.put("perfil_3", p3);
-
-        Map<String, Object> p4 = new HashMap<>();
-        p4.put("nombre", "Carlos (Ext. Caluroso)");
-        p4.put("ajuste", 10.0);
-        perfiles.put("perfil_4", p4);
-
-        // Guardar los perfiles limpios en Firestore
-        db.collection("usuarios").document(user.getUid())
-                .collection("configuracion").document("perfiles")
-                .set(perfiles);
-
-        // Inicializar el estado actual por defecto en perfil_1
-        Map<String, Object> estadoActual = new HashMap<>();
-        estadoActual.put("perfilActivo", "perfil_1");
-
-        db.collection("usuarios").document(user.getUid())
-                .collection("configuracion").document("estado_actual")
-                .set(estadoActual, SetOptions.merge());
+    static void activar(Transaction tx, DocumentReference estado, String id) {
+        tx.set(estado, Collections.singletonMap("perfilActivo", id), SetOptions.merge());
     }
 }

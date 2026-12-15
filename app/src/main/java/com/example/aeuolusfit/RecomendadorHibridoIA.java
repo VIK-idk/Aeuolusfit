@@ -40,14 +40,8 @@ public class RecomendadorHibridoIA {
     // =========================================================================
     public static void obtenerRecomendacion(Familiar familiar, Aplicacion app, List<Prenda> prendas, OnResultadoRecomendacion callback) {
 
-        // Primero consultamos el ajuste térmico personalizado del perfil en Firestore
-        obtenerAjusteTermicoPerfil(familiar, ajusteTermico -> {
-
-            if (familiar.getUltimoTituloConjunto() != null && !familiar.getUltimoTituloConjunto().isEmpty()) {
-                callback.onRecomendacionLista(familiar.getUltimoTituloConjunto(), familiar.getUltimaDescripcionConjunto(), true);
-            }
-
-            new Thread(() -> {
+        double ajusteTermico=familiar.ajuste;
+        new Thread(() -> {
                 boolean exitoIA = false;
                 String tituloFinal = "";
                 String descFinal = "";
@@ -120,38 +114,7 @@ public class RecomendadorHibridoIA {
                 guardarMemoriaFamiliar(familiar, tituloFinal, descFinal);
 
                 callback.onRecomendacionLista(tituloFinal, descFinal, exitoIA);
-            }).start();
-        });
-    }
-
-    // Método auxiliar para leer el ajuste térmico de Firestore de cada perfil
-    private static void obtenerAjusteTermicoPerfil(Familiar familiar, OnAjusteLoadedListener listener) {
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null) {
-            listener.onAjusteLoaded(0.0);
-            return;
-        }
-
-        FirebaseFirestore.getInstance().collection("usuarios").document(user.getUid())
-                .collection("configuracion").document("perfiles")
-                .get()
-                .addOnSuccessListener(documentSnapshot -> {
-                    if (documentSnapshot.exists()) {
-                        // Buscamos el perfil según el ID o nombre (ej: "perfil_1", "perfil_2", etc.)
-                        Map<String, Object> perfilData = (Map<String, Object>) documentSnapshot.get(familiar.getId());
-                        if (perfilData != null && perfilData.containsKey("ajuste")) {
-                            double ajuste = ((Number) perfilData.get("ajuste")).doubleValue();
-                            listener.onAjusteLoaded(ajuste);
-                            return;
-                        }
-                    }
-                    listener.onAjusteLoaded(0.0); // Valor por defecto si no lo encuentra
-                })
-                .addOnFailureListener(e -> listener.onAjusteLoaded(0.0));
-    }
-
-    public interface OnAjusteLoadedListener {
-        void onAjusteLoaded(double ajuste);
+        }).start();
     }
 
     private static String[] calcularRecomendacionLocalConAjuste(double temperaturaAjustada, Familiar familiar, Aplicacion app) {
@@ -186,32 +149,13 @@ public class RecomendadorHibridoIA {
     public static void registrarFeedbackYAdaptarAjuste(Familiar familiar, boolean pasoFrio) {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) return;
-
-        FirebaseFirestore.getInstance().collection("usuarios").document(user.getUid())
-                .collection("configuracion").document("perfiles")
-                .get()
-                .addOnSuccessListener(documentSnapshot -> {
-                    if (documentSnapshot.exists()) {
-                        Map<String, Object> perfilData = (Map<String, Object>) documentSnapshot.get(familiar.getId());
-                        if (perfilData != null && perfilData.containsKey("ajuste")) {
-                            double ajusteActual = ((Number) perfilData.get("ajuste")).doubleValue();
-
-                            // Si pasó frío, restamos 1.0 grado (haciéndolo más friolero/sensible). Si pasó calor, sumamos 1.0
-                            if (pasoFrio) {
-                                ajusteActual -= 1.0;
-                            } else {
-                                ajusteActual += 1.0;
-                            }
-
-                            perfilData.put("ajuste", ajusteActual);
-
-                            // Guardamos el nuevo ajuste aprendido en Firestore
-                            FirebaseFirestore.getInstance().collection("usuarios").document(user.getUid())
-                                    .collection("configuracion").document("perfiles")
-                                    .update(familiar.getId(), perfilData);
-                        }
-                    }
-                });
+        var ref = DatosInicialesFirestore.config(user.getUid()).document("perfiles");
+        FirebaseFirestore.getInstance().runTransaction(tx -> {
+            String campo = familiar.getId() + ".ajuste";
+            Double valor = tx.get(ref).getDouble(campo);
+            if (valor != null) tx.update(ref, campo, Math.max(-10, Math.min(10, valor + (pasoFrio ? -1 : 1))));
+            return null;
+        });
     }
 
     private static void guardarMemoriaFamiliar(Familiar f, String titulo, String desc) {

@@ -35,6 +35,7 @@ android {
 
 dependencies {
     implementation(libs.appcompat)
+    implementation("com.google.firebase:firebase-messaging")
     implementation(libs.material)
     implementation(libs.activity)
     implementation(libs.constraintlayout)

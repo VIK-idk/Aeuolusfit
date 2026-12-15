@@ -57,7 +57,7 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
     private Aplicacion appGlobal;
 
     private Familiar familiarSeleccionado = null;
-    private boolean actualizandoDesdeRemoto = false;
+    private String ultimaConsulta;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -100,19 +100,20 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
         });
 
         MaterialCardView cardAlerta = v.findViewById(R.id.cardAlertaLluvia);
-        cardAlerta.setOnClickListener(view -> {
-            if (getActivity() instanceof MainActivity) {
-                ((MainActivity) getActivity()).lanzarNotificacionClimatica(
-                        "Alerta Climática AeolusFit",
-                        tvAlertaTexto.getText().toString());
-                Toast.makeText(getContext(), "Aviso enviado al centro de notificaciones", Toast.LENGTH_SHORT).show();
-            }
-        });
+        cardAlerta.setOnClickListener(view -> new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                .setTitle("Previsión de lluvia").setMessage(tvAlertaTexto.getText())
+                .setPositiveButton("Cerrar",null).show());
 
         MaterialButton btnVerConjunto = v.findViewById(R.id.btnVerConjunto);
         btnVerConjunto.setOnClickListener(view -> {
-            ViewPager2 vp = requireActivity().findViewById(R.id.viewpager);
-            vp.setCurrentItem(2, true);
+            if (familiarSeleccionado==null) {
+                ((ViewPager2)requireActivity().findViewById(R.id.viewpager)).setCurrentItem(1,true);
+                return;
+            }
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle(tvTituloConjunto.getText()).setMessage(tvDescripcionConjunto.getText()+"\n\n"+
+                            familiarSeleccionado.getSensacionTermica()+"\n"+tvEstadoSensores.getText())
+                    .setPositiveButton("Cerrar",null).show();
         });
 
         fabFeedbackIA.setOnClickListener(view -> mostrarDialogoFeedback());
@@ -122,6 +123,10 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
 
     private void mostrarDialogoFeedback() {
         if (familiarSeleccionado == null) return;
+        if (!vigente) {
+            Toast.makeText(requireContext(),"Espera una lectura reciente para consultar el conjunto.",Toast.LENGTH_SHORT).show();
+            return;
+        }
 
         Dialog dialog = new Dialog(requireContext());
         dialog.setContentView(R.layout.dialog_chat_ia);
@@ -151,7 +156,7 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
                     .collection("familiares").document(familiarSeleccionado.getId())
                     .collection("mensajesChat")
                     .orderBy("timestamp", Query.Direction.ASCENDING)
-                    .limit(20)
+                    .limitToLast(20)
                     .get()
                     .addOnSuccessListener(snapshots -> {
                         if (snapshots != null && !snapshots.isEmpty()) {
@@ -180,6 +185,10 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
         dialog.findViewById(R.id.btnCerrarChat).setOnClickListener(x -> dialog.dismiss());
 
         btnEnviar.setOnClickListener(v -> {
+            if (!Lectura.reciente(System.currentTimeMillis(),climaMs)) {
+                dialog.dismiss();
+                return;
+            }
             String texto = etInput.getText().toString().trim();
             if (texto.isEmpty()) return;
 
@@ -215,6 +224,7 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
     public void onResume() {
         super.onResume();
         appGlobal.registrarListener(this);
+        actualizar.run();
         onClimaActualizado();
     }
 
@@ -222,6 +232,7 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
     public void onPause() {
         super.onPause();
         appGlobal.desregistrarListener(this);
+        reloj.removeCallbacks(actualizar);
     }
 
     @Override
@@ -243,7 +254,7 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
                 tvHumedadHoy.setText("💧 Humedad: — %");
             }
 
-            tvUbicacionClima.setText(appGlobal.getCiudadActual() + " · Ahora");
+            pintarEstado();
             tvEstadoClima.setText(appGlobal.getEstadoCielo());
 
             if (appGlobal.getMaxTemp() != 0 || appGlobal.getMinTemp() != 0) {
@@ -258,40 +269,57 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
         });
     }
 
+    private long climaMs, armarioMs;
+    private String puerta = "Armario";
+    private boolean hayClima, vigente;
+    private int peticion;
+    private final List<com.google.firebase.firestore.ListenerRegistration> registros = new ArrayList<>();
+    private final android.os.Handler reloj = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable actualizar = new Runnable() {
+        public void run() {
+            pintarEstado();
+            reloj.postDelayed(this,10000);
+        }
+    };
+
+    private void pintarEstado() {
+        long ahora=System.currentTimeMillis();
+        boolean anterior=vigente;
+        vigente=hayClima && Lectura.reciente(ahora,climaMs);
+        String clima=hayClima ? Lectura.estado(ahora,climaMs) : "Sin lecturas";
+        tvEstadoSensores.setText("Clima · "+clima+"\n"+puerta+" · "+Lectura.estado(ahora,armarioMs));
+        tvEstadoSensores.setTextColor(vigente && Lectura.reciente(ahora,armarioMs) ? 0xff416342 : 0xff94461b);
+        tvUbicacionClima.setText(hayClima ? "M001 · "+clima : "Previsión exterior");
+        if (anterior!=vigente && familiarSeleccionado!=null) solicitarRecomendacion(familiarSeleccionado);
+    }
+
     private void escucharModuloIoTFibestore() {
-        if (currentUser == null) return;
+        if (currentUser==null) return;
+        registros.add(db.collection("dispositivos_iot").document("M001")
+                .addSnapshotListener((doc,e)-> {
+                    if (doc==null || getView()==null) return;
+                    Double temp=doc.getDouble("temperatura"), hum=doc.getDouble("humedad");
+                    Long c=doc.getLong("climaMs"), a=doc.getLong("armarioMs");
+                    armarioMs=a==null ? 0 : a;
+                    puerta=doc.getBoolean("puertaAbierta")==null ? "Armario" :
+                            Boolean.TRUE.equals(doc.getBoolean("puertaAbierta")) ? "Puerta abierta" : "Puerta cerrada";
+                    if (Boolean.TRUE.equals(doc.getBoolean("presencia"))) puerta+=" · Presencia";
+                    boolean cambio=!hayClima || !java.util.Objects.equals(temp,appGlobal.getTemperaturaActual())
+                            || !java.util.Objects.equals(hum,appGlobal.getHumedadActual());
+                    hayClima=temp!=null && hum!=null;
+                    climaMs=c==null ? 0 : c;
+                    if (hayClima && cambio) appGlobal.actualizarDesdeHardware(temp,hum);
+                    pintarEstado();
+                }));
+    }
 
-        db.collection("dispositivos_iot").document("M001")
-                .addSnapshotListener((doc, e) -> {
-                    if (e != null) return;
-
-                    if (doc != null && doc.exists()) {
-                        Double temp = doc.getDouble("temperatura");
-                        Double hum = doc.getDouble("humedad");
-                        Boolean conectado = doc.getBoolean("conectado");
-                        Boolean puertaAbierta = doc.getBoolean("puertaAbierta");
-                        Boolean presencia = doc.getBoolean("presencia");
-
-                        if (Boolean.TRUE.equals(conectado) && temp != null && hum != null) {
-                            if (appGlobal != null) {
-                                appGlobal.actualizarDesdeHardware(temp, hum);
-                            }
-                        }
-
-                        if (getActivity() != null) {
-                            getActivity().runOnUiThread(() -> {
-                                if (tvEstadoSensores != null) {
-                                    if (Boolean.TRUE.equals(puertaAbierta)) {
-                                        tvEstadoSensores.setText("Armario ABIERTO" + (Boolean.TRUE.equals(presencia) ? " · Usuario detectado" : ""));
-                                    } else {
-                                        String horaActual = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(new java.util.Date());
-                                        tvEstadoSensores.setText("Sensores sincronizados a las " + horaActual);
-                                    }
-                                }
-                            });
-                        }
-                    }
-                });
+    @Override public void onDestroyView() {
+        for (var reg : registros) reg.remove();
+        registros.clear();
+        reloj.removeCallbacks(actualizar);
+        peticion++;
+        ultimaConsulta=null;
+        super.onDestroyView();
     }
 
     private void configurarSaludoYHora() {
@@ -300,8 +328,7 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
         else if (hora >= 14 && hora < 21) tvSaludo.setText("¡Buenas tardes!");
         else tvSaludo.setText("¡Buenas noches!");
 
-        String horaActual = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date());
-        tvEstadoSensores.setText("Sensores sincronizados a las " + horaActual);
+        tvEstadoSensores.setText("Esperando lecturas…");
     }
 
     private void configurarRecyclerViewPerfiles() {
@@ -318,6 +345,7 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
 
     private void seleccionarPerfilActivo(Familiar familiar, boolean origenApp) {
         familiarSeleccionado = familiar;
+        activo = familiar.getId();
         tvParaUsuario.setText("• Para " + familiar.getNombre());
         fabFeedbackIA.setText("¿Cómo se sintió " + familiar.getNombre() + "?");
 
@@ -326,7 +354,7 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
         }
         adaptadorPerfiles.notifyDataSetChanged();
 
-        if (origenApp && currentUser != null && !actualizandoDesdeRemoto) {
+        if (origenApp && currentUser != null) {
             Map<String, Object> update = new HashMap<>();
             update.put("perfilActivo", familiar.getId());
 
@@ -338,77 +366,72 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
         solicitarRecomendacion(familiar);
     }
 
+    private String activo;
     private void cargarPerfilesTermicosOficiales() {
-        if (currentUser == null) return;
-        String uid = currentUser.getUid();
+        if (currentUser==null) return;
+        var config=DatosInicialesFirestore.config(currentUser.getUid());
+        registros.add(config.document("perfiles").addSnapshotListener((doc,error)-> {
+            if (doc==null) return;
+            listaPerfiles.clear();
+            for (String id : DatosInicialesFirestore.ids(doc)) {
+                Familiar f=new Familiar();
+                f.setId(id);
+                f.setNombre(java.util.Objects.toString(doc.getString(id+".nombre"),"Perfil"));
+                f.avatar=java.util.Objects.toString(doc.getString(id+".avatar"),"");
+                f.setColorHex("#4F6342");
+                Double ajuste=doc.getDouble(id+".ajuste");
+                f.ajuste=ajuste==null ? 0 : ajuste;
+                f.setSensacionTermica("Ajuste térmico: "+f.ajuste+" °C");
+                listaPerfiles.add(f);
+            }
+            adaptadorPerfiles.notifyDataSetChanged();
+            mostrarActivo();
+        }));
+        registros.add(config.document("estado_actual").addSnapshotListener((doc,error)-> {
+            if (doc==null) return;
+            activo=doc.getString("perfilActivo");
+            mostrarActivo();
+        }));
+    }
 
-        db.collection("usuarios").document(uid)
-                .collection("configuracion").document("perfiles")
-                .addSnapshotListener((docPerfiles, error) -> {
-                    if (docPerfiles == null || !docPerfiles.exists()) return;
-
-                    List<Familiar> perfilesNuevos = new ArrayList<>();
-
-                    for (int i = 1; i <= 4; i++) {
-                        String key = "perfil_" + i;
-                        if (docPerfiles.contains(key)) {
-                            Map<String, Object> data = (Map<String, Object>) docPerfiles.get(key);
-                            if (data != null) {
-                                String nombre = (String) data.get("nombre");
-                                double ajuste = data.containsKey("ajuste") ? ((Number) data.get("ajuste")).doubleValue() : 0.0;
-
-                                Familiar f = new Familiar();
-                                f.setId(key);
-                                f.setNombre(nombre != null ? nombre : "Perfil " + i);
-                                f.setSensacionTermica("Ajuste térmico: " + ajuste + "°C");
-                                f.setColorHex("#4F6342");
-                                f.setSeleccionado(i == 1);
-                                perfilesNuevos.add(f);
-                            }
-                        }
-                    }
-
-                    if (!perfilesNuevos.isEmpty()) {
-                        listaPerfiles.clear();
-                        listaPerfiles.addAll(perfilesNuevos);
-                        adaptadorPerfiles.notifyDataSetChanged();
-
-                        if (familiarSeleccionado == null) {
-                            seleccionarPerfilActivo(listaPerfiles.get(0), false);
-                        }
-                    }
-                });
-
-        db.collection("usuarios").document(uid)
-                .collection("configuracion").document("estado_actual")
-                .addSnapshotListener((docEstado, err) -> {
-                    if (docEstado != null && docEstado.exists()) {
-                        String idActivo = docEstado.getString("perfilActivo");
-                        if (idActivo != null) {
-                            for (Familiar f : listaPerfiles) {
-                                if (f.getId().equals(idActivo)) {
-                                    if (familiarSeleccionado == null || !familiarSeleccionado.getId().equals(idActivo)) {
-                                        actualizandoDesdeRemoto = true;
-                                        seleccionarPerfilActivo(f, false);
-                                        actualizandoDesdeRemoto = false;
-                                    }
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                });
+    private void mostrarActivo() {
+        if (listaPerfiles.isEmpty()) {
+            familiarSeleccionado=null;
+            ultimaConsulta=null;
+            peticion++;
+            tvParaUsuario.setText("Tu armario");
+            tvTituloConjunto.setText("Crea tu primer perfil");
+            tvDescripcionConjunto.setText("En Familia puedes elegir un avatar y ajustar cómo sientes la temperatura.");
+            fabFeedbackIA.setVisibility(View.GONE);
+            return;
+        }
+        fabFeedbackIA.setVisibility(View.VISIBLE);
+        Familiar elegido=listaPerfiles.get(0);
+        for (Familiar f:listaPerfiles) if (f.getId().equals(activo)) elegido=f;
+        if (familiarSeleccionado!=elegido) seleccionarPerfilActivo(elegido,false);
     }
 
     private void solicitarRecomendacion(Familiar familiar) {
-        if (familiar.getUltimoTituloConjunto() != null && !familiar.getUltimoTituloConjunto().isEmpty()) {
-            tvTituloConjunto.setText(familiar.getUltimoTituloConjunto());
-            tvDescripcionConjunto.setText(familiar.getUltimaDescripcionConjunto());
-        }
 
-        RecomendadorHibridoIA.obtenerRecomendacion(familiar, appGlobal, listaPrendas, (titulo, descripcion, esDesdeIA) -> {
+        if (!hayClima || !Lectura.reciente(System.currentTimeMillis(),climaMs)) {
+            peticion++;
+            ultimaConsulta=null;
+            tvTituloConjunto.setText("Esperando datos recientes");
+            tvDescripcionConjunto.setText("El conjunto se actualizará cuando llegue una nueva lectura de temperatura y humedad.");
+            return;
+        }
+        String clave=familiar.getId()+"|"+familiar.getNombre()+"|"+familiar.ajuste+"|"+
+                Math.round(appGlobal.getTemperaturaActual())+"|"+Math.round(appGlobal.getHumedadActual())+
+                "|"+appGlobal.getProbLluviaTarde()+"|"+listaPrendas.size();
+        if (clave.equals(ultimaConsulta)) return;
+        ultimaConsulta=clave;
+        int turno=++peticion;
+        tvTituloConjunto.setText("Preparando tu conjunto…");
+        tvDescripcionConjunto.setText(familiar.getSensacionTermica());
+        RecomendadorHibridoIA.obtenerRecomendacion(familiar, appGlobal, new ArrayList<>(listaPrendas), (titulo, descripcion, esDesdeIA) -> {
             if (getActivity() != null) {
                 getActivity().runOnUiThread(() -> {
+                    if (turno!=peticion || getView()==null || !Lectura.reciente(System.currentTimeMillis(),climaMs)) return;
                     tvTituloConjunto.setText(titulo);
                     tvDescripcionConjunto.setText(descripcion);
                 });
@@ -418,7 +441,7 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
 
     private void escucharPrendasReales() {
         if (currentUser == null) return;
-        db.collection("prendas")
+        registros.add(db.collection("prendas")
                 .whereEqualTo("uidUsuario", currentUser.getUid())
                 .addSnapshotListener((snapshots, error) -> {
                     listaPrendas.clear();
@@ -437,6 +460,6 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
                             solicitarRecomendacion(familiarSeleccionado);
                         }
                     }
-                });
+                }));
     }
 }

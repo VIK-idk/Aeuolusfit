@@ -1,7 +1,5 @@
 package com.example.aeuolusfit;
 
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -12,7 +10,6 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
@@ -39,14 +36,11 @@ public class MainActivity extends AppCompatActivity {
     };
 
     // Notificaciones
-    private NotificationManager notificationManager;
-    static final String CANAL_ID = "canal_aeolusfit";
-    static final int NOTIFICACION_LLUVIA_ID = 1;
     private final ActivityResultLauncher<String[]> requestPermissionsLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), permissions -> {
                 Boolean notif = permissions.getOrDefault(android.Manifest.permission.POST_NOTIFICATIONS, false);
                 if (Boolean.FALSE.equals(notif)) {
-                    Toast.makeText(this, "Sin notificaciones no recibirás avisos de lluvia", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Sin notificaciones no recibirás avisos de tu armario", Toast.LENGTH_SHORT).show();
                 }
             });
 
@@ -63,8 +57,8 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        // Carga y inicialización de los 4 perfiles limpios en Firestore al arrancar
-        DatosInicialesFirestore.cargarDatosCompletos(this);
+        DatosInicialesFirestore.migrar(currentUser.getUid());
+        Avisos.registrar(this);
 
         // Configurar Pestañas con ViewPager2
         ViewPager2 viewPager = findViewById(R.id.viewpager);
@@ -84,8 +78,32 @@ public class MainActivity extends AppCompatActivity {
             });
         }
 
-        crearCanalNotificaciones();
-        solicitarPermisosNecesarios();
+
+        if (getIntent().getBooleanExtra("primerPerfil",false)) {
+            getIntent().removeExtra("primerPerfil");
+            viewPager.setCurrentItem(1,false);
+            primerPerfil.launch(new Intent(this,EditarPerfilActivity.class)
+                    .putExtra("ajuste",getIntent().getDoubleExtra("ajuste",0))
+                    .putExtra("nombre",currentUser.getDisplayName()));
+        } else solicitarPermisosNecesarios();
+    }
+
+    private final ActivityResultLauncher<Intent> primerPerfil=registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),result->solicitarPermisosNecesarios());
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (auth==null || auth.getUid()==null) return;
+        android.widget.ImageView foto=findViewById(R.id.fotoCabecera);
+        String mini=getSharedPreferences("miniaturas",MODE_PRIVATE).getString(auth.getUid(),null);
+        if (mini!=null) {
+            byte[] data=android.util.Base64.decode(mini,android.util.Base64.DEFAULT);
+            foto.clearColorFilter();
+            androidx.core.widget.ImageViewCompat.setImageTintList(foto,null);
+            foto.setImageBitmap(android.graphics.BitmapFactory.decodeByteArray(data,0,data.length));
+            foto.getLayoutParams().width=foto.getLayoutParams().height=(int)(48*getResources().getDisplayMetrics().density);
+            foto.requestLayout();
+        }
     }
 
     private void solicitarPermisosNecesarios() {
@@ -96,12 +114,7 @@ public class MainActivity extends AppCompatActivity {
                 permisos.add(android.Manifest.permission.POST_NOTIFICATIONS);
             }
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.BLUETOOTH_CONNECT)
-                    != PackageManager.PERMISSION_GRANTED) {
-                permisos.add(android.Manifest.permission.BLUETOOTH_CONNECT);
-            }
-        }
+
         if (!permisos.isEmpty()) {
             requestPermissionsLauncher.launch(permisos.toArray(new String[0]));
         }
@@ -127,27 +140,6 @@ public class MainActivity extends AppCompatActivity {
                 case 2: return new ArmarioFragment();
                 default: return new HoyFragment();
             }
-        }
-    }
-
-    // Método para lanzar alertas
-    public void lanzarNotificacionClimatica(String titulo, String texto) {
-        NotificationCompat.Builder notificacion = new NotificationCompat.Builder(this, CANAL_ID)
-                .setContentTitle(titulo)
-                .setContentText(texto)
-                .setSmallIcon(android.R.drawable.ic_popup_reminder)
-                .setAutoCancel(true);
-        notificationManager.notify(NOTIFICACION_LLUVIA_ID, notificacion.build());
-    }
-
-    private void crearCanalNotificaciones() {
-        notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(
-                    CANAL_ID, "Alertas Climáticas AeolusFit",
-                    NotificationManager.IMPORTANCE_DEFAULT);
-            channel.setDescription("Avisos de lluvia y recomendaciones del armario IoT");
-            notificationManager.createNotificationChannel(channel);
         }
     }
 

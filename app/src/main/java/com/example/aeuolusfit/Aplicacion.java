@@ -56,6 +56,15 @@ public class Aplicacion extends Application {
     }
 
     // Actualización manual desde el hardware M001
+    public synchronized void liberarLecturas() {
+        if (!esLecturaHardware) return;
+        esLecturaHardware=false;
+        temperaturaActual=null;
+        humedadActual=null;
+        ciudadActual="Exterior";
+        estadoCielo="Sin lectura";
+    }
+
     public synchronized void actualizarDesdeHardware(double temp, double hum) {
         this.esLecturaHardware = true;
         this.temperaturaActual = temp;

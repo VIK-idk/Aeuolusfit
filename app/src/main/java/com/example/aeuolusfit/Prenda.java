@@ -1,6 +1,9 @@
 package com.example.aeuolusfit;
 
 public class Prenda {
+    private String fotoMiniatura;
+    public String getFotoMiniatura(){return fotoMiniatura;}
+    public void setFotoMiniatura(String fotoMiniatura){this.fotoMiniatura=fotoMiniatura;}
     private String id;
     private String nombre;
     private String categoria;

@@ -236,6 +236,17 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/abrirCatalogo" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="16dp"
+            android:text="Mis prendas   →" android:textAllCaps="false" app:cornerRadius="14dp"/>
+        <TextView android:id="@+id/entornoMovil" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="14dp"
+            android:textSize="14sp" android:textColor="#4F6342"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/monitorPuerta" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="6dp"
+            android:text="Vigilar puerta durante 2 min" android:textAllCaps="false" app:cornerRadius="14dp"/>
         <!-- Botón inferior: + Conectar dispositivo -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnIrConectarDispositivo"

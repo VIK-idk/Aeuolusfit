@@ -108,7 +108,7 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
                 // Pedir código prototipo (A001 / M001) para la demo
                 pedirCodigoDispositivo();
             } else if (pasoActual == 3) {
-                mostrarPaso(4);
+                return;
             } else if (pasoActual == 4) {
                 finish();
             } else if (pasoActual == 5) {
@@ -168,6 +168,7 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
 
     private void mostrarPaso(int paso) {
         this.pasoActual = paso;
+        btnContinuarWizard.setEnabled(paso!=3);
         String nombreDisp = conectaArmario ? "👕  Armario inteligente" : "🌡️  Módulo exterior";
         tvNombreDispositivoElegido.setText(nombreDisp);
 
@@ -244,15 +245,22 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
             btnContinuarWizard.setText("Verificando...");
             btnContinuarWizard.setEnabled(false);
 
-            new Thread(() -> {
-                SystemClock.sleep(1500);
-                runOnUiThread(() -> {
-                    btnContinuarWizard.setEnabled(true);
-                    if (pasoActual == 3) {
-                        mostrarPaso(4);
-                    }
-                });
-            }).start();
+            db.collection("dispositivos_iot").document("M001")
+                    .get(com.google.firebase.firestore.Source.SERVER)
+                    .addOnSuccessListener(this,doc->{
+                        if(pasoActual!=3)return;
+                        Long fecha=doc.getLong(conectaArmario ? "armarioMs" : "climaMs");
+                        if(fecha==null || !Lectura.reciente(System.currentTimeMillis(),fecha)){
+                            mostrarPaso(5);
+                            tvSubtituloWizard.setText("Sin lecturas recientes. Comprueba los sensores y la Raspberry.");
+                            return;
+                        }
+                        guardarConexionEnFirestore();
+                    }).addOnFailureListener(this,e->{
+                        if(pasoActual!=3)return;
+                        mostrarPaso(5);
+                        tvSubtituloWizard.setText("Comprueba Internet y que esta cuenta tenga acceso al dispositivo.");
+                    });
 
         } else if (paso == 4) {
             cardBadgeEstadoWizard.setVisibility(View.VISIBLE);
@@ -272,8 +280,6 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
             tvBannerInfoWizard.setText("🌿  Ya puedes gestionarlo desde Armario.");
             btnContinuarWizard.setText("Continuar");
             tvVolverInferiorWizard.setText("Volver a Armario");
-
-            guardarConexionEnFirestore();
 
         } else if (paso == 5) {
             cardBadgeEstadoWizard.setVisibility(View.VISIBLE);
@@ -308,6 +314,8 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
         }
         db.collection("usuarios").document(user.getUid())
                 .collection("configuracion").document("iot")
-                .set(datos, SetOptions.merge());
+                .set(datos, SetOptions.merge())
+                .addOnSuccessListener(this,x->{if(pasoActual==3)mostrarPaso(4);})
+                .addOnFailureListener(this,e->{if(pasoActual==3)mostrarPaso(5);});
     }
 }

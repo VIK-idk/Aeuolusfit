@@ -1,6 +1,8 @@
 package com.example.aeuolusfit;
 
-import android.content.Intent;
+import android.content.*;
+import android.hardware.*;
+import androidx.core.content.ContextCompat;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -14,7 +16,33 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-public class ArmarioFragment extends Fragment {
+public class ArmarioFragment extends Fragment implements SensorEventListener {
+    private TextView entorno;
+    private SensorManager sensores;
+    private String luz="Sin sensor de luz", bateria="";
+    private final BroadcastReceiver receptor=new BroadcastReceiver(){
+        @Override public void onReceive(Context c,Intent i){
+            int nivel=i.getIntExtra("level",-1), escala=i.getIntExtra("scale",100);
+            bateria=nivel<0 || escala<=0 ? "" : " · Batería "+(nivel*100/escala)+" %";
+            entorno.setText("Móvil · "+luz+bateria);
+        }
+    };
+    @Override public void onSensorChanged(SensorEvent event){
+        luz=Math.round(event.values[0])+" lux";
+        entorno.setText("Móvil · "+luz+bateria);
+    }
+    @Override public void onAccuracyChanged(Sensor sensor,int precision){}
+    @Override public void onStart(){
+        super.onStart();
+        ContextCompat.registerReceiver(requireContext(),receptor,new IntentFilter(Intent.ACTION_BATTERY_CHANGED),ContextCompat.RECEIVER_NOT_EXPORTED);
+        Sensor sensor=sensores.getDefaultSensor(Sensor.TYPE_LIGHT);
+        if(sensor!=null)sensores.registerListener(this,sensor,SensorManager.SENSOR_DELAY_NORMAL);
+    }
+    @Override public void onStop(){
+        sensores.unregisterListener(this);
+        requireContext().unregisterReceiver(receptor);
+        super.onStop();
+    }
 
     // Vistas de la Interfaz
     private TextView tvEstadoPuerta, tvTempModuloArmario, tvHumModuloArmario;
@@ -56,6 +84,20 @@ public class ArmarioFragment extends Fragment {
         // 4. Iniciar escucha en tiempo real
         subtitulo=view.findViewById(R.id.tvSubtituloArmario);
         resumen=view.findViewById(R.id.tvResumenDispositivos);
+        view.findViewById(R.id.abrirCatalogo).setOnClickListener(v->startActivity(new Intent(requireContext(),CatalogoActivity.class)));
+        entorno=view.findViewById(R.id.entornoMovil);
+        sensores=requireContext().getSystemService(SensorManager.class);
+        view.findViewById(R.id.monitorPuerta).setOnClickListener(v->{
+            if(sinAcceso || !Lectura.reciente(System.currentTimeMillis(),armario)){
+                android.widget.Toast.makeText(requireContext(),"Se necesita una lectura reciente de la puerta.",android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
+            if(!androidx.core.app.NotificationManagerCompat.from(requireContext()).areNotificationsEnabled()){
+                android.widget.Toast.makeText(requireContext(),"Activa las notificaciones desde Cuenta y ajustes.",android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
+            ContextCompat.startForegroundService(requireContext(),new Intent(requireContext(),MonitorArmario.class));
+        });
         escucharSensoresArmario();
 
         return view;
@@ -63,6 +105,7 @@ public class ArmarioFragment extends Fragment {
 
     private TextView resumen,subtitulo;
     private long clima,armario;
+    private boolean sinAcceso;
     private com.google.firebase.firestore.ListenerRegistration registro;
     private final android.os.Handler reloj=new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable actualizar=new Runnable(){
@@ -72,6 +115,10 @@ public class ArmarioFragment extends Fragment {
             resumen.setText(recientes+" de 2 al día");
             subtitulo.setText("Clima · "+Lectura.estado(ahora,clima)+"\nPuerta · "+Lectura.estado(ahora,armario));
             subtitulo.setTextColor(recientes==2 ? 0xff416342 : 0xff94461b);
+            if(sinAcceso){
+                resumen.setText("Sin vincular");
+                subtitulo.setText("Esta cuenta no tiene acceso al módulo M001.");
+            }
             reloj.postDelayed(this,10000);
         }
     };
@@ -80,8 +127,19 @@ public class ArmarioFragment extends Fragment {
     @Override public void onDestroyView(){ registro.remove(); super.onDestroyView(); }
 
     private void escucharSensoresArmario() {
-        registro=db.collection("dispositivos_iot").document("M001").addSnapshotListener((doc,e)->{
-            if (doc==null || getView()==null) return;
+        registro=db.collection("dispositivos_iot").document("M001").addSnapshotListener(com.google.firebase.firestore.MetadataChanges.INCLUDE,(doc,e)->{
+            if (getView()==null) return;
+            sinAcceso=e!=null;
+            if(doc==null){
+                clima=armario=0;
+                tvTempModuloArmario.setText("— °C");
+                tvHumModuloArmario.setText("— %");
+                tvEstadoPuerta.setText("Sin datos");
+                reloj.removeCallbacks(actualizar);
+                if(isResumed())actualizar.run();
+                return;
+            }
+            if(doc.getMetadata().isFromCache())return;
             Double t=doc.getDouble("temperatura"), h=doc.getDouble("humedad");
             Long c=doc.getLong("climaMs"),a=doc.getLong("armarioMs");
             clima=c==null ? 0:c;

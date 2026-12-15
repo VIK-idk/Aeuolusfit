@@ -39,6 +39,16 @@ public class AdaptadorPrendas extends RecyclerView.Adapter<AdaptadorPrendas.View
             nombre.setText(prenda.getNombre());
             categoria.setText(prenda.getCategoria() + " · " + prenda.getClimaIdeal());
             foto.setImageResource(R.drawable.armario);
+            foto.setContentDescription(prenda.getNombre());
+            String imagen=prenda.getFotoMiniatura();
+            if (imagen!=null && !imagen.isEmpty()) {
+                try {
+                    byte[] data=android.util.Base64.decode(imagen,android.util.Base64.DEFAULT);
+                    android.graphics.Bitmap b=android.graphics.BitmapFactory.decodeByteArray(data,0,data.length);
+                    if (b!=null) foto.setImageBitmap(b);
+                } catch (IllegalArgumentException ignored) {}
+            }
+            itemView.setTag(prenda.getId());
         }
     }
 

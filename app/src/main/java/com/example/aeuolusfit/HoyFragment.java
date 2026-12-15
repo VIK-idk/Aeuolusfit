@@ -66,6 +66,8 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
         db = FirebaseFirestore.getInstance();
         currentUser = FirebaseAuth.getInstance().getCurrentUser();
         appGlobal = (Aplicacion) requireActivity().getApplication();
+        appGlobal.liberarLecturas();
+        hayClima=false; vigente=false; climaMs=0; armarioMs=0; puerta="Armario";
 
         tvSaludo = v.findViewById(R.id.tvSaludo);
         tvUbicacionClima = v.findViewById(R.id.tvUbicacionClima);
@@ -79,6 +81,7 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
         tvTituloConjunto = v.findViewById(R.id.tvTituloConjunto);
         tvDescripcionConjunto = v.findViewById(R.id.tvDescripcionConjunto);
         tvContadorPrendas = v.findViewById(R.id.tvContadorPrendas);
+        tvContadorPrendas.setOnClickListener(x->startActivity(new Intent(requireContext(),CatalogoActivity.class)));
         tvEstadoSensores = v.findViewById(R.id.tvEstadoSensores);
         rvPerfilesHoy = v.findViewById(R.id.rvPerfilesHoy);
         fabFeedbackIA = v.findViewById(R.id.fabFeedbackIA);
@@ -239,6 +242,7 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
     public void onClimaActualizado() {
         if (getActivity() == null) return;
         getActivity().runOnUiThread(() -> {
+            if (getView()==null) return;
             Double temp = appGlobal.getTemperaturaActual();
             Double hum = appGlobal.getHumedadActual();
 
@@ -296,8 +300,16 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
     private void escucharModuloIoTFibestore() {
         if (currentUser==null) return;
         registros.add(db.collection("dispositivos_iot").document("M001")
-                .addSnapshotListener((doc,e)-> {
-                    if (doc==null || getView()==null) return;
+                .addSnapshotListener(com.google.firebase.firestore.MetadataChanges.INCLUDE,(doc,e)-> {
+                    if (getView()==null) return;
+                    if (e!=null || doc==null || !doc.exists()) {
+                        appGlobal.liberarLecturas();
+                        hayClima=false; climaMs=0; armarioMs=0;
+                        puerta="Sin dispositivo vinculado";
+                        onClimaActualizado();
+                        return;
+                    }
+                    if (doc.getMetadata().isFromCache()) return;
                     Double temp=doc.getDouble("temperatura"), hum=doc.getDouble("humedad");
                     Long c=doc.getLong("climaMs"), a=doc.getLong("armarioMs");
                     armarioMs=a==null ? 0 : a;
@@ -451,9 +463,9 @@ public class HoyFragment extends Fragment implements Aplicacion.OnClimaChangeLis
                         }
                         int total = listaPrendas.size();
                         if (total == 0) {
-                            tvContadorPrendas.setText("Armario al día · 0 prendas");
+                            tvContadorPrendas.setText("Mis prendas · 0 prendas");
                         } else {
-                            tvContadorPrendas.setText("Armario al día · " + total + " prendas");
+                            tvContadorPrendas.setText("Mis prendas · " + total + " prendas");
                         }
 
                         if (familiarSeleccionado != null) {

@@ -75,6 +75,7 @@ public class RegisterActivity extends AppCompatActivity {
                                         .setDisplayName(nombre)
                                         .build();
                                 user.updateProfile(profileUpdates);
+                                user.sendEmailVerification();
 
                                 // 2. Guardar registro inicial en Firestore con onboarding pendiente
                                 Map<String, Object> userData = new HashMap<>();

@@ -146,6 +146,7 @@ public class LoginActivity extends AppCompatActivity {
 
         db.collection("usuarios").document(user.getUid()).get()
                 .addOnSuccessListener(doc -> {
+                    if (doc.exists() && user.getEmail()!=null && !user.getEmail().equals(doc.getString("email"))) doc.getReference().update("email",user.getEmail());
                     Intent intent;
                     if (doc.exists() && Boolean.TRUE.equals(doc.getBoolean("onboardingCompletado"))) {
                         intent = new Intent(LoginActivity.this, MainActivity.class);

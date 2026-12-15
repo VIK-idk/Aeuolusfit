@@ -54,54 +54,46 @@ public class ArmarioFragment extends Fragment {
         if (cardDispositivoModulo != null) cardDispositivoModulo.setOnClickListener(abrirAsistente);
 
         // 4. Iniciar escucha en tiempo real
+        subtitulo=view.findViewById(R.id.tvSubtituloArmario);
+        resumen=view.findViewById(R.id.tvResumenDispositivos);
         escucharSensoresArmario();
 
         return view;
     }
 
+    private TextView resumen,subtitulo;
+    private long clima,armario;
+    private com.google.firebase.firestore.ListenerRegistration registro;
+    private final android.os.Handler reloj=new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable actualizar=new Runnable(){
+        public void run(){
+            long ahora=System.currentTimeMillis();
+            int recientes=(Lectura.reciente(ahora,clima)?1:0)+(Lectura.reciente(ahora,armario)?1:0);
+            resumen.setText(recientes+" de 2 al día");
+            subtitulo.setText("Clima · "+Lectura.estado(ahora,clima)+"\nPuerta · "+Lectura.estado(ahora,armario));
+            subtitulo.setTextColor(recientes==2 ? 0xff416342 : 0xff94461b);
+            reloj.postDelayed(this,10000);
+        }
+    };
+    @Override public void onResume(){ super.onResume(); actualizar.run(); }
+    @Override public void onPause(){ reloj.removeCallbacks(actualizar); super.onPause(); }
+    @Override public void onDestroyView(){ registro.remove(); super.onDestroyView(); }
+
     private void escucharSensoresArmario() {
-        // Escucha directamente los datos subidos por el Gateway de Raspberry Pi
-        db.collection("dispositivos_iot").document("M001")
-                .addSnapshotListener((doc, e) -> {
-                    if (e != null) {
-                        Log.e("ArmarioFragment", "Error escuchando sensores: ", e);
-                        return;
-                    }
-
-                    if (doc != null && doc.exists()) {
-                        Double temp = doc.getDouble("temperatura");
-                        Double hum = doc.getDouble("humedad");
-                        Boolean puertaAbierta = doc.getBoolean("puertaAbierta");
-                        Boolean presencia = doc.getBoolean("presencia");
-
-                        if (getActivity() != null && isAdded()) {
-                            getActivity().runOnUiThread(() -> {
-
-                                // Actualizar Clima del Módulo Exterior
-                                if (tvTempModuloArmario != null && temp != null) {
-                                    tvTempModuloArmario.setText(String.format(java.util.Locale.getDefault(), "%.0f °C", temp));
-                                }
-                                if (tvHumModuloArmario != null && hum != null) {
-                                    tvHumModuloArmario.setText(String.format(java.util.Locale.getDefault(), "%.0f %%", hum));
-                                }
-
-                                // Actualizar Estado del Armario
-                                if (tvEstadoPuerta != null) {
-                                    if (Boolean.TRUE.equals(puertaAbierta)) {
-                                        String texto = "Estado: ABIERTO";
-                                        if (Boolean.TRUE.equals(presencia)) {
-                                            texto += "\n(Usuario detectado)";
-                                        }
-                                        tvEstadoPuerta.setText(texto);
-                                        tvEstadoPuerta.setTextColor(android.graphics.Color.parseColor("#8D4C42"));
-                                    } else {
-                                        tvEstadoPuerta.setText("Estado: CERRADO");
-                                        tvEstadoPuerta.setTextColor(android.graphics.Color.parseColor("#4F6342"));
-                                    }
-                                }
-                            });
-                        }
-                    }
-                });
+        registro=db.collection("dispositivos_iot").document("M001").addSnapshotListener((doc,e)->{
+            if (doc==null || getView()==null) return;
+            Double t=doc.getDouble("temperatura"), h=doc.getDouble("humedad");
+            Long c=doc.getLong("climaMs"),a=doc.getLong("armarioMs");
+            clima=c==null ? 0:c;
+            armario=a==null ? 0:a;
+            tvTempModuloArmario.setText(t==null ? "— °C" : Math.round(t)+" °C");
+            tvHumModuloArmario.setText(h==null ? "— %" : Math.round(h)+" %");
+            Boolean abierta=doc.getBoolean("puertaAbierta");
+            String estado=abierta==null ? "Sin lecturas" : abierta ? "Abierta" : "Cerrada";
+            tvEstadoPuerta.setText(estado+(Boolean.TRUE.equals(doc.getBoolean("presencia")) ? " · Presencia" : ""));
+            tvEstadoPuerta.setTextColor(Boolean.TRUE.equals(abierta) ? 0xff94461b : 0xff416342);
+            reloj.removeCallbacks(actualizar);
+            if (isResumed()) actualizar.run();
+        });
     }
 }

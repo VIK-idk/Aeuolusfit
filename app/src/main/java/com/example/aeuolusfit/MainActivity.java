@@ -94,13 +94,24 @@ public class MainActivity extends AppCompatActivity {
         if (auth==null || auth.getUid()==null) return;
         android.widget.ImageView foto=findViewById(R.id.fotoCabecera);
         String mini=getSharedPreferences("miniaturas",MODE_PRIVATE).getString(auth.getUid(),null);
-        if (mini!=null) {
-            byte[] data=android.util.Base64.decode(mini,android.util.Base64.DEFAULT);
+        android.graphics.Bitmap imagen = null;
+        if (mini != null) {
+            try {
+                byte[] datos = android.util.Base64.decode(mini, android.util.Base64.DEFAULT);
+                imagen = android.graphics.BitmapFactory.decodeByteArray(datos, 0, datos.length);
+            } catch (IllegalArgumentException ignored) {
+                // Una miniatura inválida se sustituye por el icono de cuenta.
+            }
+        }
+        if (imagen == null) {
+            foto.setPadding(6, 6, 6, 6);
+            foto.setImageResource(android.R.drawable.ic_menu_myplaces);
+            foto.setColorFilter(ContextCompat.getColor(this, R.color.leaf));
+        } else {
+            foto.setPadding(0, 0, 0, 0);
             foto.clearColorFilter();
-            androidx.core.widget.ImageViewCompat.setImageTintList(foto,null);
-            foto.setImageBitmap(android.graphics.BitmapFactory.decodeByteArray(data,0,data.length));
-            foto.getLayoutParams().width=foto.getLayoutParams().height=(int)(48*getResources().getDisplayMetrics().density);
-            foto.requestLayout();
+            androidx.core.widget.ImageViewCompat.setImageTintList(foto, null);
+            foto.setImageBitmap(imagen);
         }
     }
 
@@ -113,7 +124,8 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        if (!permisos.isEmpty()) {
+        if (!permisos.isEmpty() && !getPreferences(MODE_PRIVATE).getBoolean("avisoPermisoSolicitado",false)) {
+            getPreferences(MODE_PRIVATE).edit().putBoolean("avisoPermisoSolicitado",true).apply();
             requestPermissionsLauncher.launch(permisos.toArray(new String[0]));
         }
     }

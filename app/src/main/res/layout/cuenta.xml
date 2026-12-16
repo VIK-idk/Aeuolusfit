@@ -29,12 +29,7 @@
             android:layout_marginBottom="8dp"
             android:fontFamily="serif"
             android:layout_marginTop="12dp"/>
-        <ImageView
-            android:id="@+id/foto"
-            android:layout_width="match_parent"
-            android:layout_height="112dp"
-            android:src="@android:drawable/ic_menu_myplaces"
-            android:contentDescription="@string/ui_foto_de_cuenta"/>
+        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/foto" android:layout_width="96dp" android:layout_height="96dp" android:layout_gravity="center_horizontal" android:layout_marginTop="12dp" android:layout_marginBottom="8dp" android:scaleType="fitCenter" android:background="@color/sheet" android:src="@android:drawable/ic_menu_myplaces" android:contentDescription="@string/ui_foto_de_cuenta" app:shapeAppearanceOverlay="@style/ImagenRedonda"/>
         <com.google.android.material.button.MaterialButton
             style="@style/Alternativa"
             android:id="@+id/galeria"
@@ -43,13 +38,15 @@
             android:text="@string/ui_elegir_foto"
             app:icon="@drawable/ic_galeria"/>
         <TextView
-            android:id="@+id/correo"
+            android:id="@+id/correo" android:gravity="center"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="@color/ink"
             android:textSize="16sp"
             android:layout_marginBottom="8dp"
             android:lineSpacingExtra="3dp"/>
+        <com.google.android.material.button.MaterialButton style="@style/Alternativa" android:id="@+id/filaPerfil" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="@string/ajustes_perfil" app:icon="@drawable/ic_siguiente" app:iconGravity="end"/>
+        <LinearLayout android:id="@+id/seccionPerfil" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@drawable/sheet" android:visibility="gone">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -103,15 +100,9 @@
             android:layout_height="wrap_content"
             android:text="@string/ui_guardar_cambios"
             app:icon="@drawable/ic_guardar"/>
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/ui_apariencia"
-            android:textColor="@color/ink"
-            android:textSize="25sp"
-            android:layout_marginBottom="8dp"
-            android:fontFamily="serif"
-            android:layout_marginTop="12dp"/>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton style="@style/Alternativa" android:id="@+id/filaTema" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="@string/ui_apariencia" app:icon="@drawable/ic_siguiente" app:iconGravity="end"/>
+        <LinearLayout android:id="@+id/seccionTema" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@drawable/sheet" android:visibility="gone">
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -125,15 +116,9 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:contentDescription="@string/ui_tema"/>
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/ui_acceso"
-            android:textColor="@color/ink"
-            android:textSize="25sp"
-            android:layout_marginBottom="8dp"
-            android:fontFamily="serif"
-            android:layout_marginTop="12dp"/>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton style="@style/Alternativa" android:id="@+id/filaAcceso" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="@string/ui_acceso" app:icon="@drawable/ic_siguiente" app:iconGravity="end"/>
+        <LinearLayout android:id="@+id/seccionAcceso" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@drawable/sheet" android:visibility="gone">
         <com.google.android.material.button.MaterialButton
             style="@style/Alternativa"
             android:id="@+id/verificar"
@@ -164,15 +149,9 @@
             android:textSize="16sp"
             android:layout_marginBottom="8dp"
             android:lineSpacingExtra="3dp"/>
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/ui_notificaciones"
-            android:textColor="@color/ink"
-            android:textSize="25sp"
-            android:layout_marginBottom="8dp"
-            android:fontFamily="serif"
-            android:layout_marginTop="12dp"/>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton style="@style/Alternativa" android:id="@+id/filaAvisos" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="@string/ui_notificaciones" app:icon="@drawable/ic_siguiente" app:iconGravity="end"/>
+        <LinearLayout android:id="@+id/seccionAvisos" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@drawable/sheet" android:visibility="gone">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -217,15 +196,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_permisos_de_notificacion"/>
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/ui_ayuda"
-            android:textColor="@color/ink"
-            android:textSize="25sp"
-            android:layout_marginBottom="8dp"
-            android:fontFamily="serif"
-            android:layout_marginTop="12dp"/>
+            <com.google.android.material.button.MaterialButton style="@style/Enlace" android:id="@+id/permisosUbicacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ajustes_permisos"/>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton style="@style/Alternativa" android:id="@+id/filaAyuda" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="@string/ui_ayuda" app:icon="@drawable/ic_siguiente" app:iconGravity="end"/>
+        <LinearLayout android:id="@+id/seccionAyuda" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@drawable/sheet" android:visibility="gone">
         <com.google.android.material.button.MaterialButton
             style="@style/Alternativa"
             android:id="@+id/tutorial"
@@ -244,5 +218,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_cerrar_sesion"/>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

@@ -14,6 +14,35 @@ import java.io.*;
 import java.util.*;
 
 public class MiPerfilActivity extends FormularioFoto {
+    private static final int[] FILAS = {R.id.filaPerfil, R.id.filaTema, R.id.filaAcceso, R.id.filaAvisos, R.id.filaAyuda};
+    private static final int[] SECCIONES = {R.id.seccionPerfil, R.id.seccionTema, R.id.seccionAcceso, R.id.seccionAvisos, R.id.seccionAyuda};
+    private final androidx.activity.result.ActivityResultLauncher<String> avisosPermiso =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), concedido -> {
+                if (concedido) Avisos.registrar(this);
+            });
+    private void configurarSecciones(Bundle estado) {
+        for (int i = 0; i < FILAS.length; i++) {
+            android.view.View seccion = findViewById(SECCIONES[i]);
+            com.google.android.material.button.MaterialButton fila = findViewById(FILAS[i]);
+            String clave = "seccion" + i;
+            fila.setOnClickListener(v -> mostrarSeccion(fila, seccion, seccion.getVisibility() != android.view.View.VISIBLE));
+            mostrarSeccion(fila, seccion, estado != null ? estado.getBoolean(clave) : i == 0 && getIntent().getBooleanExtra("abrirUbicacion", false));
+        }
+    }
+
+    private void mostrarSeccion(com.google.android.material.button.MaterialButton fila, android.view.View seccion, boolean abierta) {
+        seccion.setVisibility(abierta ? android.view.View.VISIBLE : android.view.View.GONE);
+        androidx.core.view.ViewCompat.setStateDescription(fila, abierta ? "Expandida" : "Contraída");
+        fila.setIconResource(abierta ? R.drawable.ic_volver : R.drawable.ic_siguiente);
+    }
+
+    @Override protected void onSaveInstanceState(Bundle estado) {
+        super.onSaveInstanceState(estado);
+        for (int i = 0; i < SECCIONES.length; i++) {
+            estado.putBoolean("seccion" + i, findViewById(SECCIONES[i]).getVisibility() == android.view.View.VISIBLE);
+        }
+    }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         FirebaseAuth auth=FirebaseAuth.getInstance();
@@ -22,6 +51,7 @@ public class MiPerfilActivity extends FormularioFoto {
         String uid=u.getUid();
         DocumentReference ref=FirebaseFirestore.getInstance().collection("usuarios").document(uid);
         iniciar(R.layout.cuenta,"Cuenta y ajustes");
+        configurarSecciones(b);
         foto=findViewById(R.id.foto);
         accion(R.id.galeria,v->elegir.launch("image/*"));
         ((TextView)findViewById(R.id.correo)).setText(Objects.toString(u.getEmail(),"Sin correo"));
@@ -112,8 +142,18 @@ public class MiPerfilActivity extends FormularioFoto {
                 Avisos.registrar(this);
             });
         }
-        accion(R.id.permisos,v->startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                android.net.Uri.parse("package:"+getPackageName()))));
+        accion(R.id.permisos, v -> {
+            if (android.os.Build.VERSION.SDK_INT >= 33
+                    && shouldShowRequestPermissionRationale(android.Manifest.permission.POST_NOTIFICATIONS)) {
+                avisosPermiso.launch(android.Manifest.permission.POST_NOTIFICATIONS);
+            } else {
+                startActivity(new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName()));
+            }
+        });
+        accion(R.id.permisosUbicacion, v -> startActivity(
+                new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.fromParts("package", getPackageName(), null))));
         accion(R.id.tutorial,v->startActivity(new Intent(this,OnboardingActivity.class).putExtra("repetir",true)));
         accion(R.id.acerca,v->{
             AlertDialog dialog=new AlertDialog.Builder(this).setView(R.layout.dialog_acerca_de).show();

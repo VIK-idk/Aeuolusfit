@@ -26,7 +26,7 @@ public class HoyFragment extends Fragment {
         ui.chips.setLayoutManager(new LinearLayoutManager(requireContext(),LinearLayoutManager.HORIZONTAL,false));
         ui.chips.setAdapter(chips);
         chips.setOnPerfilClickListener((f,i)->vm.seleccionar(f));
-        ui.localizar.setOnClickListener(x->startActivity(new Intent(requireContext(),MiPerfilActivity.class)));
+        ui.localizar.setOnClickListener(x->startActivity(new Intent(requireContext(),MiPerfilActivity.class).putExtra("abrirUbicacion",true)));
         ui.abrir.setOnClickListener(x->{
             if(vm.perfil==null)startActivity(new Intent(requireContext(),EditarPerfilActivity.class));
             else ((androidx.viewpager2.widget.ViewPager2)requireActivity().findViewById(R.id.viewpager)).setCurrentItem(1);

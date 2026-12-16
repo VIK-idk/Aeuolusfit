@@ -10,7 +10,7 @@ import org.robolectric.annotation.Config;
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk=34)
+@Config(sdk=34, application=android.app.Application.class)
 public class PantallasTest {
     @Test @Config(qualifiers="w320dp-h568dp") public void estrecha(){comprobar(320,568);}
     @Test @Config(qualifiers="w360dp-h640dp-night") public void noche(){comprobar(360,640);}

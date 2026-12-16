@@ -124,7 +124,7 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
     }
 
     private void pedirCodigoDispositivo() {
-        final EditText input = new EditText(this);
+        final EditText input = (EditText)getLayoutInflater().inflate(R.layout.codigo,null);
         input.setHint("Ej: " + (conectaArmario ? "A001" : "M001"));
         input.setText(conectaArmario ? "A001" : "M001");
         input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
@@ -189,7 +189,7 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
             tvTituloWizard.setText("Conecta tu hogar");
             tvSubtituloWizard.setText("Un pequeño paso para cuidar de tu día. Te acompañamos de principio a fin.");
             btnContinuarWizard.setText("Continuar");
-            tvVolverInferiorWizard.setText("Volver a Armario");
+            tvVolverInferiorWizard.setText("Volver a Hogar");
 
         } else if (paso == 1) {
             layoutSelectorDispositivo.setVisibility(View.GONE);
@@ -277,9 +277,9 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
             tvDescInst1.setText("✓ Conexión verificada");
             cardBannerInfoWizard.setCardBackgroundColor(Color.parseColor("#EAEFE5"));
             tvBannerInfoWizard.setTextColor(Color.parseColor("#4F6342"));
-            tvBannerInfoWizard.setText("🌿  Ya puedes gestionarlo desde Armario.");
+            tvBannerInfoWizard.setText("🌿  Ya puedes gestionarlo desde Hogar.");
             btnContinuarWizard.setText("Continuar");
-            tvVolverInferiorWizard.setText("Volver a Armario");
+            tvVolverInferiorWizard.setText("Volver a Hogar");
 
         } else if (paso == 5) {
             cardBadgeEstadoWizard.setVisibility(View.VISIBLE);

@@ -21,25 +21,32 @@ public class MiPerfilActivity extends FormularioFoto {
         if (u==null) { finish(); return; }
         String uid=u.getUid();
         DocumentReference ref=FirebaseFirestore.getInstance().collection("usuarios").document(uid);
-        iniciar("Cuenta y ajustes");
-        foto=new ImageView(this);
-        foto.setImageResource(android.R.drawable.ic_menu_myplaces);
-        foto.setContentDescription("Foto de cuenta");
-        panel.addView(foto,new LinearLayout.LayoutParams(-1,dp(100)));
-        boton("Elegir foto",v->elegir.launch("image/*"));
-        texto(Objects.toString(u.getEmail(),"Sin correo"),16);
-        EditText nombre=campo("Nombre",InputType.TYPE_CLASS_TEXT);
-        EditText tel=campo("Teléfono de contacto",InputType.TYPE_CLASS_PHONE);
-        EditText edad=campo("Edad",InputType.TYPE_CLASS_NUMBER);
-        EditText ciudad=campo("Localidad",InputType.TYPE_CLASS_TEXT);
-        Button guardar=boton("Guardar cambios",v->{
+        iniciar(R.layout.cuenta,"Cuenta y ajustes");
+        foto=findViewById(R.id.foto);
+        accion(R.id.galeria,v->elegir.launch("image/*"));
+        ((TextView)findViewById(R.id.correo)).setText(Objects.toString(u.getEmail(),"Sin correo"));
+        EditText nombre=findViewById(R.id.nombre),tel=findViewById(R.id.tel),edad=findViewById(R.id.edad);
+        AutoCompleteTextView ciudad=prepararCiudad();
+        Spinner modo=findViewById(R.id.modo);
+        SharedPreferences prefs=getSharedPreferences("aspecto",0);
+        modo.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"Sistema","Claro","Oscuro"}));
+        modo.setSelection(prefs.getInt("modo",0));
+        modo.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
+            public void onNothingSelected(AdapterView<?> v){}
+            public void onItemSelected(AdapterView<?> v,android.view.View item,int pos,long id){
+                if(pos==prefs.getInt("modo",0))return;
+                prefs.edit().putInt("modo",pos).apply();
+                androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(Aplicacion.MODOS[pos]);
+            }
+        });
+        Button guardar=accion(R.id.guardar,v->{
             String n=nombre.getText().toString().trim(), t=tel.getText().toString().trim();
             if (n.isEmpty()) { nombre.setError("Escribe tu nombre"); return; }
             if (!t.isEmpty() && !android.util.Patterns.PHONE.matcher(t).matches()) { tel.setError("Revisa el teléfono"); return; }
             Map<String,Object> datos=new HashMap<>();
             datos.put("nombre",n);
             datos.put("telefono",t);
-            datos.put("localidad",ciudad.getText().toString().trim());
+            if(!guardarCiudad(datos)||procesando)return;
             try {
                 int anios=Integer.parseInt(edad.getText().toString());
                 if (anios<1 || anios>120) throw new NumberFormatException();
@@ -56,7 +63,7 @@ public class MiPerfilActivity extends FormularioFoto {
         ref.get().addOnSuccessListener(this,d->{
             nombre.setText(Objects.toString(d.getString("nombre"),u.getDisplayName()));
             tel.setText(d.getString("telefono"));
-            ciudad.setText(d.getString("localidad"));
+            ciudad.setText(d.getString("localidad"),false);
             edad.setText(Objects.toString(d.get("edad"),""));
             if (!cambio && d.getString("fotoMiniatura")!=null) {
                 try {
@@ -70,13 +77,11 @@ public class MiPerfilActivity extends FormularioFoto {
         boolean clave=false;
         for (UserInfo proveedor:u.getProviderData()) if ("password".equals(proveedor.getProviderId())) clave=true;
         if (clave && u.getEmail()!=null) {
-            if (!u.isEmailVerified()) boton("Verificar correo",v->u.sendEmailVerification()
+            if (!u.isEmailVerified()) accion(R.id.verificar,v->u.sendEmailVerification()
                     .addOnSuccessListener(this,x->aviso("Te hemos enviado un enlace de verificación."))
                     .addOnFailureListener(this,e->aviso("No se pudo enviar el enlace. Inténtalo más tarde.")));
-            boton("Cambiar correo de acceso",v->{
-                EditText nuevo=new EditText(this);
-                nuevo.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-                nuevo.setHint("Nuevo correo");
+            accion(R.id.cambiar,v->{
+                EditText nuevo=(EditText)getLayoutInflater().inflate(R.layout.correo_nuevo,null);
                 new AlertDialog.Builder(this).setTitle("Verificar el nuevo correo").setView(nuevo)
                     .setNegativeButton("Cancelar",null).setPositiveButton("Enviar enlace",(d,i)->{
                         String email=nuevo.getText().toString().trim();
@@ -87,33 +92,31 @@ public class MiPerfilActivity extends FormularioFoto {
                     }).show();
             });
         }
-        if (clave && u.getEmail()!=null) boton("Cambiar contraseña",v->new AlertDialog.Builder(this)
+        if (clave && u.getEmail()!=null) accion(R.id.clave,v->new AlertDialog.Builder(this)
                 .setTitle("Cambiar contraseña").setMessage("Enviaremos un enlace a "+u.getEmail())
                 .setNegativeButton("Cancelar",null).setPositiveButton("Enviar",(d,i)->
                         auth.sendPasswordResetEmail(u.getEmail()).addOnSuccessListener(this,x->aviso("Revisa tu correo"))
                                 .addOnFailureListener(this,e->aviso("No se pudo enviar el enlace"))).show());
-        else texto("Gestiona tu contraseña desde tu proveedor de inicio de sesión.",14);
-        texto("Notificaciones",23);
-        texto("Elige qué avisos quieres recibir en este móvil.",15);
+        if(clave)findViewById(R.id.proveedor).setVisibility(android.view.View.GONE);
+        int[] avisos={R.id.aviso0,R.id.aviso1,R.id.aviso2,R.id.aviso3,R.id.aviso4,R.id.aviso5};
         for (int i=0;i<Avisos.tipos.length;i++) {
             String tipo=Avisos.tipos[i];
-            androidx.appcompat.widget.SwitchCompat s=new androidx.appcompat.widget.SwitchCompat(this);
+            androidx.appcompat.widget.SwitchCompat s=findViewById(avisos[i]);
             s.setText(Avisos.nombres[i]);
-            s.setTextColor(0xff304331);
-            s.setMinHeight(dp(50));
             s.setChecked(Avisos.prefs(this,uid).getBoolean(tipo,true));
             s.setOnCheckedChangeListener((btn,valor)->{
                 Avisos.prefs(this,uid).edit().putBoolean(tipo,valor).apply();
                 Avisos.registrar(this);
             });
-            panel.addView(s);
         }
-        boton("Permisos de notificación",v->startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+        accion(R.id.permisos,v->startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                 android.net.Uri.parse("package:"+getPackageName()))));
-        texto("Ayuda",23);
-        boton("Repetir bienvenida",v->startActivity(new Intent(this,OnboardingActivity.class).putExtra("repetir",true)));
-        boton("Acerca de AeolusFit",v->new AlertDialog.Builder(this).setView(R.layout.dialog_acerca_de).show());
-        boton("Cerrar sesión",v->{
+        accion(R.id.tutorial,v->startActivity(new Intent(this,OnboardingActivity.class).putExtra("repetir",true)));
+        accion(R.id.acerca,v->{
+            AlertDialog dialog=new AlertDialog.Builder(this).setView(R.layout.dialog_acerca_de).show();
+            dialog.findViewById(R.id.btnCerrarDialog).setOnClickListener(x->dialog.dismiss());
+        });
+        accion(R.id.salir,v->{
             Avisos.movil(this,uid).delete();
             getSharedPreferences("miniaturas",MODE_PRIVATE).edit().remove(uid).apply();
             getSystemService(android.app.NotificationManager.class).cancelAll();

@@ -84,7 +84,7 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
         // 4. Iniciar escucha en tiempo real
         subtitulo=view.findViewById(R.id.tvSubtituloArmario);
         resumen=view.findViewById(R.id.tvResumenDispositivos);
-        view.findViewById(R.id.abrirCatalogo).setOnClickListener(v->startActivity(new Intent(requireContext(),CatalogoActivity.class)));
+        view.findViewById(R.id.abrirCatalogo).setOnClickListener(v->((androidx.viewpager2.widget.ViewPager2)requireActivity().findViewById(R.id.viewpager)).setCurrentItem(1));
         entorno=view.findViewById(R.id.entornoMovil);
         sensores=requireContext().getSystemService(SensorManager.class);
         view.findViewById(R.id.monitorPuerta).setOnClickListener(v->{
@@ -114,7 +114,7 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
             int recientes=(Lectura.reciente(ahora,clima)?1:0)+(Lectura.reciente(ahora,armario)?1:0);
             resumen.setText(recientes+" de 2 al día");
             subtitulo.setText("Clima · "+Lectura.estado(ahora,clima)+"\nPuerta · "+Lectura.estado(ahora,armario));
-            subtitulo.setTextColor(recientes==2 ? 0xff416342 : 0xff94461b);
+            subtitulo.setTextColor(recientes==2 ? requireContext().getColor(R.color.leaf) : requireContext().getColor(R.color.warning));
             if(sinAcceso){
                 resumen.setText("Sin vincular");
                 subtitulo.setText("Esta cuenta no tiene acceso al módulo M001.");
@@ -149,7 +149,7 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
             Boolean abierta=doc.getBoolean("puertaAbierta");
             String estado=abierta==null ? "Sin lecturas" : abierta ? "Abierta" : "Cerrada";
             tvEstadoPuerta.setText(estado+(Boolean.TRUE.equals(doc.getBoolean("presencia")) ? " · Presencia" : ""));
-            tvEstadoPuerta.setTextColor(Boolean.TRUE.equals(abierta) ? 0xff94461b : 0xff416342);
+            tvEstadoPuerta.setTextColor(Boolean.TRUE.equals(abierta) ? requireContext().getColor(R.color.warning) : requireContext().getColor(R.color.leaf));
             reloj.removeCallbacks(actualizar);
             if (isResumed()) actualizar.run();
         });

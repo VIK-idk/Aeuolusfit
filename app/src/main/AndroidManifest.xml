@@ -37,12 +37,15 @@
         <activity android:name=".MainActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ConectarDispositivoActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".EditarPerfilActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".CatalogoActivity" android:exported="false"/>
         <activity android:name=".PrendaActivity" android:exported="false"/>
         <activity android:name=".MiPerfilActivity" android:exported="false" />
         <service android:name=".MonitorArmario" android:foregroundServiceType="shortService" android:exported="false"/>
         <service android:name=".Avisos" android:exported="false">
             <intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT"/></intent-filter>
         </service>
+        <provider android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.captura" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/captura"/>
+        </provider>
     </application>
 </manifest>

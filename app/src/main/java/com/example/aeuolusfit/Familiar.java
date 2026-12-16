@@ -69,6 +69,7 @@ public class Familiar {
 
     double ajuste;
     String avatar = "";
+    boolean aprendizaje=true;
     boolean rotacion = true;
 
     public String getInicial() {

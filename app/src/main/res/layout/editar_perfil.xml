@@ -1,0 +1,19 @@
+
+    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent" xmlns:android="http://schemas.android.com/apk/res/android" android:fillViewport="true" android:background="@color/paper">
+    <LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/gutter">
+    <Button android:id="@+id/volver" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="‹   Volver" android:textAllCaps="false" android:minHeight="54dp" style="@style/Widget.MaterialComponents.Button.TextButton"/>
+    <TextView android:id="@+id/titulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Perfil" android:textColor="@color/ink" android:textSize="30sp" android:layout_marginBottom="8dp" android:fontFamily="serif" android:layout_marginTop="12dp"/>
+    <LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/sheet" android:layout_marginBottom="14dp">
+    <Button android:id="@+id/avatar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cambiar avatar" android:textAllCaps="false" android:minHeight="54dp" />
+    <EditText android:id="@+id/nombre" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Nombre" android:inputType="textCapWords" android:minHeight="54dp"/>
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sensibilidad térmica" android:textColor="@color/ink" android:textSize="23sp" android:layout_marginBottom="8dp" android:fontFamily="serif" android:layout_marginTop="12dp"/>
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="−10°  Friolero    ·    Neutro    ·    Caluroso  +10°" android:textColor="@color/ink" android:textSize="14sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
+    <SeekBar android:id="@+id/grados" android:layout_width="match_parent" android:layout_height="52dp" android:max="20" android:progress="10" android:contentDescription="Ajuste térmico"/>
+    <TextView android:id="@+id/valor" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="16sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
+    </LinearLayout>
+    <CheckBox android:id="@+id/rotacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Incluir en la rotación del M5Stack" android:minHeight="48dp"/>
+    <CheckBox android:id="@+id/aprender" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Aprender con mis respuestas en Hoy" android:minHeight="48dp"/>
+    <Button android:id="@+id/guardar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Guardar perfil" android:textAllCaps="false" android:minHeight="54dp" />
+    <Button android:id="@+id/eliminar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Eliminar perfil" android:textAllCaps="false" android:minHeight="54dp" />
+    </LinearLayout>
+    </ScrollView>

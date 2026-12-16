@@ -35,7 +35,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private EditText etEmail, etPassword;
     private Button btnLogin, btnGoogle;
-    private TextView tvIrRegistroHeader, tvIrRegistroForm;
+    private TextView tvIrRegistroForm;
 
     private final ActivityResultLauncher<Intent> googleLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -66,10 +66,18 @@ public class LoginActivity extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
 
         etEmail = findViewById(R.id.etEmailLogin);
+        findViewById(R.id.restablecer).setOnClickListener(v->{
+            String correo=etEmail.getText().toString().trim();
+            if(!android.util.Patterns.EMAIL_ADDRESS.matcher(correo).matches()){
+                etEmail.setError("Escribe tu correo para recibir el enlace");
+                return;
+            }
+            auth.sendPasswordResetEmail(correo).addOnCompleteListener(this,t->
+                    Toast.makeText(this,t.isSuccessful()?"Si existe la cuenta, revisa tu correo":"No se pudo enviar el enlace",Toast.LENGTH_LONG).show());
+        });
         etPassword = findViewById(R.id.etPasswordLogin);
         btnLogin = findViewById(R.id.btnLogin);
         btnGoogle = findViewById(R.id.btnGoogle);
-        tvIrRegistroHeader = findViewById(R.id.tvIrRegistroHeader);
         tvIrRegistroForm = findViewById(R.id.tvIrRegistroForm);
 
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
@@ -108,7 +116,6 @@ public class LoginActivity extends AppCompatActivity {
             googleLauncher.launch(signInIntent);
         });
 
-        tvIrRegistroHeader.setOnClickListener(v -> startActivity(new Intent(LoginActivity.this, RegisterActivity.class)));
         tvIrRegistroForm.setOnClickListener(v -> startActivity(new Intent(LoginActivity.this, RegisterActivity.class)));
     }
 

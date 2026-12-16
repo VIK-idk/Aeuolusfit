@@ -4,16 +4,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FAF9F4"
+    android:background="@color/paper"
     android:padding="24dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Perfiles familiares"
+        android:text="Perfiles"
         android:fontFamily="serif"
         android:textSize="32sp"
-        android:textColor="#2C3329"/>
+        android:textColor="@color/ink"/>
 
     <TextView
         android:layout_width="match_parent"
@@ -22,7 +22,7 @@
         android:layout_marginBottom="16dp"
         android:text="Toca un perfil para ajustar su temperatura o cambiar la rotación."
         android:textSize="14sp"
-        android:textColor="#686D65"/>
+        android:textColor="@color/muted"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvListaFamilia"
@@ -39,5 +39,5 @@
         android:textAllCaps="false"
         android:textSize="16sp"
         app:cornerRadius="14dp"
-        app:backgroundTint="#4F6342"/>
+        app:backgroundTint="@color/leaf"/>
 </LinearLayout>

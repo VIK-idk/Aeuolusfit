@@ -28,11 +28,12 @@ import java.util.List;
 public class MainActivity extends AppCompatActivity {
 
     private FirebaseAuth auth;
-    private final String[] nombresPestanas = new String[]{"Hoy", "Familia", "Armario"};
+    private final String[] nombresPestanas = new String[]{"Hoy", "Armario", "Perfiles", "Hogar"};
     private final int[] iconosPestanas = new int[]{
             android.R.drawable.ic_menu_day,
+            android.R.drawable.ic_menu_gallery,
             android.R.drawable.ic_menu_myplaces,
-            android.R.drawable.ic_menu_gallery
+            android.R.drawable.ic_menu_manage
     };
 
     // Notificaciones
@@ -81,7 +82,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (getIntent().getBooleanExtra("primerPerfil",false)) {
             getIntent().removeExtra("primerPerfil");
-            viewPager.setCurrentItem(1,false);
+            viewPager.setCurrentItem(2,false);
             primerPerfil.launch(new Intent(this,EditarPerfilActivity.class)
                     .putExtra("ajuste",getIntent().getDoubleExtra("ajuste",0))
                     .putExtra("nombre",currentUser.getDisplayName()));
@@ -128,7 +129,7 @@ public class MainActivity extends AppCompatActivity {
 
         @Override
         public int getItemCount() {
-            return 3;
+            return 4;
         }
 
         @NonNull
@@ -136,8 +137,9 @@ public class MainActivity extends AppCompatActivity {
         public Fragment createFragment(int position) {
             switch (position) {
                 case 0: return new HoyFragment();
-                case 1: return new FamiliaFragment();
-                case 2: return new ArmarioFragment();
+                case 1: return new CatalogoFragment();
+                case 2: return new FamiliaFragment();
+                case 3: return new ArmarioFragment();
                 default: return new HoyFragment();
             }
         }

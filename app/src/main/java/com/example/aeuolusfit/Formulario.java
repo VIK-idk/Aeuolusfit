@@ -1,65 +1,95 @@
 package com.example.aeuolusfit;
 
-import android.graphics.*;
-import android.graphics.drawable.GradientDrawable;
 import android.widget.*;
-import android.view.*;
-import androidx.appcompat.app.AppCompatActivity;
-import com.google.android.material.button.MaterialButton;
+import android.view.View;
+import android.content.pm.PackageManager;
+import android.location.*;
+import java.util.*;
+import androidx.activity.result.contract.ActivityResultContracts;
 
-abstract class Formulario extends AppCompatActivity {
-    LinearLayout panel;
-    int dp(int n) { return Math.round(n*getResources().getDisplayMetrics().density); }
-    void iniciar(String titulo) {
-        ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(0xfffaf9f4);
-        panel = new LinearLayout(this);
-        panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(24),dp(20),dp(24),dp(40));
-        scroll.addView(panel);
-        setContentView(scroll);
-        TextView atras = texto("‹   Volver",16);
-        atras.setMinHeight(dp(48));
-        atras.setOnClickListener(v -> finish());
-        texto(titulo,32).setTypeface(Typeface.SERIF);
+abstract class Formulario extends androidx.appcompat.app.AppCompatActivity {
+    private List<Municipios> municipios=Collections.emptyList();
+    private AutoCompleteTextView ciudad;
+    protected void aviso(String mensaje){Toast.makeText(this,mensaje,Toast.LENGTH_SHORT).show();}
+    protected void iniciar(int layout,String titulo){
+        setContentView(layout);
+        ((TextView)findViewById(R.id.titulo)).setText(titulo);
+        findViewById(R.id.volver).setOnClickListener(v->finish());
     }
-    TextView texto(String s,int tam) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(tam);
-        t.setTextColor(tam>=20 ? 0xff293a29 : 0xff51654b);
-        t.setPadding(0,dp(9),0,dp(9));
-        panel.addView(t);
-        return t;
-    }
-    EditText campo(String etiqueta,int tipo) {
-        TextView label = texto(etiqueta,14);
-        EditText e = new EditText(this);
-        e.setId(View.generateViewId());
-        label.setLabelFor(e.getId());
-        e.setInputType(tipo);
-        e.setSingleLine();
-        e.setTextColor(0xff283828);
-        GradientDrawable fondo = new GradientDrawable();
-        fondo.setColor(Color.WHITE);
-        fondo.setStroke(dp(1),0xffd0dac9);
-        fondo.setCornerRadius(dp(14));
-        e.setBackground(fondo);
-        e.setPadding(dp(16),dp(14),dp(16),dp(14));
-        panel.addView(e);
-        return e;
-    }
-    MaterialButton boton(String titulo, View.OnClickListener evento) {
-        MaterialButton b = new MaterialButton(this);
-        b.setText(titulo);
-        b.setAllCaps(false);
-        b.setCornerRadius(dp(16));
-        b.setMinHeight(dp(56));
-        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xff4f6342));
-        b.setTextColor(Color.WHITE);
+    protected Button accion(int id,View.OnClickListener evento){
+        Button b=findViewById(id);
+        b.setVisibility(View.VISIBLE);
         b.setOnClickListener(evento);
-        panel.addView(b);
         return b;
     }
-    void aviso(String msg) { Toast.makeText(this,msg,Toast.LENGTH_LONG).show(); }
+    protected AutoCompleteTextView prepararCiudad(){
+        ciudad=findViewById(R.id.ciudad);
+        View gps=findViewById(R.id.gps);
+        gps.setEnabled(false);
+        Municipios.IO.execute(()->{
+            List<Municipios> lista=Municipios.cargar(getApplication());
+            runOnUiThread(()->{
+                if(isDestroyed())return;
+                municipios=lista;
+                ciudad.setAdapter(new ArrayAdapter<Municipios>(this,android.R.layout.simple_dropdown_item_1line,lista){
+                    @Override public Filter getFilter(){return filtro;}
+                    final Filter filtro=new Filter(){
+                        protected FilterResults performFiltering(CharSequence texto){
+                            String q=Municipios.normalizar(Objects.toString(texto,""));
+                            List<Municipios> r=new ArrayList<>();
+                            if(q.length()>=2)for(Municipios m:lista){
+                                if(m.clave.contains(q))r.add(m);
+                                if(r.size()==60)break;
+                            }
+                            FilterResults res=new FilterResults();res.values=r;res.count=r.size();return res;
+                        }
+                        @SuppressWarnings("unchecked")
+                        protected void publishResults(CharSequence s,FilterResults res){
+                            if(res.values==null)return;
+                            resultados=(List<Municipios>)res.values;
+                            notifyDataSetChanged();
+                        }
+                    };
+                    List<Municipios> resultados=Collections.emptyList();
+                    @Override public int getCount(){return resultados.size();}
+                    @Override public Municipios getItem(int i){return resultados.get(i);}
+                });
+                gps.setEnabled(true);
+            });
+        });
+        gps.setOnClickListener(v->permiso.launch(android.Manifest.permission.ACCESS_COARSE_LOCATION));
+        return ciudad;
+    }
+    protected boolean guardarCiudad(Map<String,Object> datos){
+        Municipios m=Municipios.buscar(municipios,ciudad.getText().toString());
+        if(m==null){ciudad.setError("Elige un municipio de la lista");ciudad.requestFocus();return false;}
+        datos.put("municipioINE",m.codigo);datos.put("localidad",m.etiqueta);
+        datos.put("latitud",m.lat);datos.put("longitud",m.lon);
+        return true;
+    }
+    private final androidx.activity.result.ActivityResultLauncher<String> permiso=
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(),ok->{
+                LocationManager lm=getSystemService(LocationManager.class);
+                if(!ok||lm==null||checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION)!=PackageManager.PERMISSION_GRANTED){
+                    aviso("Puedes escribir el municipio manualmente");return;
+                }
+                try{
+                    if(android.os.Build.VERSION.SDK_INT>=30 && lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)){
+                        lm.getCurrentLocation(LocationManager.NETWORK_PROVIDER,null,getMainExecutor(),this::ubicar);
+                    }else ubicar(lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER));
+                }catch(SecurityException|IllegalArgumentException ex){ubicar(null);}
+            });
+    private void ubicar(Location loc){
+        if(isDestroyed())return;
+        if(loc==null||System.currentTimeMillis()-loc.getTime()>1800000){aviso("Sin ubicación reciente. Escribe tu municipio.");return;}
+        Municipios cercano=null;
+        double menor=0.25;
+        for(Municipios m:municipios){
+            double x=(m.lon-loc.getLongitude())*Math.cos(Math.toRadians(loc.getLatitude())),y=m.lat-loc.getLatitude();
+            if(x*x+y*y<menor){menor=x*x+y*y;cercano=m;}
+        }
+        if(cercano==null){aviso("Elige un municipio español");return;}
+        ciudad.setText(cercano.etiqueta,false);
+        aviso("Comprueba el municipio sugerido antes de guardar");
+    }
 }

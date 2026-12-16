@@ -24,7 +24,7 @@ public class RegisterActivity extends AppCompatActivity {
 
     private EditText etNombre, etEmail, etPassword, etConfirmPassword;
     private Button btnRegister;
-    private TextView tvIrLoginHeader, tvVolverLoginForm;
+    private TextView tvVolverLoginForm;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,7 +39,6 @@ public class RegisterActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPasswordRegister);
         etConfirmPassword = findViewById(R.id.etConfirmPasswordRegister);
         btnRegister = findViewById(R.id.btnRegister);
-        tvIrLoginHeader = findViewById(R.id.tvIrLoginHeader);
         tvVolverLoginForm = findViewById(R.id.tvVolverLoginForm);
 
         btnRegister.setOnClickListener(v -> {
@@ -106,7 +105,6 @@ public class RegisterActivity extends AppCompatActivity {
                     });
         });
 
-        tvIrLoginHeader.setOnClickListener(v -> finish());
         tvVolverLoginForm.setOnClickListener(v -> finish());
     }
 }

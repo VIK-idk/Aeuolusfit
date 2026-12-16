@@ -39,7 +39,7 @@ public class Avisos extends FirebaseMessagingService {
         String uid=FirebaseAuth.getInstance().getUid(),tipo=data.get("tipo");
         int i=Arrays.asList(tipos).indexOf(tipo);
         if (uid==null || !uid.equals(data.get("uid")) || i<0 || !prefs(this,uid).getBoolean(tipo,true)) return;
-        if (Build.VERSION.SDK_INT>=33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=0) return;
+        if (Build.VERSION.SDK_INT>=33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED) return;
         NotificationManager nm=getSystemService(NotificationManager.class);
         if (Build.VERSION.SDK_INT>=26) nm.createNotificationChannel(new NotificationChannel(
                 "armario", "Armario y clima",NotificationManager.IMPORTANCE_DEFAULT));

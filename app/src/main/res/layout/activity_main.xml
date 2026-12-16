@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAF9F4"
+    android:background="@color/paper"
     android:fitsSystemWindows="true">
 
     <!-- CABECERA GLOBAL FIJA -->
@@ -32,7 +32,7 @@
                 android:layout_width="16dp"
                 android:layout_height="16dp"
                 android:src="@drawable/sello"
-                app:tint="#4F6342" />
+                app:tint="@color/leaf" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -40,7 +40,7 @@
                 android:text="AeolusFit"
                 android:textSize="19sp"
                 android:textStyle="bold"
-                android:textColor="#4F6342"/>
+                android:textColor="@color/leaf"/>
         </LinearLayout>
 
         <!-- Botón Perfil Circular (Derecha) -->
@@ -52,7 +52,7 @@
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             app:cardCornerRadius="24dp"
-            app:cardBackgroundColor="#F2E6DF"
+            app:cardBackgroundColor="@color/sheet"
             app:cardElevation="0dp"
             android:clickable="true"
             android:focusable="true">
@@ -63,7 +63,7 @@
                 android:layout_height="24dp"
                 android:layout_gravity="center"
                 android:src="@android:drawable/ic_menu_myplaces"
-                app:tint="#4F6342" />
+                app:tint="@color/leaf" />
         </com.google.android.material.card.MaterialCardView>
     </RelativeLayout>
 
@@ -82,14 +82,15 @@
         android:id="@+id/tabs"
         android:layout_width="0dp"
         android:layout_height="72dp"
-        android:background="#FAF9F4"
+        android:background="@color/paper"
         android:elevation="5dp"
-        app:tabIndicatorColor="#4F6342"
+        app:tabPaddingStart="0dp" app:tabPaddingEnd="0dp" app:tabTextAppearance="@style/TabAeolus"
+        app:tabIndicatorColor="@color/leaf"
         app:tabIndicatorGravity="top"
         app:tabIndicatorHeight="3dp"
-        app:tabSelectedTextColor="#4F6342"
-        app:tabTextColor="#686D65"
-        app:tabIconTint="#686D65"
+        app:tabSelectedTextColor="@color/leaf"
+        app:tabTextColor="@color/muted"
+        app:tabIconTint="@color/muted"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />

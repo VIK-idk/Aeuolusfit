@@ -1,0 +1,6 @@
+<resources><color name="paper">#FAF9F4</color>
+<color name="sheet">#E9EFE4</color>
+<color name="ink">#263524</color>
+<color name="leaf">#435D38</color>
+<color name="onleaf">#FFFFFF</color>
+<color name="muted">#586452</color><bool name="lightBars">true</bool><color name="warning">#94461B</color></resources>

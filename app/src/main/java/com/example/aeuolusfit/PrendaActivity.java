@@ -15,21 +15,24 @@ public class PrendaActivity extends FormularioFoto {
         String id=getIntent().getStringExtra("id");
         CollectionReference prendas=FirebaseFirestore.getInstance().collection("prendas");
         DocumentReference ref=id==null ? prendas.document() : prendas.document(id);
-        iniciar(id==null ? "Nueva prenda" : "Editar prenda");
-        foto=new ImageView(this);
-        foto.setImageResource(R.drawable.armario);
-        foto.setContentDescription("Foto de la prenda");
-        panel.addView(foto,new LinearLayout.LayoutParams(-1,dp(138)));
-        boton("Elegir foto",v->elegir.launch("image/*"));
-        EditText nombre=campo("Nombre",android.text.InputType.TYPE_CLASS_TEXT);
-        Spinner categoria=opciones("Categoría","Camiseta","Pantalón","Jersey","Chaqueta","Abrigo","Calzado","Accesorios","Otros");
-        Spinner clima=opciones("Clima ideal","Templado","Frío","Calor","Lluvia","Todo el año");
-        Button guardar=boton("Guardar prenda",v->{
+        iniciar(R.layout.prenda,id==null ? "Nueva prenda" : "Editar prenda");
+        foto=findViewById(R.id.foto);
+        accion(R.id.galeria,v->elegir.launch("image/*"));
+        accion(R.id.camara,v->tomar());
+        EditText nombre=findViewById(R.id.nombre);
+        Spinner propietario=findViewById(R.id.propietario);
+        List<String> ids=new ArrayList<>(), etiquetas=new ArrayList<>();
+        ids.add("");etiquetas.add("Compartida");
+        Spinner categoria=opciones(R.id.categoria,"Camiseta","Pantalón","Jersey","Chaqueta","Abrigo","Calzado","Accesorios","Otros");
+        Spinner clima=opciones(R.id.clima,"Templado","Frío","Calor","Lluvia","Todo el año");
+        Button guardar=accion(R.id.guardar,v->{
+            if(procesando){aviso("Procesando fotografía…");return;}
             String n=nombre.getText().toString().trim();
             if(n.isEmpty() || n.length()>100){nombre.setError("Escribe entre 1 y 100 caracteres");return;}
             Map<String,Object> datos=new HashMap<>();
             datos.put("uidUsuario",uid);
             datos.put("id",ref.getId());
+            datos.put("idFamiliar",ids.get(propietario.getSelectedItemPosition()));
             datos.put("nombre",n);
             datos.put("categoria",categoria.getSelectedItem().toString());
             datos.put("climaIdeal",clima.getSelectedItem().toString());
@@ -38,27 +41,33 @@ public class PrendaActivity extends FormularioFoto {
             (id==null ? ref.set(datos) : ref.update(datos)).addOnSuccessListener(this,x->finish())
                 .addOnFailureListener(this,e->{v.setEnabled(true);aviso("No se pudo guardar la prenda");});
         });
-        if(id!=null){
-            guardar.setEnabled(false);
+        guardar.setEnabled(false);
+        findViewById(R.id.eliminar).setVisibility(android.view.View.GONE);
+        DatosInicialesFirestore.config(uid).document("perfiles").get().addOnSuccessListener(this,doc->{
+            for(String key:DatosInicialesFirestore.ids(doc)){
+                ids.add(key);
+                etiquetas.add(Objects.toString(doc.getString(key+".avatar"),"")+" "+doc.getString(key+".nombre"));
+            }
+            propietario.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,etiquetas));
+            propietario.setSelection(Math.max(0,ids.indexOf(getIntent().getStringExtra("perfil"))));
+            if(id==null){guardar.setEnabled(true);return;}
             ref.get().addOnSuccessListener(this,d->{
                 if(!d.exists()){finish();return;}
                 nombre.setText(d.getString("nombre"));
+                propietario.setSelection(Math.max(0,ids.indexOf(d.getString("idFamiliar"))));
                 seleccionar(categoria,d.getString("categoria"));
                 seleccionar(clima,d.getString("climaIdeal"));
                 cargarMiniatura(d.getString("fotoMiniatura"));
                 guardar.setEnabled(true);
             }).addOnFailureListener(this,e->{aviso("No se pudo abrir la prenda");finish();});
-            boton("Eliminar prenda",v->new AlertDialog.Builder(this).setTitle("¿Eliminar esta prenda?")
+            accion(R.id.eliminar,v->new AlertDialog.Builder(this).setTitle("¿Eliminar esta prenda?")
                 .setNegativeButton("Cancelar",null).setPositiveButton("Eliminar",(dialog,i)->ref.delete()
                 .addOnSuccessListener(this,x->finish()).addOnFailureListener(this,e->aviso("No se pudo eliminar"))).show());
-        }
+        }).addOnFailureListener(this,e->aviso("No se pudieron leer los perfiles"));
     }
-    private Spinner opciones(String titulo,String... valores){
-        texto(titulo,14);
-        Spinner s=new Spinner(this);
-        s.setContentDescription(titulo);
+    private Spinner opciones(int id,String... valores){
+        Spinner s=findViewById(id);
         s.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,new ArrayList<>(Arrays.asList(valores))));
-        panel.addView(s,new LinearLayout.LayoutParams(-1,dp(48)));
         return s;
     }
     @SuppressWarnings("unchecked")

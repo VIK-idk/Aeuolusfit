@@ -1,0 +1,9 @@
+
+    <LinearLayout  android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" xmlns:android="http://schemas.android.com/apk/res/android" android:paddingStart="@dimen/gutter" android:paddingEnd="@dimen/gutter">
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Armario" android:textColor="@color/ink" android:textSize="30sp" android:layout_marginBottom="8dp" android:fontFamily="serif" android:layout_marginTop="12dp"/>
+    <TextView android:id="@+id/perfil" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="16sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
+    <Button android:id="@+id/crear" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="+   Añadir prenda" android:textAllCaps="false" android:minHeight="54dp" />
+    <Spinner android:id="@+id/filtro" android:layout_width="match_parent" android:layout_height="48dp" android:contentDescription="Filtrar por categoría"/>
+    <TextView android:id="@+id/resumen" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="14sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/lista" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    </LinearLayout>

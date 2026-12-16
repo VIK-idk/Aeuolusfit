@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="wrap_content" xmlns:android="http://schemas.android.com/apk/res/android">
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#F7F5EF"
+    android:background="@color/paper"
     android:padding="24dp"
     android:gravity="center_horizontal">
 
@@ -19,7 +20,7 @@
             android:layout_height="40dp"
             android:background="@android:color/transparent"
             android:src="@android:drawable/ic_menu_close_clear_cancel"
-            app:tint="#3E2723"
+            app:tint="@color/ink"
             android:contentDescription="Cerrar" />
     </LinearLayout>
 
@@ -29,7 +30,7 @@
         android:text="TU ARMARIO, CONECTADO CONTIGO"
         android:textSize="10sp"
         android:textStyle="bold"
-        android:textColor="#4F6342"
+        android:textColor="@color/leaf"
         android:layout_marginTop="8dp"
         android:letterSpacing="0.05"/>
 
@@ -39,7 +40,7 @@
         android:text="AeolusFit"
         android:fontFamily="serif"
         android:textSize="32sp"
-        android:textColor="#3E2723"
+        android:textColor="@color/ink"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="16dp"/>
 
@@ -57,7 +58,7 @@
         android:text="Un armario inteligente que te ayuda a elegir qué ponerte cada día"
         android:textSize="16sp"
         android:fontFamily="serif"
-        android:textColor="#3E2723"
+        android:textColor="@color/ink"
         android:gravity="center"
         android:layout_marginBottom="20dp"
         android:paddingStart="16dp"
@@ -68,7 +69,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:cardCornerRadius="16dp"
-        app:cardBackgroundColor="#E8EFE5"
+        app:cardBackgroundColor="@color/sheet"
         app:cardElevation="0dp"
         app:strokeWidth="0dp"
         android:layout_marginBottom="24dp">
@@ -85,15 +86,15 @@
                 android:text="🌱  Nuestro propósito"
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:textColor="#3E2723"
+                android:textColor="@color/ink"
                 android:layout_marginBottom="6dp"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Hacer más fácil vestirte cada mañana. Conectar tu estilo con la tecnología para aprovechar what ya tienes y elegir con más confianza."
+                android:text="Hacer más fácil vestirte cada mañana. Conectar tu estilo con la tecnología para aprovechar lo que ya tienes y elegir con más confianza."
                 android:textSize="13sp"
-                android:textColor="#5E635B"
+                android:textColor="@color/muted"
                 android:lineSpacingExtra="3dp"/>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
@@ -101,9 +102,10 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tecnología que encaja contigo."
-        android:textSize="12sp"
-        android:textColor="#8C9188"
+        android:text="Predicción horaria de AEMET. Municipios y coordenadas adaptados de https://municipedia.com/datos-abiertos/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Fotos de RDNE Stock project en Pexels."
+        android:autoLink="web" android:textSize="12sp"
+        android:textColor="@color/muted"
         android:layout_marginBottom="8dp"/>
 
 </LinearLayout>
+</ScrollView>

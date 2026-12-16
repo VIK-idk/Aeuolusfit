@@ -1,0 +1,6 @@
+<resources><color name="paper">#172018</color>
+<color name="sheet">#243126</color>
+<color name="ink">#F6F4EA</color>
+<color name="leaf">#C0DAAB</color>
+<color name="onleaf">#172018</color>
+<color name="muted">#C7CFC1</color><bool name="lightBars">false</bool><color name="warning">#FFB68A</color></resources>

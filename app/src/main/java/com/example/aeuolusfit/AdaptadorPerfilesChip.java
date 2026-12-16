@@ -52,17 +52,17 @@ public class AdaptadorPerfilesChip extends RecyclerView.Adapter<AdaptadorPerfile
             }
 
             if (seleccionado) {
-                cardChip.setCardBackgroundColor(Color.parseColor("#4F6342"));
+                cardChip.setCardBackgroundColor(itemView.getContext().getColor(R.color.leaf));
                 cardChip.setStrokeWidth(0);
                 tvNombreChip.setText(familiar.getNombre() + " ✓");
-                tvNombreChip.setTextColor(Color.WHITE);
+                tvNombreChip.setTextColor(itemView.getContext().getColor(R.color.onleaf));
                 tvNombreChip.setTypeface(null, Typeface.BOLD);
             } else {
-                cardChip.setCardBackgroundColor(Color.WHITE);
+                cardChip.setCardBackgroundColor(itemView.getContext().getColor(R.color.paper));
                 cardChip.setStrokeWidth(3);
                 cardChip.setStrokeColor(Color.parseColor("#D4D6CF"));
                 tvNombreChip.setText(familiar.getNombre());
-                tvNombreChip.setTextColor(Color.parseColor("#686D65"));
+                tvNombreChip.setTextColor(itemView.getContext().getColor(R.color.muted));
                 tvNombreChip.setTypeface(null, Typeface.NORMAL);
             }
         }
@@ -84,11 +84,7 @@ public class AdaptadorPerfilesChip extends RecyclerView.Adapter<AdaptadorPerfile
         holder.itemView.setOnClickListener(v -> {
             int posActual = holder.getBindingAdapterPosition();
             if (posActual != RecyclerView.NO_POSITION) {
-                // Deseleccionar todos y activar únicamente el actual
-                for (int i = 0; i < listaPerfiles.size(); i++) {
-                    listaPerfiles.get(i).setSeleccionado(i == posActual);
-                }
-                notifyDataSetChanged();
+                
 
                 if (listener != null) {
                     listener.onPerfilClick(listaPerfiles.get(posActual), posActual);

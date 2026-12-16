@@ -24,10 +24,11 @@ public class EditarPerfilActivity extends Formulario {
         id = getIntent().getStringExtra("id");
         nuevo = id == null;
         if (nuevo) id = "perfil_" + System.currentTimeMillis() + "_" + UUID.randomUUID();
-        iniciar(nuevo ? "Crear perfil" : "Editar perfil");
+        iniciar(R.layout.editar_perfil,nuevo ? "Crear perfil" : "Editar perfil");
         avatar = Objects.toString(getIntent().getStringExtra("avatar"),"🌿");
         if (avatar.isEmpty()) avatar="🌿";
-        TextView icono = texto(avatar + "   Cambiar avatar",20);
+        TextView icono = findViewById(R.id.avatar);
+        icono.setText(avatar+"   Cambiar avatar");
         icono.setOnClickListener(v -> {
             String[] opciones = {"🌿","🦊","🐼","🌙","🌻","🐳","🐱","☀️","🍄","🦉"};
             new AlertDialog.Builder(this).setTitle("Elige un avatar").setItems(opciones,(d,i)-> {
@@ -35,17 +36,11 @@ public class EditarPerfilActivity extends Formulario {
                 icono.setText(avatar + "   Cambiar avatar");
             }).show();
         });
-        nombre = campo("Nombre",android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        nombre=findViewById(R.id.nombre);
         nombre.setText(getIntent().getStringExtra("nombre"));
-        texto("Sensibilidad térmica",21);
-        texto("−10°  Friolero      ·      Neutro      ·      Caluroso  +10°",14);
-        grados = new SeekBar(this);
-        grados.setMax(20);
+        grados=findViewById(R.id.grados);
         grados.setProgress(10 + (int)getIntent().getDoubleExtra("ajuste",0));
-        grados.setMinimumHeight(dp(48));
-        grados.setContentDescription("Ajuste térmico");
-        panel.addView(grados);
-        TextView valor = texto("",18);
+        TextView valor=findViewById(R.id.valor);
         Runnable mostrar = () -> {
             int ajuste = grados.getProgress()-10;
             valor.setText(String.format(Locale.getDefault(),"%+d °C   ·   A 20 °C sentirías %d °C", ajuste,20+ajuste));
@@ -56,16 +51,14 @@ public class EditarPerfilActivity extends Formulario {
             public void onStartTrackingTouch(SeekBar s){}
             public void onStopTrackingTouch(SeekBar s){}
         });
-        rotacion = new CheckBox(this);
-        rotacion.setText("Incluir en la rotación del M5Stack");
-        rotacion.setTextColor(0xff33422d);
+        ((CheckBox)findViewById(R.id.aprender)).setChecked(getIntent().getBooleanExtra("aprendizaje",true));
+        rotacion=findViewById(R.id.rotacion);
         rotacion.setChecked(getIntent().getBooleanExtra("rotacion",true));
-        panel.addView(rotacion);
-        texto("El ajuste aprende de tus comentarios sobre frío y calor.",14);
-        guardar = boton("Guardar perfil",v -> aplicar(false));
-        if (!nuevo) boton("Eliminar perfil",v -> new AlertDialog.Builder(this)
+        guardar=accion(R.id.guardar,v -> aplicar(false));
+        findViewById(R.id.eliminar).setVisibility(nuevo?android.view.View.GONE:android.view.View.VISIBLE);
+        if (!nuevo) accion(R.id.eliminar,v -> new AlertDialog.Builder(this)
                 .setTitle("¿Eliminar este perfil?")
-                .setMessage("Se retirará de la app y de la rotación del M5Stack.")
+                .setMessage("Se retirará del M5Stack. Sus prendas quedarán en Sin perfil para que puedas reasignarlas.")
                 .setNegativeButton("Cancelar",null).setPositiveButton("Eliminar",(d,i)->aplicar(true)).show())
                 .setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xff934a40));
     }
@@ -80,6 +73,7 @@ public class EditarPerfilActivity extends Formulario {
         }
         Map<String,Object> perfil = new HashMap<>();
         perfil.put("nombre",n);
+        perfil.put("aprendizaje",((CheckBox)findViewById(R.id.aprender)).isChecked());
         perfil.put("ajuste",(double)grados.getProgress()-10);
         perfil.put("avatar",avatar);
         perfil.put("rotacion",rotacion.isChecked());

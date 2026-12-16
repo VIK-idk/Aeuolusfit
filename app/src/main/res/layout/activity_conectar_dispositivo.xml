@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAF9F4"
+    android:background="@color/paper"
     android:fillViewport="true"
     android:fitsSystemWindows="true">
 
@@ -24,7 +24,7 @@
                 android:layout_height="wrap_content"
                 android:text="←  Armario"
                 android:textSize="15sp"
-                android:textColor="#686D65"
+                android:textColor="@color/muted"
                 android:padding="4dp"
                 android:clickable="true"
                 android:focusable="true"/>
@@ -39,7 +39,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/sello"
-                    app:tint="#4F6342"/>
+                    app:tint="@color/leaf"/>
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -47,7 +47,7 @@
                     android:text="AeolusFit"
                     android:textStyle="bold"
                     android:textSize="15sp"
-                    android:textColor="#4F6342"/>
+                    android:textColor="@color/leaf"/>
             </LinearLayout>
         </RelativeLayout>
 
@@ -78,7 +78,7 @@
                     android:layout_marginTop="6dp"
                     android:text="1. Preparar\ndispositivo"
                     android:textSize="11sp"
-                    android:textColor="#686D65"/>
+                    android:textColor="@color/muted"/>
             </LinearLayout>
 
             <!-- Paso 2 -->
@@ -101,7 +101,7 @@
                     android:layout_marginTop="6dp"
                     android:text="2. Conectar"
                     android:textSize="11sp"
-                    android:textColor="#686D65"/>
+                    android:textColor="@color/muted"/>
             </LinearLayout>
 
             <!-- Paso 3 -->
@@ -123,7 +123,7 @@
                     android:layout_marginTop="6dp"
                     android:text="3. Comprobar\nconexión"
                     android:textSize="11sp"
-                    android:textColor="#686D65"/>
+                    android:textColor="@color/muted"/>
             </LinearLayout>
         </LinearLayout>
 
@@ -136,7 +136,7 @@
             android:text="Conecta tu hogar"
             android:fontFamily="serif"
             android:textSize="32sp"
-            android:textColor="#2C3329"/>
+            android:textColor="@color/ink"/>
 
         <TextView
             android:id="@+id/tvSubtituloWizard"
@@ -145,14 +145,14 @@
             android:layout_marginTop="8dp"
             android:text="Un pequeño paso para cuidar de tu día. Te acompañamos de principio a fin."
             android:textSize="15sp"
-            android:textColor="#686D65"/>
+            android:textColor="@color/muted"/>
 
         <!-- Ilustración Central con Badge de Estado -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="220dp"
             android:layout_marginTop="20dp"
-            app:cardBackgroundColor="#EAEFE5"
+            app:cardBackgroundColor="@color/sheet"
             app:cardCornerRadius="24dp"
             app:cardElevation="0dp">
 
@@ -175,7 +175,7 @@
                     android:layout_alignParentEnd="true"
                     android:visibility="gone"
                     app:cardCornerRadius="24dp"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="@color/paper"
                     app:cardElevation="2dp">
                     <TextView
                         android:id="@+id/tvIconoBadgeWizard"
@@ -185,7 +185,7 @@
                         android:text="✓"
                         android:textSize="20sp"
                         android:textStyle="bold"
-                        android:textColor="#4F6342"/>
+                        android:textColor="@color/leaf"/>
                 </com.google.android.material.card.MaterialCardView>
             </RelativeLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -204,7 +204,7 @@
                 android:text="¿Qué quieres conectar?"
                 android:textStyle="bold"
                 android:textSize="15sp"
-                android:textColor="#2C3329"
+                android:textColor="@color/ink"
                 android:layout_marginBottom="12dp"/>
 
             <!-- Opción 1: Armario inteligente -->
@@ -212,10 +212,10 @@
                 android:id="@+id/cardElegirArmario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="#EAEFE5"
+                app:cardBackgroundColor="@color/sheet"
                 app:cardCornerRadius="16dp"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#4F6342"
+                app:strokeColor="@color/leaf"
                 app:cardElevation="0dp"
                 android:clickable="true"
                 android:focusable="true">
@@ -234,14 +234,14 @@
                             android:text="👕  Armario inteligente"
                             android:textStyle="bold"
                             android:textSize="16sp"
-                            android:textColor="#2C3329"/>
+                            android:textColor="@color/ink"/>
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="Iluminación y ajustes del armario"
                             android:textSize="13sp"
-                            android:textColor="#686D65"/>
+                            android:textColor="@color/muted"/>
                     </LinearLayout>
                     <RadioButton
                         android:id="@+id/rbArmario"
@@ -260,7 +260,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/paper"
                 app:cardCornerRadius="16dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="#D4D6CF"
@@ -282,14 +282,14 @@
                             android:text="🌡️  Módulo exterior"
                             android:textStyle="bold"
                             android:textSize="16sp"
-                            android:textColor="#2C3329"/>
+                            android:textColor="@color/ink"/>
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="El tiempo, desde tu hogar"
                             android:textSize="13sp"
-                            android:textColor="#686D65"/>
+                            android:textColor="@color/muted"/>
                     </LinearLayout>
                     <RadioButton
                         android:id="@+id/rbModulo"
@@ -317,7 +317,7 @@
                 android:id="@+id/cardResumenDispositivoWizard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/paper"
                 app:cardCornerRadius="16dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="#E0E0E0"
@@ -334,7 +334,7 @@
                         android:text="👕  Armario inteligente"
                         android:textStyle="bold"
                         android:textSize="16sp"
-                        android:textColor="#2C3329"/>
+                        android:textColor="@color/ink"/>
                     <TextView
                         android:id="@+id/tvSubestadoDispositivoElegido"
                         android:layout_width="wrap_content"
@@ -342,7 +342,7 @@
                         android:layout_marginTop="2dp"
                         android:text="Dispositivo elegido"
                         android:textSize="13sp"
-                        android:textColor="#686D65"/>
+                        android:textColor="@color/muted"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -357,7 +357,7 @@
                     android:layout_width="36dp"
                     android:layout_height="36dp"
                     app:cardCornerRadius="10dp"
-                    app:cardBackgroundColor="#EAEFE5"
+                    app:cardBackgroundColor="@color/sheet"
                     app:cardElevation="0dp">
                     <TextView
                         android:id="@+id/tvIconoInst1"
@@ -365,7 +365,7 @@
                         android:layout_height="match_parent"
                         android:gravity="center"
                         android:text="⏻"
-                        android:textColor="#4F6342"
+                        android:textColor="@color/leaf"
                         android:textStyle="bold"/>
                 </com.google.android.material.card.MaterialCardView>
                 <LinearLayout
@@ -380,7 +380,7 @@
                         android:text="Comprueba que está encendido"
                         android:textStyle="bold"
                         android:textSize="15sp"
-                        android:textColor="#2C3329"/>
+                        android:textColor="@color/ink"/>
                     <TextView
                         android:id="@+id/tvDescInst1"
                         android:layout_width="wrap_content"
@@ -388,7 +388,7 @@
                         android:layout_marginTop="2dp"
                         android:text="Antes de continuar, asegúrate de que tu armario esté encendido."
                         android:textSize="13sp"
-                        android:textColor="#686D65"/>
+                        android:textColor="@color/muted"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -404,14 +404,14 @@
                     android:layout_width="36dp"
                     android:layout_height="36dp"
                     app:cardCornerRadius="10dp"
-                    app:cardBackgroundColor="#EAEFE5"
+                    app:cardBackgroundColor="@color/sheet"
                     app:cardElevation="0dp">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="center"
                         android:text="📱"
-                        android:textColor="#4F6342"/>
+                        android:textColor="@color/leaf"/>
                 </com.google.android.material.card.MaterialCardView>
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -424,14 +424,14 @@
                         android:text="Quédate cerca"
                         android:textStyle="bold"
                         android:textSize="15sp"
-                        android:textColor="#2C3329"/>
+                        android:textColor="@color/ink"/>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="Acerca el móvil al armario y sigue los pasos de la app."
                         android:textSize="13sp"
-                        android:textColor="#686D65"/>
+                        android:textColor="@color/muted"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -442,7 +442,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:visibility="gone"
-                app:cardBackgroundColor="#EAEFE5"
+                app:cardBackgroundColor="@color/sheet"
                 app:cardCornerRadius="14dp"
                 app:cardElevation="0dp">
                 <TextView
@@ -452,7 +452,7 @@
                     android:padding="14dp"
                     android:text="🌿  No necesitas hacerlo deprisa. Te guiaremos en cada paso."
                     android:textSize="13sp"
-                    android:textColor="#4F6342"/>
+                    android:textColor="@color/leaf"/>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
@@ -466,7 +466,7 @@
             android:textAllCaps="false"
             android:textSize="16sp"
             app:cornerRadius="14dp"
-            app:backgroundTint="#4F6342"/>
+            app:backgroundTint="@color/leaf"/>
 
         <!-- Enlace Secundario: Volver / Volver a Armario -->
         <TextView
@@ -478,7 +478,7 @@
             android:gravity="center"
             android:text="Volver a Armario"
             android:textSize="14sp"
-            android:textColor="#686D65"
+            android:textColor="@color/muted"
             android:clickable="true"
             android:focusable="true"/>
 

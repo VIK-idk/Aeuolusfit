@@ -8,6 +8,19 @@ import com.google.firebase.firestore.*;
 import java.util.*;
 
 public class PrendaActivity extends FormularioFoto {
+    private void listo(){
+        findViewById(R.id.camara).setEnabled(true);
+        findViewById(R.id.galeria).setEnabled(true);
+        findViewById(R.id.guardar).setEnabled(true);
+    }
+    @Override protected void onSaveInstanceState(Bundle b){
+        super.onSaveInstanceState(b);
+        Spinner s=findViewById(R.id.propietario);
+        if(s.getTag() instanceof List && s.getSelectedItemPosition()>=0){
+            List<?> ids=(List<?>)s.getTag();
+            b.putString("dueño",(String)ids.get(s.getSelectedItemPosition()));
+        }
+    }
     @Override protected void onCreate(Bundle b){
         super.onCreate(b);
         String uid=FirebaseAuth.getInstance().getUid();
@@ -42,23 +55,28 @@ public class PrendaActivity extends FormularioFoto {
                 .addOnFailureListener(this,e->{v.setEnabled(true);aviso("No se pudo guardar la prenda");});
         });
         guardar.setEnabled(false);
+        findViewById(R.id.camara).setEnabled(false);
+        findViewById(R.id.galeria).setEnabled(false);
         findViewById(R.id.eliminar).setVisibility(android.view.View.GONE);
         DatosInicialesFirestore.config(uid).document("perfiles").get().addOnSuccessListener(this,doc->{
             for(String key:DatosInicialesFirestore.ids(doc)){
                 ids.add(key);
                 etiquetas.add(Objects.toString(doc.getString(key+".avatar"),"")+" "+doc.getString(key+".nombre"));
             }
+            propietario.setTag(ids);
             propietario.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,etiquetas));
-            propietario.setSelection(Math.max(0,ids.indexOf(getIntent().getStringExtra("perfil"))));
-            if(id==null){guardar.setEnabled(true);return;}
+            propietario.setSelection(Math.max(0,ids.indexOf(b!=null&&b.containsKey("dueño")?b.getString("dueño"):getIntent().getStringExtra("perfil"))));
+            if(id==null){listo();return;}
             ref.get().addOnSuccessListener(this,d->{
                 if(!d.exists()){finish();return;}
-                nombre.setText(d.getString("nombre"));
-                propietario.setSelection(Math.max(0,ids.indexOf(d.getString("idFamiliar"))));
-                seleccionar(categoria,d.getString("categoria"));
-                seleccionar(clima,d.getString("climaIdeal"));
+                if(b==null||!b.containsKey("dueño")){
+                    nombre.setText(d.getString("nombre"));
+                    propietario.setSelection(Math.max(0,ids.indexOf(d.getString("idFamiliar"))));
+                    seleccionar(categoria,d.getString("categoria"));
+                    seleccionar(clima,d.getString("climaIdeal"));
+                }
                 cargarMiniatura(d.getString("fotoMiniatura"));
-                guardar.setEnabled(true);
+                listo();
             }).addOnFailureListener(this,e->{aviso("No se pudo abrir la prenda");finish();});
             accion(R.id.eliminar,v->new AlertDialog.Builder(this).setTitle("¿Eliminar esta prenda?")
                 .setNegativeButton("Cancelar",null).setPositiveButton("Eliminar",(dialog,i)->ref.delete()

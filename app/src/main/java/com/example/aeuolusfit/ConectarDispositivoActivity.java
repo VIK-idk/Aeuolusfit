@@ -154,14 +154,14 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
         rbModulo.setChecked(!esArmario);
 
         if (esArmario) {
-            cardElegirArmario.setCardBackgroundColor(Color.parseColor("#EAEFE5"));
-            cardElegirArmario.setStrokeColor(Color.parseColor("#4F6342"));
-            cardElegirModulo.setCardBackgroundColor(Color.WHITE);
+            cardElegirArmario.setCardBackgroundColor(getColor(R.color.sheet));
+            cardElegirArmario.setStrokeColor(getColor(R.color.leaf));
+            cardElegirModulo.setCardBackgroundColor(getColor(R.color.paper));
             cardElegirModulo.setStrokeColor(Color.parseColor("#D4D6CF"));
         } else {
-            cardElegirModulo.setCardBackgroundColor(Color.parseColor("#EAEFE5"));
-            cardElegirModulo.setStrokeColor(Color.parseColor("#4F6342"));
-            cardElegirArmario.setCardBackgroundColor(Color.WHITE);
+            cardElegirModulo.setCardBackgroundColor(getColor(R.color.sheet));
+            cardElegirModulo.setStrokeColor(getColor(R.color.leaf));
+            cardElegirArmario.setCardBackgroundColor(getColor(R.color.paper));
             cardElegirArmario.setStrokeColor(Color.parseColor("#D4D6CF"));
         }
     }
@@ -172,7 +172,7 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
         String nombreDisp = conectaArmario ? "👕  Armario inteligente" : "🌡️  Módulo exterior";
         tvNombreDispositivoElegido.setText(nombreDisp);
 
-        int verde = Color.parseColor("#4F6342");
+        int verde = getColor(R.color.leaf);
         int gris = Color.parseColor("#E0DED7");
         barraPaso1.setBackgroundColor(paso >= 1 ? verde : gris);
         barraPaso2.setBackgroundColor(paso >= 2 ? verde : gris);
@@ -220,8 +220,8 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
             tvIconoInst1.setText("🔍");
             tvTituloInst1.setText("Inicia la búsqueda");
             tvDescInst1.setText("Mantén el dispositivo encendido y pulsa Continuar para introducir su código.");
-            cardBannerInfoWizard.setCardBackgroundColor(Color.parseColor("#EAEFE5"));
-            tvBannerInfoWizard.setTextColor(Color.parseColor("#4F6342"));
+            cardBannerInfoWizard.setCardBackgroundColor(getColor(R.color.sheet));
+            tvBannerInfoWizard.setTextColor(getColor(R.color.leaf));
             tvBannerInfoWizard.setText("🌿  No necesitas hacerlo deprisa. Te guiaremos en cada paso.");
             btnContinuarWizard.setText("Introducir código");
             tvVolverInferiorWizard.setText("Volver");
@@ -229,7 +229,7 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
         } else if (paso == 3) {
             cardBadgeEstadoWizard.setVisibility(View.VISIBLE);
             tvIconoBadgeWizard.setText("↻");
-            tvIconoBadgeWizard.setTextColor(Color.parseColor("#4F6342"));
+            tvIconoBadgeWizard.setTextColor(getColor(R.color.leaf));
             layoutInstruccion2.setVisibility(View.GONE);
             cardBannerInfoWizard.setVisibility(View.VISIBLE);
 
@@ -239,8 +239,8 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
             tvIconoInst1.setText("📋");
             tvTituloInst1.setText("Un último vistazo");
             tvDescInst1.setText("Estamos verificando los sensores IoT.");
-            cardBannerInfoWizard.setCardBackgroundColor(Color.parseColor("#EAEFE5"));
-            tvBannerInfoWizard.setTextColor(Color.parseColor("#4F6342"));
+            cardBannerInfoWizard.setCardBackgroundColor(getColor(R.color.sheet));
+            tvBannerInfoWizard.setTextColor(getColor(R.color.leaf));
             tvBannerInfoWizard.setText("↻  Verificando conexión. Espera un instante...");
             btnContinuarWizard.setText("Verificando...");
             btnContinuarWizard.setEnabled(false);
@@ -265,7 +265,7 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
         } else if (paso == 4) {
             cardBadgeEstadoWizard.setVisibility(View.VISIBLE);
             tvIconoBadgeWizard.setText("✓");
-            tvIconoBadgeWizard.setTextColor(Color.parseColor("#4F6342"));
+            tvIconoBadgeWizard.setTextColor(getColor(R.color.leaf));
             layoutInstruccion2.setVisibility(View.GONE);
             cardBannerInfoWizard.setVisibility(View.VISIBLE);
 
@@ -275,8 +275,8 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
             tvIconoInst1.setText("✓");
             tvTituloInst1.setText("Dispositivo vinculado (" + codigoDispositivo + ")");
             tvDescInst1.setText("✓ Conexión verificada");
-            cardBannerInfoWizard.setCardBackgroundColor(Color.parseColor("#EAEFE5"));
-            tvBannerInfoWizard.setTextColor(Color.parseColor("#4F6342"));
+            cardBannerInfoWizard.setCardBackgroundColor(getColor(R.color.sheet));
+            tvBannerInfoWizard.setTextColor(getColor(R.color.leaf));
             tvBannerInfoWizard.setText("🌿  Ya puedes gestionarlo desde Hogar.");
             btnContinuarWizard.setText("Continuar");
             tvVolverInferiorWizard.setText("Volver a Hogar");
@@ -284,7 +284,7 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
         } else if (paso == 5) {
             cardBadgeEstadoWizard.setVisibility(View.VISIBLE);
             tvIconoBadgeWizard.setText("!");
-            tvIconoBadgeWizard.setTextColor(Color.parseColor("#8C5C54"));
+            tvIconoBadgeWizard.setTextColor(getColor(R.color.warning));
             layoutInstruccion2.setVisibility(View.GONE);
             cardBannerInfoWizard.setVisibility(View.VISIBLE);
 
@@ -294,8 +294,8 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
             tvIconoInst1.setText("⏻");
             tvTituloInst1.setText("Revisa lo más sencillo");
             tvDescInst1.setText("Comprueba que el dispositivo esté encendido y en rango de cobertura.");
-            cardBannerInfoWizard.setCardBackgroundColor(Color.parseColor("#F4E9E6"));
-            tvBannerInfoWizard.setTextColor(Color.parseColor("#8C5C54"));
+            cardBannerInfoWizard.setCardBackgroundColor(getColor(R.color.sheet));
+            tvBannerInfoWizard.setTextColor(getColor(R.color.warning));
             tvBannerInfoWizard.setText("🤍  No pasa nada. Puedes volver a intentarlo cuando quieras.");
             btnContinuarWizard.setText("Reintentar");
             tvVolverInferiorWizard.setText("Volver al paso anterior");

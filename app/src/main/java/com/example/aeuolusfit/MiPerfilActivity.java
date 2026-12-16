@@ -46,7 +46,8 @@ public class MiPerfilActivity extends FormularioFoto {
             Map<String,Object> datos=new HashMap<>();
             datos.put("nombre",n);
             datos.put("telefono",t);
-            if(!guardarCiudad(datos)||procesando)return;
+            if(procesando){aviso("Procesando fotografía…");return;}
+            if(!guardarCiudad(datos))return;
             try {
                 int anios=Integer.parseInt(edad.getText().toString());
                 if (anios<1 || anios>120) throw new NumberFormatException();
@@ -61,10 +62,12 @@ public class MiPerfilActivity extends FormularioFoto {
         });
         guardar.setEnabled(false);
         ref.get().addOnSuccessListener(this,d->{
-            nombre.setText(Objects.toString(d.getString("nombre"),u.getDisplayName()));
-            tel.setText(d.getString("telefono"));
-            ciudad.setText(d.getString("localidad"),false);
-            edad.setText(Objects.toString(d.get("edad"),""));
+            if(b==null){
+                nombre.setText(Objects.toString(d.getString("nombre"),u.getDisplayName()));
+                tel.setText(d.getString("telefono"));
+                ciudad.setText(d.getString("localidad"),false);
+                edad.setText(Objects.toString(d.get("edad"),""));
+            }
             if (!cambio && d.getString("fotoMiniatura")!=null) {
                 try {
                     byte[] bytes=Base64.decode(d.getString("fotoMiniatura"),Base64.DEFAULT);

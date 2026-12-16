@@ -39,9 +39,13 @@ public class HoyFragment extends Fragment {
         vm.aviso.observe(getViewLifecycleOwner(),s->{
             if(s!=null){Toast.makeText(requireContext(),s,Toast.LENGTH_SHORT).show();vm.aviso.setValue(null);}
         });
+        vm.revisionPerfiles.observe(getViewLifecycleOwner(),n->{
+            chips.notifyDataSetChanged();
+            if(vm.perfil!=null)ui.chips.scrollToPosition(vm.perfiles.indexOf(vm.perfil));
+        });
         vm.cambios.observe(getViewLifecycleOwner(),t->{
             Familiar f=vm.perfil;
-            chips.notifyDataSetChanged();
+
             ui.chips.setVisibility(f==null?View.GONE:View.VISIBLE);
             ui.ciudad.setText(vm.ciudad);
             ui.temperatura.setText(vm.temperatura==null?"— °C":String.format(Locale.getDefault(),"%.1f °C",vm.temperatura));

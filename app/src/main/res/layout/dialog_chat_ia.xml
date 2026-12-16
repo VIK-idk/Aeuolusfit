@@ -27,6 +27,7 @@
                 android:background="@color/paper">
 
                 <LinearLayout
+                    android:layout_toStartOf="@id/btnCerrarChat"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -38,7 +39,7 @@
                         app:cardCornerRadius="20dp"
                         app:cardBackgroundColor="@color/leaf"
                         app:cardElevation="0dp">
-                        <ImageView
+                        <ImageView android:importantForAccessibility="no"
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
@@ -56,7 +57,7 @@
                             android:id="@+id/tvTituloChatIA"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Asistente AeolusFit"
+                            android:text="@string/ui_asistente_aeolusfit"
                             android:textStyle="bold"
                             android:textSize="16sp"
                             android:textColor="@color/ink"/>
@@ -65,7 +66,7 @@
                             android:id="@+id/tvSubtituloChatIA"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Asistente de vestuario"
+                            android:text="@string/ui_asistente_de_vestuario"
                             android:textSize="12sp"
                             android:textColor="@color/leaf"/>
                     </LinearLayout>
@@ -78,7 +79,7 @@
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:gravity="center"
-                    android:text="✕"
+                    android:text="@string/ui_simbolo_4"
                     android:textSize="18sp"
                     android:textColor="@color/muted"
                     android:clickable="true"
@@ -102,8 +103,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginBottom="4dp"
-                android:text="AeolusFit está pensando..."
-                android:textSize="11sp"
+                android:text="@string/ui_aeolusfit_esta_pensando"
+                android:textSize="12sp"
                 android:textColor="@color/muted"
                 android:visibility="gone"/>
 
@@ -116,15 +117,15 @@
                 android:gravity="center_vertical"
                 android:background="@color/paper">
 
-                <EditText
+                <EditText android:importantForAutofill="no"
                     android:id="@+id/etMensajeChat"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
-                    android:background="@android:drawable/editbox_background_normal"
+                    android:background="@drawable/sheet"
                     android:paddingStart="14dp"
                     android:paddingEnd="14dp"
-                    android:hint="Pregunta por tu conjunto…"
+                    android:hint="@string/ui_pregunta_por_tu_conjunto"
                     android:textSize="14sp"
                     android:inputType="textCapSentences"
                     android:textColor="@color/ink"/>
@@ -143,7 +144,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="center"
-                        android:text="➤"
+                        android:text="@string/ui_simbolo_5"
                         android:textColor="@color/onleaf"
                         android:textSize="16sp"/>
                 </com.google.android.material.card.MaterialCardView>

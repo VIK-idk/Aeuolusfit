@@ -24,7 +24,7 @@
             app:cardBackgroundColor="@color/sheet"
             app:cardElevation="0dp"
             android:layout_marginTop="2dp">
-            <ImageView
+            <ImageView android:importantForAccessibility="no"
                 android:layout_width="16dp"
                 android:layout_height="16dp"
                 android:layout_gravity="center"
@@ -51,7 +51,7 @@
                     android:id="@+id/tvTextoIA"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Hola, ¿cómo te has sentido hoy con el conjunto?"
+                    android:text="@string/ui_hola_como_te_has_sentido_hoy_con_el_conjun"
                     android:textSize="14sp"
                     android:textColor="@color/ink"/>
 
@@ -60,8 +60,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="14:30"
-                    android:textSize="10sp"
+                    android:text="@string/ui_14_30"
+                    android:textSize="12sp"
                     android:textColor="@color/muted"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -94,7 +94,7 @@
                     android:id="@+id/tvTextoUsuario"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="La chaqueta me vino bien, pero por la tarde pasé frío."
+                    android:text="@string/ui_la_chaqueta_me_vino_bien_pero_por_la_tarde"
                     android:textSize="14sp"
                     android:textColor="@color/onleaf"/>
 
@@ -104,8 +104,8 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
                     android:layout_marginTop="4dp"
-                    android:text="14:31"
-                    android:textSize="10sp"
+                    android:text="@string/ui_14_31"
+                    android:textSize="12sp"
                     android:textColor="#D4DEC9"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

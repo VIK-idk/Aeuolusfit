@@ -21,14 +21,14 @@
             android:background="@android:color/transparent"
             android:src="@android:drawable/ic_menu_close_clear_cancel"
             app:tint="@color/ink"
-            android:contentDescription="Cerrar" />
+            android:contentDescription="@string/ui_cerrar" />
     </LinearLayout>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="TU ARMARIO, CONECTADO CONTIGO"
-        android:textSize="10sp"
+        android:text="@string/ui_tu_armario_conectado_contigo"
+        android:textSize="12sp"
         android:textStyle="bold"
         android:textColor="@color/leaf"
         android:layout_marginTop="8dp"
@@ -37,7 +37,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="AeolusFit"
+        android:text="@string/ui_aeolusfit"
         android:fontFamily="serif"
         android:textSize="32sp"
         android:textColor="@color/ink"
@@ -45,7 +45,7 @@
         android:layout_marginBottom="16dp"/>
 
     <!-- Imagen ilustrativa del armario -->
-    <ImageView
+    <ImageView android:importantForAccessibility="no"
         android:layout_width="180dp"
         android:layout_height="140dp"
         android:src="@drawable/armario"
@@ -55,7 +55,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Un armario inteligente que te ayuda a elegir qué ponerte cada día"
+        android:text="@string/ui_un_armario_inteligente_que_te_ayuda_a_eleg"
         android:textSize="16sp"
         android:fontFamily="serif"
         android:textColor="@color/ink"
@@ -83,7 +83,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🌱  Nuestro propósito"
+                android:text="@string/ui_nuestro_proposito"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:textColor="@color/ink"
@@ -92,7 +92,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Hacer más fácil vestirte cada mañana. Conectar tu estilo con la tecnología para aprovechar lo que ya tienes y elegir con más confianza."
+                android:text="@string/ui_hacer_mas_facil_vestirte_cada_manana_conec"
                 android:textSize="13sp"
                 android:textColor="@color/muted"
                 android:lineSpacingExtra="3dp"/>
@@ -102,7 +102,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Predicción horaria de AEMET. Municipios y coordenadas adaptados de https://municipedia.com/datos-abiertos/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Fotos de RDNE Stock project en Pexels."
+        android:text="@string/ui_prediccion_horaria_de_aemet_municipios_y_c"
         android:autoLink="web" android:textSize="12sp"
         android:textColor="@color/muted"
         android:layout_marginBottom="8dp"/>

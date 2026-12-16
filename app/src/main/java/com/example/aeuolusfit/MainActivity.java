@@ -30,10 +30,7 @@ public class MainActivity extends AppCompatActivity {
     private FirebaseAuth auth;
     private final String[] nombresPestanas = new String[]{"Hoy", "Armario", "Perfiles", "Hogar"};
     private final int[] iconosPestanas = new int[]{
-            android.R.drawable.ic_menu_day,
-            android.R.drawable.ic_menu_gallery,
-            android.R.drawable.ic_menu_myplaces,
-            android.R.drawable.ic_menu_manage
+            R.drawable.nav_hoy, R.drawable.nav_armario, R.drawable.nav_perfiles, R.drawable.nav_hogar
     };
 
     // Notificaciones

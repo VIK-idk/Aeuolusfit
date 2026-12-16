@@ -29,13 +29,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:text="L"
+                android:text="@string/ui_l"
                 android:textStyle="bold"
                 android:textSize="20sp"
                 android:textColor="@color/ink"/>
         </com.google.android.material.card.MaterialCardView>
 
         <LinearLayout
+            android:layout_toStartOf="@id/flecha"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_toEndOf="@id/cardAvatarFamilia"
@@ -47,7 +48,7 @@
                 android:id="@+id/tvNombreFamiliarItem"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Laura"
+                android:text="@string/ui_laura"
                 android:textStyle="bold"
                 android:textSize="17sp"
                 android:textColor="@color/ink"/>
@@ -57,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="35 años aprox."
+                android:text="@string/ui_35_anos_aprox"
                 android:textSize="13sp"
                 android:textColor="@color/muted"/>
 
@@ -66,17 +67,18 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="❄️ Suele tener frío"
+                android:text="@string/ui_suele_tener_frio"
                 android:textSize="12sp"
                 android:textColor="@color/leaf"/>
         </LinearLayout>
 
         <TextView
+            android:id="@+id/flecha"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:text="›"
+            android:text="@string/ui_simbolo_8"
             android:textSize="22sp"
             android:textColor="@color/muted"/>
     </RelativeLayout>

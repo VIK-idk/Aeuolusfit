@@ -25,7 +25,7 @@ public class EditarPerfilActivity extends Formulario {
         nuevo = id == null;
         if (nuevo) id = "perfil_" + System.currentTimeMillis() + "_" + UUID.randomUUID();
         iniciar(R.layout.editar_perfil,nuevo ? "Crear perfil" : "Editar perfil");
-        avatar = Objects.toString(getIntent().getStringExtra("avatar"),"🌿");
+        avatar = b==null?Objects.toString(getIntent().getStringExtra("avatar"),"🌿"):b.getString("avatar","🌿");
         if (avatar.isEmpty()) avatar="🌿";
         TextView icono = findViewById(R.id.avatar);
         icono.setText(avatar+"   Cambiar avatar");
@@ -61,6 +61,11 @@ public class EditarPerfilActivity extends Formulario {
                 .setMessage("Se retirará del M5Stack. Sus prendas quedarán en Sin perfil para que puedas reasignarlas.")
                 .setNegativeButton("Cancelar",null).setPositiveButton("Eliminar",(d,i)->aplicar(true)).show())
                 .setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xff934a40));
+    }
+
+    @Override protected void onSaveInstanceState(Bundle b){
+        super.onSaveInstanceState(b);
+        b.putString("avatar",avatar);
     }
 
     private void aplicar(boolean borrar) {

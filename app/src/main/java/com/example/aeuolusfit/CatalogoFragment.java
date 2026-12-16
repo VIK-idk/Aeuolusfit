@@ -11,13 +11,18 @@ import com.example.aeuolusfit.databinding.*;
 import java.util.*;
 
 public class CatalogoFragment extends Fragment {
+    private int columnas(){
+        android.content.res.Configuration c=getResources().getConfiguration();
+        int ancho=c.screenWidthDp-(c.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE?248:0);
+        return Math.max(ancho>=300?2:1,ancho/175);
+    }
     public CatalogoFragment(){super(R.layout.fragment_catalogo);}
     @Override public void onViewCreated(View v,Bundle saved){
         FragmentCatalogoBinding ui=FragmentCatalogoBinding.bind(v);
         HoyViewModel vm=new ViewModelProvider(requireActivity()).get(HoyViewModel.class);
         List<Prenda> prendas=new ArrayList<>();
         AdaptadorPrendas a=new AdaptadorPrendas(prendas);
-        ui.lista.setLayoutManager(new GridLayoutManager(requireContext(),Math.max(2,getResources().getConfiguration().screenWidthDp/175)));
+        ui.lista.setLayoutManager(new GridLayoutManager(requireContext(),columnas()));
         ui.lista.setAdapter(a);
         a.setOnItemClickListener(x->startActivity(new Intent(requireContext(),PrendaActivity.class).putExtra("id",(String)x.getTag())));
         ui.crear.setOnClickListener(x->startActivity(new Intent(requireContext(),PrendaActivity.class)
@@ -40,6 +45,6 @@ public class CatalogoFragment extends Fragment {
             public void onNothingSelected(AdapterView<?> v){}
             public void onItemSelected(AdapterView<?> v,View item,int pos,long id){mostrar.run();}
         });
-        vm.cambios.observe(getViewLifecycleOwner(),t->mostrar.run());
+        vm.revisionPrendas.observe(getViewLifecycleOwner(),t->mostrar.run());
     }
 }

@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:padding="12dp">
 
-        <ImageView
+        <ImageView android:importantForAccessibility="no"
             android:id="@+id/ivFotoPrenda"
             android:layout_width="0dp"
             android:layout_height="100dp"
@@ -32,7 +32,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Nombre Prenda"
+            android:text="@string/ui_nombre_prenda"
             android:textStyle="bold"
             android:textSize="14sp"
             android:textColor="@color/ink"
@@ -46,7 +46,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Categoría · Clima"
+            android:text="@string/ui_categoria_clima"
             android:textSize="12sp"
             android:textColor="@color/leaf"
             android:maxLines="1"

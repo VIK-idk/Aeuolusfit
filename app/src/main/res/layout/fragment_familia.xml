@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Perfiles"
+        android:text="@string/ui_perfiles"
         android:fontFamily="serif"
         android:textSize="32sp"
         android:textColor="@color/ink"/>
@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="16dp"
-        android:text="Toca un perfil para ajustar su temperatura o cambiar la rotación."
+        android:text="@string/ui_toca_un_perfil_para_ajustar_su_temperatura"
         android:textSize="14sp"
         android:textColor="@color/muted"/>
 
@@ -35,7 +35,7 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_marginTop="16dp"
-        android:text="+ Crear perfil"
+        android:text="@string/ui_crear_perfil"
         android:textAllCaps="false"
         android:textSize="16sp"
         app:cornerRadius="14dp"

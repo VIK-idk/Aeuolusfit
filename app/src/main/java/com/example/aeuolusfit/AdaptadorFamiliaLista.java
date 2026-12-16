@@ -42,7 +42,7 @@ public class AdaptadorFamiliaLista extends RecyclerView.Adapter<AdaptadorFamilia
         ((TextView)holder.itemView.findViewById(R.id.tvInicialFamiliarItem)).setText(familiar.getInicial());
         ((TextView)holder.itemView.findViewById(R.id.tvEdadFamiliarItem)).setText(
                 familiar.rotacion ? "En rotación · M5Stack" : "Fuera de rotación");
-        holder.tvNombre.setText(familiar.getNombre());
+        holder.tvNombre.setText(familiar.isSeleccionado()?familiar.getNombre()+"  ✓":familiar.getNombre());
         holder.tvSensacion.setText(familiar.getSensacionTermica());
 
         // 🔴 Configurar el evento de clic en la tarjeta para que responda al toque

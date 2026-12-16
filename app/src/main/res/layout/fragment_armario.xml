@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Hogar"
+            android:text="@string/ui_hogar"
             android:fontFamily="serif"
             android:textSize="36sp"
             android:textColor="@color/ink"/>
@@ -29,7 +29,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Tu hogar conectado, a tu manera."
+            android:text="@string/ui_tu_hogar_conectado_a_tu_manera"
             android:textSize="15sp"
             android:textColor="@color/muted"/>
 
@@ -41,9 +41,10 @@
             android:layout_marginBottom="12dp">
 
             <TextView
+                android:layout_toStartOf="@id/tvResumenDispositivos"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tus dispositivos"
+                android:text="@string/ui_tus_dispositivos"
                 android:textStyle="bold"
                 android:textSize="15sp"
                 android:textColor="@color/ink"/>
@@ -53,7 +54,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
-                android:text="Consultando…"
+                android:text="@string/ui_consultando"
                 android:textSize="13sp"
                 android:textColor="@color/leaf"/>
         </RelativeLayout>
@@ -82,7 +83,7 @@
                     app:cardCornerRadius="16dp"
                     app:cardBackgroundColor="@color/paper"
                     app:cardElevation="0dp">
-                    <ImageView
+                    <ImageView android:importantForAccessibility="no"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:src="@drawable/armario"
@@ -98,7 +99,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Armario inteligente"
+                        android:text="@string/ui_armario_inteligente_2"
                         android:textStyle="bold"
                         android:textSize="18sp"
                         android:textColor="@color/ink"/>
@@ -108,7 +109,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Estado: Cargando..."
+                        android:text="@string/ui_estado_cargando"
                         android:textSize="13sp"
                         android:textStyle="bold"
                         android:textColor="@color/leaf"/>
@@ -146,7 +147,7 @@
                         app:cardCornerRadius="16dp"
                         app:cardBackgroundColor="@color/sheet"
                         app:cardElevation="0dp">
-                        <ImageView
+                        <ImageView android:importantForAccessibility="no"
                             android:layout_width="44dp"
                             android:layout_height="44dp"
                             android:layout_gravity="center"
@@ -163,7 +164,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Módulo exterior"
+                            android:text="@string/ui_modulo_exterior_2"
                             android:textStyle="bold"
                             android:textSize="18sp"
                             android:textColor="@color/ink"/>
@@ -200,13 +201,13 @@
                                     android:id="@+id/tvTempModuloArmario"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="-- °C"
+                                    android:text="@string/ui_c"
                                     android:textSize="28sp"
                                     android:textColor="@color/ink"/>
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Temperatura"
+                                    android:text="@string/ui_temperatura"
                                     android:textSize="12sp"
                                     android:textColor="@color/muted"/>
                             </LinearLayout>
@@ -220,13 +221,13 @@
                                     android:id="@+id/tvHumModuloArmario"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="-- %"
+                                    android:text="@string/ui_simbolo_6"
                                     android:textSize="28sp"
                                     android:textColor="@color/ink"/>
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Humedad relativa"
+                                    android:text="@string/ui_humedad_relativa"
                                     android:textSize="12sp"
                                     android:textColor="@color/muted"/>
                             </LinearLayout>
@@ -239,21 +240,21 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/abrirCatalogo" android:layout_width="match_parent"
             android:layout_height="56dp" android:layout_marginTop="16dp"
-            android:text="Mis prendas   →" android:textAllCaps="false" app:cornerRadius="14dp"/>
+            android:text="@string/ui_mis_prendas" android:textAllCaps="false" app:cornerRadius="14dp"/>
         <TextView android:id="@+id/entornoMovil" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="14dp"
             android:textSize="14sp" android:textColor="@color/leaf"/>
         <com.google.android.material.button.MaterialButton
             android:id="@+id/monitorPuerta" android:layout_width="match_parent"
             android:layout_height="56dp" android:layout_marginTop="6dp"
-            android:text="Vigilar puerta durante 2 min" android:textAllCaps="false" app:cornerRadius="14dp"/>
+            android:text="@string/ui_vigilar_puerta_durante_2_min" android:textAllCaps="false" app:cornerRadius="14dp"/>
         <!-- Botón inferior: + Conectar dispositivo -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnIrConectarDispositivo"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="16dp"
-            android:text="+   Conectar dispositivo"
+            android:text="@string/ui_conectar_dispositivo"
             android:textAllCaps="false"
             android:textSize="15sp"
             android:textStyle="bold"

@@ -28,7 +28,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:text="L"
+                android:text="@string/ui_l"
                 android:textColor="@color/ink"
                 android:textStyle="bold"/>
         </com.google.android.material.card.MaterialCardView>
@@ -38,7 +38,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="Lucía"
+            android:text="@string/ui_lucia"
             android:textSize="14sp"/>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

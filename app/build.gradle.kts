@@ -11,6 +11,9 @@ android {
         applicationId = "com.example.aeuolusfit"
         minSdk = 24
         targetSdk = 34
+        val asistente = providers.gradleProperty("aeolusAsistenteUrl").orElse("").get()
+        require(asistente.isEmpty() || asistente.matches(Regex("https://[a-zA-Z0-9._/-]+")))
+        buildConfigField("String", "ASISTENTE_URL", "\"$asistente\"")
         versionCode = 1
         versionName = "1.0"
 
@@ -27,7 +30,11 @@ android {
         }
     }
 
-    buildFeatures { viewBinding = true }
+    testOptions { unitTests.isIncludeAndroidResources = true }
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -42,6 +49,8 @@ dependencies {
     implementation(libs.activity)
     implementation(libs.constraintlayout)
     testImplementation(libs.junit)
+    testImplementation("org.ow2.asm:asm:9.9")
+    testImplementation("org.robolectric:robolectric:4.14.1")
     testImplementation("net.sf.kxml:kxml2:2.3.0")
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

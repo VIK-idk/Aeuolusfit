@@ -22,13 +22,14 @@
 
         <!-- Logo y texto AeolusFit (Izquierda) -->
         <LinearLayout
+            android:layout_toStartOf="@id/btnPerfilTop"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true">
-            <ImageView
+            <ImageView android:importantForAccessibility="no"
                 android:layout_width="16dp"
                 android:layout_height="16dp"
                 android:src="@drawable/sello"
@@ -37,7 +38,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:text="AeolusFit"
+                android:text="@string/ui_aeolusfit"
                 android:textSize="19sp"
                 android:textStyle="bold"
                 android:textColor="@color/leaf"/>
@@ -46,7 +47,7 @@
         <!-- Botón Perfil Circular (Derecha) -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnPerfilTop"
-            android:contentDescription="Cuenta y ajustes"
+            android:contentDescription="@string/ui_cuenta_y_ajustes"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_alignParentEnd="true"
@@ -57,7 +58,7 @@
             android:clickable="true"
             android:focusable="true">
 
-            <ImageView
+            <ImageView android:importantForAccessibility="no"
                 android:id="@+id/fotoCabecera"
                 android:layout_width="24dp"
                 android:layout_height="24dp"

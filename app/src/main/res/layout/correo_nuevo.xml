@@ -1,2 +1,9 @@
-
-    <EditText xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/correo_nuevo" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Nuevo correo" android:inputType="textEmailAddress" android:minHeight="54dp"/>
+<EditText
+    android:autofillHints="emailAddress"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/correo_nuevo"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="@string/ui_nuevo_correo"
+    android:inputType="textEmailAddress"
+    android:minHeight="54dp"/>

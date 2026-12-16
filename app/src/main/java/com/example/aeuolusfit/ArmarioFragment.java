@@ -49,7 +49,6 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
     private MaterialCardView cardDispositivoArmario, cardDispositivoModulo;
     private MaterialButton btnIrConectarDispositivo;
 
-    private FirebaseFirestore db;
 
     public ArmarioFragment() {
         // Constructor público vacío requerido
@@ -61,7 +60,6 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
         View view = inflater.inflate(R.layout.fragment_armario, container, false);
 
         // 1. Inicializar Base de Datos
-        db = FirebaseFirestore.getInstance();
 
         // 2. Vincular elementos visuales (findViewById)
         tvEstadoPuerta = view.findViewById(R.id.tvEstadoPuerta);
@@ -98,7 +96,6 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
             }
             ContextCompat.startForegroundService(requireContext(),new Intent(requireContext(),MonitorArmario.class));
         });
-        escucharSensoresArmario();
 
         return view;
     }
@@ -106,7 +103,6 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
     private TextView resumen,subtitulo;
     private long clima,armario;
     private boolean sinAcceso;
-    private com.google.firebase.firestore.ListenerRegistration registro;
     private final android.os.Handler reloj=new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable actualizar=new Runnable(){
         public void run(){
@@ -124,12 +120,11 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
     };
     @Override public void onResume(){ super.onResume(); actualizar.run(); }
     @Override public void onPause(){ reloj.removeCallbacks(actualizar); super.onPause(); }
-    @Override public void onDestroyView(){ registro.remove(); super.onDestroyView(); }
 
-    private void escucharSensoresArmario() {
-        registro=db.collection("dispositivos_iot").document("M001").addSnapshotListener(com.google.firebase.firestore.MetadataChanges.INCLUDE,(doc,e)->{
-            if (getView()==null) return;
-            sinAcceso=e!=null;
+    @Override public void onViewCreated(@NonNull View view,Bundle estadoVista){
+        HoyViewModel vm=new androidx.lifecycle.ViewModelProvider(requireActivity()).get(HoyViewModel.class);
+        vm.modulo.observe(getViewLifecycleOwner(),doc->{
+            sinAcceso=doc==null;
             if(doc==null){
                 clima=armario=0;
                 tvTempModuloArmario.setText("— °C");
@@ -139,7 +134,6 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
                 if(isResumed())actualizar.run();
                 return;
             }
-            if(doc.getMetadata().isFromCache())return;
             Double t=doc.getDouble("temperatura"), h=doc.getDouble("humedad");
             Long c=doc.getLong("climaMs"),a=doc.getLong("armarioMs");
             clima=c==null ? 0:c;

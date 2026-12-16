@@ -1,21 +1,122 @@
-
-    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent" xmlns:android="http://schemas.android.com/apk/res/android" android:fillViewport="true" android:background="@color/paper">
-    <LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/gutter">
-    <Button android:id="@+id/volver" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="‹   Volver" android:textAllCaps="false" android:minHeight="54dp" style="@style/Widget.MaterialComponents.Button.TextButton"/>
-    <TextView android:id="@+id/titulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Prenda" android:textColor="@color/ink" android:textSize="30sp" android:layout_marginBottom="8dp" android:fontFamily="serif" android:layout_marginTop="12dp"/>
-    <ImageView android:id="@+id/foto" android:layout_width="match_parent" android:layout_height="190dp" android:src="@drawable/perchas" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
-    <Button android:id="@+id/camara" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tomar foto" android:textAllCaps="false" android:minHeight="54dp" />
-    <Button android:id="@+id/galeria" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Elegir de la galería" android:textAllCaps="false" android:minHeight="54dp" />
-    <LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/sheet" android:layout_marginBottom="14dp">
-    <EditText android:id="@+id/nombre" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Nombre de la prenda" android:inputType="textCapWords" android:minHeight="54dp"/>
-    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Disponible para" android:textColor="@color/ink" android:textSize="16sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
-    <Spinner android:id="@+id/propietario" android:layout_width="match_parent" android:layout_height="52dp" android:contentDescription="Disponible para"/>
-    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Categoría" android:textColor="@color/ink" android:textSize="16sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
-    <Spinner android:id="@+id/categoria" android:layout_width="match_parent" android:layout_height="52dp" android:contentDescription="Categoría"/>
-    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Clima ideal" android:textColor="@color/ink" android:textSize="16sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
-    <Spinner android:id="@+id/clima" android:layout_width="match_parent" android:layout_height="52dp" android:contentDescription="Clima ideal"/>
+<ScrollView
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fillViewport="true"
+    android:background="@color/paper">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/gutter">
+        <Button
+            android:id="@+id/volver"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_volver_2"
+            android:textAllCaps="false"
+            android:minHeight="54dp"
+            style="@style/Widget.MaterialComponents.Button.TextButton"/>
+        <TextView
+            android:id="@+id/titulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_prenda"
+            android:textColor="@color/ink"
+            android:textSize="30sp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="serif"
+            android:layout_marginTop="12dp"/>
+        <ImageView
+            android:id="@+id/foto"
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:src="@drawable/perchas"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no"/>
+        <Button
+            android:id="@+id/camara"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_tomar_foto"
+            android:textAllCaps="false"
+            android:minHeight="54dp" />
+        <Button
+            android:id="@+id/galeria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_elegir_de_la_galeria"
+            android:textAllCaps="false"
+            android:minHeight="54dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/sheet"
+            android:layout_marginBottom="14dp">
+            <EditText
+                android:importantForAutofill="no"
+                android:id="@+id/nombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/ui_nombre_de_la_prenda"
+                android:inputType="textCapWords"
+                android:minHeight="54dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_disponible_para"
+                android:textColor="@color/ink"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"
+                android:lineSpacingExtra="3dp"/>
+            <Spinner
+                android:id="@+id/propietario"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:contentDescription="@string/ui_disponible_para"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_categoria"
+                android:textColor="@color/ink"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"
+                android:lineSpacingExtra="3dp"/>
+            <Spinner
+                android:id="@+id/categoria"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:contentDescription="@string/ui_categoria"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_clima_ideal"
+                android:textColor="@color/ink"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"
+                android:lineSpacingExtra="3dp"/>
+            <Spinner
+                android:id="@+id/clima"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:contentDescription="@string/ui_clima_ideal"/>
+        </LinearLayout>
+        <Button
+            android:id="@+id/guardar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_guardar_prenda"
+            android:textAllCaps="false"
+            android:minHeight="54dp" />
+        <Button
+            android:id="@+id/eliminar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_eliminar_prenda"
+            android:textAllCaps="false"
+            android:minHeight="54dp" />
     </LinearLayout>
-    <Button android:id="@+id/guardar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Guardar prenda" android:textAllCaps="false" android:minHeight="54dp" />
-    <Button android:id="@+id/eliminar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Eliminar prenda" android:textAllCaps="false" android:minHeight="54dp" />
-    </LinearLayout>
-    </ScrollView>
+</ScrollView>

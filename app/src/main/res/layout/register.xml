@@ -1,17 +1,102 @@
-
-    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent" xmlns:android="http://schemas.android.com/apk/res/android" android:fillViewport="true" android:background="@color/paper">
-    <LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/gutter">
-    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AeolusFit" android:textColor="@color/ink" android:textSize="32sp" android:layout_marginBottom="8dp" android:fontFamily="serif" android:layout_marginTop="12dp"/>
-    <ImageView android:id="@+id/portada" android:layout_width="match_parent" android:layout_height="130dp" android:src="@drawable/tejidos" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
-    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Crea tu cuenta" android:textColor="@color/ink" android:textSize="26sp" android:layout_marginBottom="8dp" android:fontFamily="serif" android:layout_marginTop="12dp"/>
-    <LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/sheet" android:layout_marginBottom="14dp">
-    <EditText android:id="@+id/etNombreRegister" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Nombre" android:inputType="textCapWords" android:minHeight="54dp"/>
-    <EditText android:id="@+id/etEmailRegister" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Correo electrónico" android:inputType="textEmailAddress" android:minHeight="54dp"/>
-    <EditText android:id="@+id/etPasswordRegister" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Contraseña" android:inputType="textPassword" android:minHeight="54dp"/>
-    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Usa al menos 6 caracteres." android:textColor="@color/ink" android:textSize="14sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
-    <EditText android:id="@+id/etConfirmPasswordRegister" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Confirmar contraseña" android:inputType="textPassword" android:minHeight="54dp"/>
+<ScrollView
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fillViewport="true"
+    android:background="@color/paper">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/gutter">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_aeolusfit"
+            android:textColor="@color/ink"
+            android:textSize="32sp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="serif"
+            android:layout_marginTop="12dp"/>
+        <ImageView
+            android:id="@+id/portada"
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:src="@drawable/tejidos"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_crea_tu_cuenta"
+            android:textColor="@color/ink"
+            android:textSize="26sp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="serif"
+            android:layout_marginTop="12dp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/sheet"
+            android:layout_marginBottom="14dp">
+            <EditText
+                android:autofillHints="name"
+                android:id="@+id/etNombreRegister"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/ui_nombre"
+                android:inputType="textCapWords"
+                android:minHeight="54dp"/>
+            <EditText
+                android:autofillHints="emailAddress"
+                android:id="@+id/etEmailRegister"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/ui_correo_electronico"
+                android:inputType="textEmailAddress"
+                android:minHeight="54dp"/>
+            <EditText
+                android:autofillHints="newPassword"
+                android:id="@+id/etPasswordRegister"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/ui_contrasena"
+                android:inputType="textPassword"
+                android:minHeight="54dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_usa_al_menos_6_caracteres"
+                android:textColor="@color/ink"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp"
+                android:lineSpacingExtra="3dp"/>
+            <EditText
+                android:autofillHints="newPassword"
+                android:id="@+id/etConfirmPasswordRegister"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/ui_confirmar_contrasena"
+                android:inputType="textPassword"
+                android:minHeight="54dp"/>
+        </LinearLayout>
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_crear_cuenta"
+            android:textAllCaps="false"
+            android:minHeight="54dp" />
+        <Button
+            android:id="@+id/tvVolverLoginForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_ya_tengo_cuenta_iniciar_sesion"
+            android:textAllCaps="false"
+            android:minHeight="54dp"
+            style="@style/Widget.MaterialComponents.Button.TextButton"/>
     </LinearLayout>
-    <Button android:id="@+id/btnRegister" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Crear cuenta" android:textAllCaps="false" android:minHeight="54dp" />
-    <Button android:id="@+id/tvVolverLoginForm" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ya tengo cuenta · Iniciar sesión" android:textAllCaps="false" android:minHeight="54dp" style="@style/Widget.MaterialComponents.Button.TextButton"/>
-    </LinearLayout>
-    </ScrollView>
+</ScrollView>

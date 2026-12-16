@@ -30,7 +30,7 @@ public class ChatDialog extends DialogFragment {
             if(vm.perfil==null||!id.equals(vm.perfil.getId()))dismissAllowingStateLoss();
             else ui.tvTituloChatIA.setText("Para "+vm.perfil.getNombre());
         });
-        ui.tvSubtituloChatIA.setText("Pregunta por ropa, lluvia o temperatura");
+        ui.tvSubtituloChatIA.setText(BuildConfig.ASISTENTE_URL.isEmpty()?"Asistente local · Ropa y tiempo":"Asistente en línea · Ropa y tiempo");
         ui.btnCerrarChat.setOnClickListener(x->dismiss());
         List<MensajeChat> mensajes=new ArrayList<>();
         AdaptadorChat adapter=new AdaptadorChat(mensajes);
@@ -60,12 +60,19 @@ public class ChatDialog extends DialogFragment {
                     vm.fuente+(vm.temperatura==null?"":" · "+vm.temperatura+" °C · Ajuste "+vm.perfil.ajuste+" °C"):
                     q.contains("frio")?"Añade una capa ligera. Si sueles pasar frío, pulsa Frío en Hoy.":
                     q.contains("calor")?"Prueba tejidos transpirables. Puedes ajustar tu perfil con Calor en Hoy.":vm.consejo;
-            long ahora=System.currentTimeMillis();
-            WriteBatch batch=db.batch();
-            batch.set(chat.document(),mensaje(texto,true,ahora));
-            batch.set(chat.document(),mensaje(respuesta,false,ahora+1));
-            batch.commit().addOnFailureListener(e->{
-                if(getView()==v)Toast.makeText(requireContext(),"No se pudo guardar el mensaje",Toast.LENGTH_SHORT).show();
+            ui.btnEnviarMensajeChat.setEnabled(false);
+            ui.tvEstadoEscribiendo.setVisibility(View.VISIBLE);
+            AsistenteRepository.responder(texto,vm.consejo,vm.prevision,respuesta,resultado->{
+                if(getView()!=v||vm.perfil==null||!id.equals(vm.perfil.getId())||!uid.equals(FirebaseAuth.getInstance().getUid()))return;
+                ui.btnEnviarMensajeChat.setEnabled(true);
+                ui.tvEstadoEscribiendo.setVisibility(View.GONE);
+                long ahora=System.currentTimeMillis();
+                WriteBatch batch=db.batch();
+                batch.set(chat.document(),mensaje(texto,true,ahora));
+                batch.set(chat.document(),mensaje(resultado,false,ahora+1));
+                batch.commit().addOnFailureListener(e->{
+                    if(getView()==v)Toast.makeText(requireContext(),"No se pudo guardar el mensaje",Toast.LENGTH_SHORT).show();
+                });
             });
         });
     }

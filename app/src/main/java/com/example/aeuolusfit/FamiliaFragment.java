@@ -22,6 +22,6 @@ public class FamiliaFragment extends Fragment {
                 .putExtra("id",f.getId()).putExtra("nombre",f.getNombre()).putExtra("avatar",f.avatar)
                 .putExtra("ajuste",f.ajuste).putExtra("rotacion",f.rotacion).putExtra("aprendizaje",f.aprendizaje)));
         v.findViewById(R.id.btnAnadirFamiliar).setOnClickListener(x->startActivity(new Intent(requireContext(),EditarPerfilActivity.class)));
-        vm.cambios.observe(getViewLifecycleOwner(),t->a.notifyDataSetChanged());
+        vm.revisionPerfiles.observe(getViewLifecycleOwner(),t->a.notifyDataSetChanged());
     }
 }

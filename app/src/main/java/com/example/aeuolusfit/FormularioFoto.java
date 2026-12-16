@@ -10,6 +10,7 @@ abstract class FormularioFoto extends Formulario {
     protected ImageView foto;
     protected String imagen;
     protected boolean cambio,procesando;
+    static final java.util.concurrent.ExecutorService FOTOS=java.util.concurrent.Executors.newFixedThreadPool(2);
     private File archivo;
     private final androidx.activity.result.ActivityResultLauncher<android.net.Uri> camara=
             registerForActivityResult(new ActivityResultContracts.TakePicture(),ok->{
@@ -42,7 +43,7 @@ abstract class FormularioFoto extends Formulario {
     private void procesar(android.net.Uri uri){
                 if (uri==null) return;
                 procesando=true;
-                Municipios.IO.execute(() -> {
+                FOTOS.execute(() -> {
                     try {
                         BitmapFactory.Options opts=new BitmapFactory.Options();
                         opts.inJustDecodeBounds=true;

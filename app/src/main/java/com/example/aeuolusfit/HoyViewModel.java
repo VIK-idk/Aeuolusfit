@@ -10,7 +10,16 @@ import java.util.*;
 public class HoyViewModel extends AndroidViewModel {
     final List<Familiar> perfiles=new ArrayList<>();
     final List<Prenda> prendas=new ArrayList<>();
-    final MutableLiveData<Long> cambios=new MutableLiveData<>();
+    final MutableLiveData<DocumentSnapshot> modulo=new MutableLiveData<>();
+    final MutableLiveData<Long> cambios=new MutableLiveData<Long>(){
+        @Override protected void onActive(){if(uid!=null)reloj.run();}
+        @Override protected void onInactive(){main.removeCallbacks(reloj);}
+    };
+    final MutableLiveData<Integer> revisionPerfiles=new MutableLiveData<>();
+    final MutableLiveData<Integer> revisionPrendas=new MutableLiveData<>();
+    private int revision;
+    private String ultimoPerfil;
+    private boolean actualizarPerfiles,actualizarPrendas;
     final MutableLiveData<String> aviso=new MutableLiveData<>();
     final String uid=FirebaseAuth.getInstance().getUid();
     private final FirebaseFirestore db=FirebaseFirestore.getInstance();
@@ -35,6 +44,7 @@ public class HoyViewModel extends AndroidViewModel {
         if(uid==null)return;
         CollectionReference config=DatosInicialesFirestore.config(uid);
         escuchas.add(config.document("perfiles").addSnapshotListener((d,e)->{
+            actualizarPerfiles=true;
             perfiles.clear();
             if(d!=null)for(String id:DatosInicialesFirestore.ids(d)){
                 Familiar f=new Familiar();
@@ -57,6 +67,7 @@ public class HoyViewModel extends AndroidViewModel {
             actualizar();
         }));
         escuchas.add(db.collection("prendas").whereEqualTo("uidUsuario",uid).addSnapshotListener((s,e)->{
+            actualizarPrendas=true;
             prendas.clear();
             errorPrendas=e!=null;
             if(s!=null)for(QueryDocumentSnapshot d:s){
@@ -68,6 +79,7 @@ public class HoyViewModel extends AndroidViewModel {
         }));
         escuchas.add(db.collection("dispositivos_iot").document("M001").addSnapshotListener(MetadataChanges.INCLUDE,(d,e)->{
             if(d!=null&&d.getMetadata().isFromCache())return;
+            modulo.setValue(d);
             sensor=d==null?null:d.getDouble("temperatura");
             Long ms=d==null?null:d.getLong("climaMs");
             fecha=ms==null?0:ms;
@@ -89,13 +101,12 @@ public class HoyViewModel extends AndroidViewModel {
                 });
             });
         }));
-        reloj.run();
     }
 
     private void actualizar(){
         if(fin||!uid.equals(FirebaseAuth.getInstance().getUid()))return;
         long ahora=System.currentTimeMillis();
-        if(municipio!=null){
+        if(municipio!=null&&cambios.hasActiveObservers()){
             Municipios lugar=municipio;
             if(tiempo!=null&&!tiempo.hora.equals(AemetRepository.hora(lugar.codigo,ahora))){
                 tiempo=null; consulta=0;
@@ -128,6 +139,12 @@ public class HoyViewModel extends AndroidViewModel {
         consejo=perfil==null?"Crea un perfil para recibir recomendaciones.":temperatura==null?
                 "Necesitamos una lectura del sensor o una previsión de tu localidad.":
                 Motor.sugerir(temperatura+perfil.ajuste,tiempo!=null&&tiempo.lluvia>=40,visibles());
+        String actual=perfil==null?null:perfil.getId();
+        boolean cambio=!Objects.equals(actual,ultimoPerfil);
+        ultimoPerfil=actual;
+        if(cambio||actualizarPerfiles)revisionPerfiles.setValue(++revision);
+        if(cambio||actualizarPerfiles||actualizarPrendas)revisionPrendas.setValue(++revision);
+        actualizarPerfiles=actualizarPrendas=false;
         cambios.setValue(ahora);
     }
     List<Prenda> visibles(){

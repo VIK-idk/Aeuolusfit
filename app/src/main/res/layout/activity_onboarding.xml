@@ -1,22 +1,137 @@
-
-    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent" xmlns:android="http://schemas.android.com/apk/res/android" android:fillViewport="true" android:background="@color/paper">
-    <LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/gutter">
-    <TextView android:id="@+id/paso" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="15sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
-    <ImageView android:id="@+id/portada" android:layout_width="match_parent" android:layout_height="210dp" android:src="@drawable/perchas" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
-    <TextView android:id="@+id/titulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="32sp" android:layout_marginBottom="8dp" android:fontFamily="serif" android:layout_marginTop="12dp"/>
-    <TextView android:id="@+id/detalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="18sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
-    <LinearLayout android:id="@+id/datos" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/sheet" android:layout_marginBottom="14dp">
-    <EditText android:id="@+id/edad" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Edad" android:inputType="number" android:minHeight="54dp"/>
-    <AutoCompleteTextView android:id="@+id/ciudad" android:layout_width="match_parent" android:layout_height="56dp" android:inputType="textCapWords" android:hint="Municipio de España" android:completionThreshold="2"/>
-    <Button android:id="@+id/gps" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Usar mi ubicación" android:textAllCaps="false" android:minHeight="54dp" />
-    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Uso del armario" android:textColor="@color/ink" android:textSize="16sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
-    <Spinner android:id="@+id/uso" android:layout_width="match_parent" android:layout_height="52dp" android:contentDescription="Uso del armario"/>
-    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sensibilidad térmica" android:textColor="@color/ink" android:textSize="23sp" android:layout_marginBottom="8dp" android:fontFamily="serif" android:layout_marginTop="12dp"/>
-    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="−10°  Friolero    ·    Neutro    ·    Caluroso  +10°" android:textColor="@color/ink" android:textSize="14sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
-    <SeekBar android:id="@+id/grados" android:layout_width="match_parent" android:layout_height="52dp" android:max="20" android:progress="10" android:contentDescription="Ajuste térmico"/>
-    <TextView android:id="@+id/valor" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="16sp" android:layout_marginBottom="8dp" android:lineSpacingExtra="3dp"/>
+<ScrollView
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fillViewport="true"
+    android:background="@color/paper">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/gutter">
+        <TextView
+            android:id="@+id/paso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ink"
+            android:textSize="15sp"
+            android:layout_marginBottom="8dp"
+            android:lineSpacingExtra="3dp"/>
+        <ImageView
+            android:id="@+id/portada"
+            android:layout_width="match_parent"
+            android:layout_height="210dp"
+            android:src="@drawable/perchas"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no"/>
+        <TextView
+            android:id="@+id/titulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ink"
+            android:textSize="32sp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="serif"
+            android:layout_marginTop="12dp"/>
+        <TextView
+            android:id="@+id/detalle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ink"
+            android:textSize="18sp"
+            android:layout_marginBottom="8dp"
+            android:lineSpacingExtra="3dp"/>
+        <LinearLayout
+            android:id="@+id/datos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/sheet"
+            android:layout_marginBottom="14dp">
+            <EditText
+                android:importantForAutofill="no"
+                android:id="@+id/edad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/ui_edad"
+                android:inputType="number"
+                android:minHeight="54dp"/>
+            <AutoCompleteTextView
+                android:id="@+id/ciudad"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:inputType="textCapWords"
+                android:hint="@string/ui_municipio_de_espana"
+                android:completionThreshold="2"/>
+            <Button
+                android:id="@+id/gps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_usar_mi_ubicacion"
+                android:textAllCaps="false"
+                android:minHeight="54dp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_uso_del_armario"
+                android:textColor="@color/ink"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"
+                android:lineSpacingExtra="3dp"/>
+            <Spinner
+                android:id="@+id/uso"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:contentDescription="@string/ui_uso_del_armario"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_sensibilidad_termica"
+                android:textColor="@color/ink"
+                android:textSize="23sp"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="serif"
+                android:layout_marginTop="12dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_10_friolero_neutro_caluroso_10"
+                android:textColor="@color/ink"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp"
+                android:lineSpacingExtra="3dp"/>
+            <SeekBar
+                android:id="@+id/grados"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:max="20"
+                android:progress="10"
+                android:contentDescription="@string/ui_ajuste_termico"/>
+            <TextView
+                android:id="@+id/valor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ink"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"
+                android:lineSpacingExtra="3dp"/>
+        </LinearLayout>
+        <Button
+            android:id="@+id/seguir"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_continuar"
+            android:textAllCaps="false"
+            android:minHeight="54dp" />
+        <Button
+            android:id="@+id/atras"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_volver"
+            android:textAllCaps="false"
+            android:minHeight="54dp"
+            style="@style/Widget.MaterialComponents.Button.TextButton"/>
     </LinearLayout>
-    <Button android:id="@+id/seguir" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Continuar" android:textAllCaps="false" android:minHeight="54dp" />
-    <Button android:id="@+id/atras" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Volver" android:textAllCaps="false" android:minHeight="54dp" style="@style/Widget.MaterialComponents.Button.TextButton"/>
-    </LinearLayout>
-    </ScrollView>
+</ScrollView>

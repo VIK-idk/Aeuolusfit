@@ -253,6 +253,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_vigilar_puerta_durante_2_min"/>
+        <com.google.android.material.button.MaterialButton
+            style="@style/Alternativa"
+            android:id="@+id/guiaCamara"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/foto_hogar"
+            app:icon="@drawable/ic_camera"/>
         <!-- Botón inferior: + Conectar dispositivo -->
         <com.google.android.material.button.MaterialButton
             style="@style/Accion"

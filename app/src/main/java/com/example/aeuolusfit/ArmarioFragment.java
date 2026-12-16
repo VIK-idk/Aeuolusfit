@@ -123,6 +123,8 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
 
     @Override public void onViewCreated(@NonNull View view,Bundle estadoVista){
         HoyViewModel vm=new androidx.lifecycle.ViewModelProvider(requireActivity()).get(HoyViewModel.class);
+        view.findViewById(R.id.guiaCamara).setOnClickListener(v->
+                new GuiaFotoDialog().show(getChildFragmentManager(),"guiaFoto"));
         vm.modulo.observe(getViewLifecycleOwner(),doc->{
             sinAcceso=doc==null;
             if(doc==null){

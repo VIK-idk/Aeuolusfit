@@ -22,6 +22,41 @@
         android:textSize="15sp"
         android:lineSpacingExtra="3dp"
         android:textColor="@color/muted"/>
+    <LinearLayout
+        android:id="@+id/pistaCamara"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:visibility="gone"
+        android:orientation="horizontal">
+        <TextView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/tecla_c"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:text="@string/foto_c"
+            android:textColor="@color/onleaf"
+            android:textSize="21sp"
+            android:textStyle="bold"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="@string/foto_instruccion"
+            android:textSize="16sp"
+            android:lineSpacingExtra="2dp"
+            android:textColor="@color/ink"/>
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton
+        style="@style/Alternativa"
+        android:id="@+id/reintentarFoto"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/foto_reintento"/>
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/imagenHoy"
         android:layout_width="match_parent"

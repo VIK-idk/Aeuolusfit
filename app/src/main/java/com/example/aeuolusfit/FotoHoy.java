@@ -37,6 +37,7 @@ final class FotoHoy extends LiveData<FotoHoy.Estado> {
         perfil=id;
         if(hasActiveObservers())escuchar();
     }
+    void reintentar(){if(hasActiveObservers())escuchar();}
     @Override protected void onActive(){escuchar();}
     @Override protected void onInactive(){cerrar();}
     private void cerrar(){
@@ -49,7 +50,8 @@ final class FotoHoy extends LiveData<FotoHoy.Estado> {
     }
     private void escuchar(){
         cerrar();
-        if(perfil==null||uid==null||!uid.equals(FirebaseAuth.getInstance().getUid()))return;
+        if(perfil==null){setValue(new Estado(R.string.foto_falta_perfil));return;}
+        if(uid==null||!uid.equals(FirebaseAuth.getInstance().getUid()))return;
         DocumentReference actual=FirebaseFirestore.getInstance().collection("usuarios").document(uid)
                 .collection("familiares").document(perfil);
         ref=actual;
@@ -57,8 +59,12 @@ final class FotoHoy extends LiveData<FotoHoy.Estado> {
             if(ref!=actual||!uid.equals(FirebaseAuth.getInstance().getUid()))return;
             int n=++turno;
             main.removeCallbacksAndMessages(null);
-            if(d==null||d.getMetadata().isFromCache()){
-                setValue(new Estado(R.string.foto_error));return;
+            if(d==null){setValue(new Estado(R.string.foto_error));return;}
+            if(d.getMetadata().isFromCache()){
+                main.postDelayed(()->{
+                    if(turno==n)setValue(new Estado(R.string.foto_error));
+                },1800);
+                return;
             }
             Long fecha=d.getLong("fotoMs");
             String id=d.getString("fotoId");
@@ -99,6 +105,8 @@ final class FotoHoy extends LiveData<FotoHoy.Estado> {
         if(vista!=getValue()||actual==null||!uid.equals(FirebaseAuth.getInstance().getUid()))return;
         FirebaseFirestore.getInstance().runTransaction(tx->{
             DocumentSnapshot d=tx.get(actual);
+            DocumentReference config=DatosInicialesFirestore.config(uid).document("estado_actual");
+            if(!actual.getId().equals(tx.get(config).getString("perfilActivo")))throw new IllegalStateException();
             if(!vista.id.equals(d.getString("fotoId"))||!deHoy(vista.fecha,System.currentTimeMillis()))
                 throw new IllegalStateException();
             if(eliminar)tx.update(actual,borrar());

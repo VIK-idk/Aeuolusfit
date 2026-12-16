@@ -19,7 +19,7 @@ public class OnboardingActivity extends Formulario {
     private final String[] titulos={"Tu día, de un vistazo","Un armario para todos","A tu medida"};
     private final String[] textos={
         "Hoy combina el sensor de casa con la previsión de tu municipio. Si pasa más de una hora sin lecturas, verás la temperatura prevista por AEMET.",
-        "Añade prendas con la cámara o la galería. Elige un perfil o compártelas. En Hogar puedes vincular el prototipo y comprobar sus sensores.",
+        null,
         "Elige cómo sueles sentir la temperatura. En Hoy podrás afinar tu perfil con Frío, Cómodo o Calor."};
     @Override protected void onCreate(Bundle estado){
         super.onCreate(estado);
@@ -65,7 +65,7 @@ public class OnboardingActivity extends Formulario {
     private void mostrar(){
         ui.paso.setText("AEOLUSFIT     /     0"+(pagina+1)+"   DE   03");
         ui.titulo.setText(titulos[pagina]);
-        ui.detalle.setText(textos[pagina]);
+        ui.detalle.setText(pagina==1?getString(R.string.foto_onboarding):textos[pagina]);
         ui.portada.setImageResource(pagina==0?R.drawable.paisaje:pagina==1?R.drawable.conjunto:R.drawable.punto);
         ui.portada.setVisibility(pagina==2&&!repetir?View.GONE:View.VISIBLE);
         ui.datos.setVisibility(pagina==2&&!repetir?View.VISIBLE:View.GONE);

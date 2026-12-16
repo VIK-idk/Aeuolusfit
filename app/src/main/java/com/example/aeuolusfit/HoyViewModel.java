@@ -140,7 +140,7 @@ public class HoyViewModel extends AndroidViewModel {
                 "Necesitamos una lectura del sensor o una previsión de tu localidad.":
                 Motor.sugerir(temperatura+perfil.ajuste,tiempo!=null&&tiempo.lluvia>=40,visibles());
         String actual=perfil==null?null:perfil.getId();
-        fotoHoy.seleccionar(actual);
+        fotoHoy.seleccionar(Objects.equals(actual,activo)?actual:null);
         boolean cambio=!Objects.equals(actual,ultimoPerfil);
         ultimoPerfil=actual;
         if(cambio||actualizarPerfiles)revisionPerfiles.setValue(++revision);

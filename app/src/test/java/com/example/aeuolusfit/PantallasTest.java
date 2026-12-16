@@ -36,6 +36,19 @@ public class PantallasTest {
         a.finish();
     }
 
+    @Test public void guiaDeCaptura(){
+        Activity a=Robolectric.buildActivity(Activity.class).setup().get();
+        a.setTheme(R.style.Theme_Aeuolusfit);
+        View hoy=a.getLayoutInflater().inflate(R.layout.fragment_hoy,new FrameLayout(a),false);
+        assertNotNull(hoy.findViewById(R.id.pistaCamara));
+        assertEquals(View.GONE,hoy.findViewById(R.id.confirmarFoto).getVisibility());
+        assertTrue(a.getString(R.string.foto_instruccion).contains("pulsa C"));
+        assertTrue(a.getString(R.string.foto_cuenta).contains("3, 2, 1"));
+        assertTrue(a.getString(R.string.foto_cuenta).contains("pulsa A"));
+        assertTrue(a.getString(R.string.foto_manual).contains("BOOT"));
+        a.finish();
+    }
+
     private void comprobar(int ancho,int alto){
         Activity a=Robolectric.buildActivity(Activity.class).setup().get();
         a.setTheme(R.style.Theme_Aeuolusfit);
@@ -45,7 +58,7 @@ public class PantallasTest {
                 R.layout.activity_main,R.layout.fragment_hoy,R.layout.fragment_catalogo,
                 R.layout.fragment_familia,R.layout.fragment_armario,R.layout.cuenta,
                 R.layout.editar_perfil,R.layout.prenda,R.layout.dialog_chat_ia,
-                R.layout.activity_conectar_dispositivo,R.layout.dialog_acerca_de};
+                R.layout.activity_conectar_dispositivo,R.layout.dialog_acerca_de,R.layout.guia_foto};
         for(int recurso:pantallas){
             View v=LayoutInflater.from(a).inflate(recurso,new FrameLayout(a),false);
             int altoVista=recurso==R.layout.fragment_catalogo||recurso==R.layout.fragment_familia?

@@ -45,11 +45,7 @@ public class AdaptadorPerfilesChip extends RecyclerView.Adapter<AdaptadorPerfile
 
         public void bind(Familiar familiar, boolean seleccionado) {
             tvInicialChip.setText(familiar.getInicial());
-            try {
-                cardAvatar.setCardBackgroundColor(Color.parseColor(familiar.getColorHex()));
-            } catch (Exception e) {
-                cardAvatar.setCardBackgroundColor(Color.parseColor("#E8CEBF"));
-            }
+            cardAvatar.setCardBackgroundColor(itemView.getContext().getColor(R.color.chip));
 
             if (seleccionado) {
                 cardChip.setCardBackgroundColor(itemView.getContext().getColor(R.color.leaf));
@@ -60,7 +56,7 @@ public class AdaptadorPerfilesChip extends RecyclerView.Adapter<AdaptadorPerfile
             } else {
                 cardChip.setCardBackgroundColor(itemView.getContext().getColor(R.color.paper));
                 cardChip.setStrokeWidth(3);
-                cardChip.setStrokeColor(Color.parseColor("#D4D6CF"));
+                cardChip.setStrokeColor(itemView.getContext().getColor(R.color.outline));
                 tvNombreChip.setText(familiar.getNombre());
                 tvNombreChip.setTextColor(itemView.getContext().getColor(R.color.muted));
                 tvNombreChip.setTypeface(null, Typeface.NORMAL);

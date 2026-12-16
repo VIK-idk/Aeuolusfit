@@ -2,6 +2,7 @@
     android:id="@+id/scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:fillViewport="true"
     android:background="@color/paper">
@@ -10,14 +11,14 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="@dimen/gutter">
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Enlace"
             android:id="@+id/volver"
-            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_volver_2"
-            android:textAllCaps="false"
-            android:minHeight="54dp"
-            style="@style/Widget.MaterialComponents.Button.TextButton"/>
+            android:layout_width="wrap_content"
+            android:layout_gravity="start"
+            app:icon="@drawable/ic_volver"/>
         <TextView
             android:id="@+id/titulo"
             android:layout_width="match_parent"
@@ -34,13 +35,13 @@
             android:layout_height="112dp"
             android:src="@android:drawable/ic_menu_myplaces"
             android:contentDescription="@string/ui_foto_de_cuenta"/>
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Alternativa"
             android:id="@+id/galeria"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_elegir_foto"
-            android:textAllCaps="false"
-            android:minHeight="54dp" />
+            app:icon="@drawable/ic_galeria"/>
         <TextView
             android:id="@+id/correo"
             android:layout_width="match_parent"
@@ -87,21 +88,21 @@
                 android:inputType="textCapWords"
                 android:hint="@string/ui_municipio_de_espana"
                 android:completionThreshold="2"/>
-            <Button
-                android:id="@+id/gps"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/ui_usar_mi_ubicacion"
-                android:textAllCaps="false"
-                android:minHeight="54dp" />
+            <com.google.android.material.button.MaterialButton
+            style="@style/Alternativa"
+            android:id="@+id/gps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_usar_mi_ubicacion"
+            app:icon="@drawable/ic_gps"/>
         </LinearLayout>
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Accion"
             android:id="@+id/guardar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_guardar_cambios"
-            android:textAllCaps="false"
-            android:minHeight="54dp" />
+            app:icon="@drawable/ic_guardar"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -133,29 +134,26 @@
             android:layout_marginBottom="8dp"
             android:fontFamily="serif"
             android:layout_marginTop="12dp"/>
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Alternativa"
             android:id="@+id/verificar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_verificar_correo"
-            android:textAllCaps="false"
-            android:minHeight="54dp"
             android:visibility="gone"/>
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Alternativa"
             android:id="@+id/cambiar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_cambiar_correo_de_acceso"
-            android:textAllCaps="false"
-            android:minHeight="54dp"
             android:visibility="gone"/>
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Alternativa"
             android:id="@+id/clave"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_cambiar_contrasena"
-            android:textAllCaps="false"
-            android:minHeight="54dp"
             android:visibility="gone"/>
         <TextView
             android:id="@+id/proveedor"
@@ -213,13 +211,12 @@
                 android:layout_height="wrap_content"
                 android:minHeight="52dp"/>
         </LinearLayout>
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Alternativa"
             android:id="@+id/permisos"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/ui_permisos_de_notificacion"
-            android:textAllCaps="false"
-            android:minHeight="54dp" />
+            android:text="@string/ui_permisos_de_notificacion"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -229,26 +226,23 @@
             android:layout_marginBottom="8dp"
             android:fontFamily="serif"
             android:layout_marginTop="12dp"/>
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Alternativa"
             android:id="@+id/tutorial"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/ui_repetir_bienvenida"
-            android:textAllCaps="false"
-            android:minHeight="54dp" />
-        <Button
+            android:text="@string/ui_repetir_bienvenida"/>
+        <com.google.android.material.button.MaterialButton
+            style="@style/Enlace"
             android:id="@+id/acerca"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/ui_acerca_de_aeolusfit"
-            android:textAllCaps="false"
-            android:minHeight="54dp" />
-        <Button
+            android:text="@string/ui_acerca_de_aeolusfit"/>
+        <com.google.android.material.button.MaterialButton
+            style="@style/Riesgo"
             android:id="@+id/salir"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/ui_cerrar_sesion"
-            android:textAllCaps="false"
-            android:minHeight="54dp" />
+            android:text="@string/ui_cerrar_sesion"/>
     </LinearLayout>
 </ScrollView>

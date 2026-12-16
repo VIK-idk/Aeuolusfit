@@ -72,7 +72,7 @@
                     android:id="@+id/barraPaso1"
                     android:layout_width="match_parent"
                     android:layout_height="4dp"
-                    android:background="#E0DED7"/>
+                    android:background="@color/outline"/>
                 <TextView
                     android:id="@+id/tvLabelPaso1"
                     android:layout_width="wrap_content"
@@ -95,7 +95,7 @@
                     android:id="@+id/barraPaso2"
                     android:layout_width="match_parent"
                     android:layout_height="4dp"
-                    android:background="#E0DED7"/>
+                    android:background="@color/outline"/>
                 <TextView
                     android:id="@+id/tvLabelPaso2"
                     android:layout_width="wrap_content"
@@ -117,7 +117,7 @@
                     android:id="@+id/barraPaso3"
                     android:layout_width="match_parent"
                     android:layout_height="4dp"
-                    android:background="#E0DED7"/>
+                    android:background="@color/outline"/>
                 <TextView
                     android:id="@+id/tvLabelPaso3"
                     android:layout_width="wrap_content"
@@ -166,7 +166,7 @@
                 <ImageView android:importantForAccessibility="no"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:src="@drawable/armario"
+                    android:src="@drawable/coleccion"
                     android:scaleType="fitCenter"/>
 
                 <com.google.android.material.card.MaterialCardView
@@ -266,7 +266,7 @@
                 app:cardBackgroundColor="@color/paper"
                 app:cardCornerRadius="16dp"
                 app:strokeWidth="1dp"
-                app:strokeColor="#D4D6CF"
+                app:strokeColor="@color/outline"
                 app:cardElevation="0dp"
                 android:clickable="true"
                 android:focusable="true">
@@ -324,7 +324,7 @@
                 app:cardBackgroundColor="@color/paper"
                 app:cardCornerRadius="16dp"
                 app:strokeWidth="1dp"
-                app:strokeColor="#E0E0E0"
+                app:strokeColor="@color/outline"
                 app:cardElevation="0dp">
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -462,15 +462,13 @@
 
         <!-- Botón Principal: Continuar / Reintentar -->
         <com.google.android.material.button.MaterialButton
+            style="@style/Accion"
             android:id="@+id/btnContinuarWizard"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="28dp"
+            android:layout_height="wrap_content"
             android:text="@string/ui_continuar"
-            android:textAllCaps="false"
-            android:textSize="16sp"
-            app:cornerRadius="14dp"
-            app:backgroundTint="@color/leaf"/>
+            app:icon="@drawable/ic_siguiente"
+            app:iconGravity="textEnd"/>
 
         <!-- Enlace Secundario: Volver / Volver a Armario -->
         <TextView

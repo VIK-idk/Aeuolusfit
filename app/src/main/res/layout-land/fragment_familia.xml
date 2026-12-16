@@ -29,15 +29,12 @@
                 android:textSize="14sp"
                 android:textColor="@color/muted"/>
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnAnadirFamiliar"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="16dp"
-                android:text="@string/ui_crear_perfil"
-                android:textAllCaps="false"
-                android:textSize="16sp"
-                app:cornerRadius="14dp"
-                app:backgroundTint="@color/leaf"/>
+            style="@style/Accion"
+            android:id="@+id/btnAnadirFamiliar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_crear_perfil"
+            app:icon="@drawable/ic_mas"/>
         </LinearLayout>
     </ScrollView>
     <androidx.recyclerview.widget.RecyclerView

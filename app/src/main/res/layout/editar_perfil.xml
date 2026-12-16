@@ -2,6 +2,7 @@
     android:id="@+id/scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:fillViewport="true"
     android:background="@color/paper">
@@ -10,14 +11,14 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="@dimen/gutter">
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Enlace"
             android:id="@+id/volver"
-            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_volver_2"
-            android:textAllCaps="false"
-            android:minHeight="54dp"
-            style="@style/Widget.MaterialComponents.Button.TextButton"/>
+            android:layout_width="wrap_content"
+            android:layout_gravity="start"
+            app:icon="@drawable/ic_volver"/>
         <TextView
             android:id="@+id/titulo"
             android:layout_width="match_parent"
@@ -35,13 +36,12 @@
             android:padding="16dp"
             android:background="@drawable/sheet"
             android:layout_marginBottom="14dp">
-            <Button
-                android:id="@+id/avatar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/ui_cambiar_avatar"
-                android:textAllCaps="false"
-                android:minHeight="54dp" />
+            <com.google.android.material.button.MaterialButton
+            style="@style/Alternativa"
+            android:id="@+id/avatar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_cambiar_avatar"/>
             <EditText
                 android:importantForAutofill="no"
                 android:id="@+id/nombre"
@@ -95,19 +95,19 @@
             android:layout_height="wrap_content"
             android:text="@string/ui_aprender_con_mis_respuestas_en_hoy"
             android:minHeight="48dp"/>
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Accion"
             android:id="@+id/guardar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_guardar_perfil"
-            android:textAllCaps="false"
-            android:minHeight="54dp" />
-        <Button
+            app:icon="@drawable/ic_guardar"/>
+        <com.google.android.material.button.MaterialButton
+            style="@style/Riesgo"
             android:id="@+id/eliminar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_eliminar_perfil"
-            android:textAllCaps="false"
-            android:minHeight="54dp" />
+            app:icon="@drawable/ic_borrar"/>
     </LinearLayout>
 </ScrollView>

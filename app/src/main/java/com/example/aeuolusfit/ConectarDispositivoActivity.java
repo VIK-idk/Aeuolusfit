@@ -157,12 +157,12 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
             cardElegirArmario.setCardBackgroundColor(getColor(R.color.sheet));
             cardElegirArmario.setStrokeColor(getColor(R.color.leaf));
             cardElegirModulo.setCardBackgroundColor(getColor(R.color.paper));
-            cardElegirModulo.setStrokeColor(Color.parseColor("#D4D6CF"));
+            cardElegirModulo.setStrokeColor(getColor(R.color.outline));
         } else {
             cardElegirModulo.setCardBackgroundColor(getColor(R.color.sheet));
             cardElegirModulo.setStrokeColor(getColor(R.color.leaf));
             cardElegirArmario.setCardBackgroundColor(getColor(R.color.paper));
-            cardElegirArmario.setStrokeColor(Color.parseColor("#D4D6CF"));
+            cardElegirArmario.setStrokeColor(getColor(R.color.outline));
         }
     }
 
@@ -173,7 +173,7 @@ public class ConectarDispositivoActivity extends AppCompatActivity {
         tvNombreDispositivoElegido.setText(nombreDisp);
 
         int verde = getColor(R.color.leaf);
-        int gris = Color.parseColor("#E0DED7");
+        int gris = getColor(R.color.outline);
         barraPaso1.setBackgroundColor(paso >= 1 ? verde : gris);
         barraPaso2.setBackgroundColor(paso >= 2 ? verde : gris);
         barraPaso3.setBackgroundColor((paso == 3 || paso == 4) ? verde : gris);

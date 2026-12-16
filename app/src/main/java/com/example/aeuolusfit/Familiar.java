@@ -1,7 +1,7 @@
 package com.example.aeuolusfit;
 
 final class Familiar {
-    private String id,nombre,colorHex,sensacionTermica;
+    private String id,nombre,sensacionTermica;
     private boolean seleccionado;
     double ajuste;
     String avatar="";
@@ -11,8 +11,6 @@ final class Familiar {
     void setId(String id){this.id=id;}
     String getNombre(){return nombre;}
     void setNombre(String nombre){this.nombre=nombre;}
-    String getColorHex(){return colorHex;}
-    void setColorHex(String color){colorHex=color;}
     boolean isSeleccionado(){return seleccionado;}
     void setSeleccionado(boolean valor){seleccionado=valor;}
     String getSensacionTermica(){return sensacionTermica;}

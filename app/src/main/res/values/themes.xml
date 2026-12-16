@@ -1,4 +1,9 @@
-<resources><style name="Theme.Aeuolusfit" parent="Theme.MaterialComponents.DayNight.NoActionBar"><item name="colorPrimary">@color/leaf</item>
+<resources><style name="Theme.Aeuolusfit" parent="Theme.MaterialComponents.DayNight.NoActionBar"><item name="colorSurface">@color/sheet</item>
+<item name="colorOnSurface">@color/ink</item>
+<item name="android:colorBackground">@color/paper</item>
+<item name="android:navigationBarColor">@android:color/black</item>
+<item name="elevationOverlayEnabled">false</item>
+<item name="colorPrimary">@color/leaf</item>
 <item name="colorSecondary">@color/leaf</item>
 <item name="colorOnPrimary">@color/onleaf</item>
 <item name="android:windowBackground">@color/paper</item>

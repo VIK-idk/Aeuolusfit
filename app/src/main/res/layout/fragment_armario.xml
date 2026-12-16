@@ -67,7 +67,7 @@
             app:cardBackgroundColor="@color/paper"
             app:cardCornerRadius="24dp"
             app:strokeWidth="1dp"
-            app:strokeColor="#E0E0E0"
+            app:strokeColor="@color/outline"
             app:cardElevation="0dp">
 
             <LinearLayout
@@ -86,7 +86,7 @@
                     <ImageView android:importantForAccessibility="no"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:src="@drawable/armario"
+                        android:src="@drawable/coleccion"
                         android:scaleType="centerCrop"/>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -126,7 +126,7 @@
             app:cardBackgroundColor="@color/paper"
             app:cardCornerRadius="24dp"
             app:strokeWidth="1dp"
-            app:strokeColor="#E0E0E0"
+            app:strokeColor="@color/outline"
             app:cardElevation="0dp">
 
             <LinearLayout
@@ -238,31 +238,29 @@
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/abrirCatalogo" android:layout_width="match_parent"
-            android:layout_height="56dp" android:layout_marginTop="16dp"
-            android:text="@string/ui_mis_prendas" android:textAllCaps="false" app:cornerRadius="14dp"/>
+            style="@style/Alternativa"
+            android:id="@+id/abrirCatalogo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_mis_prendas"
+            app:icon="@drawable/ic_camiseta"/>
         <TextView android:id="@+id/entornoMovil" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="14dp"
             android:textSize="14sp" android:textColor="@color/leaf"/>
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/monitorPuerta" android:layout_width="match_parent"
-            android:layout_height="56dp" android:layout_marginTop="6dp"
-            android:text="@string/ui_vigilar_puerta_durante_2_min" android:textAllCaps="false" app:cornerRadius="14dp"/>
+            style="@style/Alternativa"
+            android:id="@+id/monitorPuerta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_vigilar_puerta_durante_2_min"/>
         <!-- Botón inferior: + Conectar dispositivo -->
         <com.google.android.material.button.MaterialButton
+            style="@style/Accion"
             android:id="@+id/btnIrConectarDispositivo"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="16dp"
+            android:layout_height="wrap_content"
             android:text="@string/ui_conectar_dispositivo"
-            android:textAllCaps="false"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:textColor="@color/leaf"
-            app:cornerRadius="14dp"
-            app:strokeWidth="1dp"
-            app:strokeColor="#D4D6CF"
-            app:backgroundTint="#FFFFFF"/>
+            app:icon="@drawable/ic_mas"/>
 
     </LinearLayout>
 </ScrollView>

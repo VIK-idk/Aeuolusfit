@@ -55,7 +55,6 @@ public class HoyViewModel extends AndroidViewModel {
                 f.aprendizaje=!Boolean.FALSE.equals(d.getBoolean(id+".aprendizaje"));
                 Double a=d.getDouble(id+".ajuste");
                 f.ajuste=a==null?0:a;
-                f.setColorHex("#E8CEBF");
                 f.setSensacionTermica(String.format(Locale.getDefault(),"Ajuste %+.0f °C",f.ajuste));
                 perfiles.add(f);
             }

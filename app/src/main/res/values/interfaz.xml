@@ -33,7 +33,7 @@
     <string name="ui_volver">Volver</string>
     <string name="ui_codigo">Código</string>
     <string name="ui_nuevo_correo">Nuevo correo</string>
-    <string name="ui_volver_2">‹   Volver</string>
+    <string name="ui_volver_2">Volver</string>
     <string name="ui_foto_de_cuenta">Foto de cuenta</string>
     <string name="ui_elegir_foto">Elegir foto</string>
     <string name="ui_nombre">Nombre</string>
@@ -57,7 +57,7 @@
     <string name="ui_un_armario_inteligente_que_te_ayuda_a_eleg">Un armario inteligente que te ayuda a elegir qué ponerte cada día</string>
     <string name="ui_nuestro_proposito">🌱  Nuestro propósito</string>
     <string name="ui_hacer_mas_facil_vestirte_cada_manana_conec">Hacer más fácil vestirte cada mañana. Conectar tu estilo con la tecnología para aprovechar lo que ya tienes y elegir con más confianza.</string>
-    <string name="ui_prediccion_horaria_de_aemet_municipios_y_c">Predicción horaria de AEMET. Municipios y coordenadas adaptados de https://municipedia.com/datos-abiertos/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Fotos de RDNE Stock project en Pexels.</string>
+    <string name="ui_prediccion_horaria_de_aemet_municipios_y_c">Predicción horaria de AEMET. Municipios y coordenadas adaptados de https://municipedia.com/datos-abiertos/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Fotografías de Pexels · 6347892, 5710046, 3927390, 10615070 y 27668362.</string>
     <string name="ui_asistente_aeolusfit">Asistente AeolusFit</string>
     <string name="ui_asistente_de_vestuario">Asistente de vestuario</string>
     <string name="ui_simbolo_4">✕</string>
@@ -83,15 +83,15 @@
     <string name="ui_temperatura">Temperatura</string>
     <string name="ui_simbolo_6" formatted="false">-- %</string>
     <string name="ui_humedad_relativa">Humedad relativa</string>
-    <string name="ui_mis_prendas">Mis prendas   →</string>
+    <string name="ui_mis_prendas">Mis prendas</string>
     <string name="ui_vigilar_puerta_durante_2_min">Vigilar puerta durante 2 min</string>
-    <string name="ui_conectar_dispositivo">+   Conectar dispositivo</string>
+    <string name="ui_conectar_dispositivo">Conectar dispositivo</string>
     <string name="ui_armario_2">Armario</string>
-    <string name="ui_anadir_prenda">+   Añadir prenda</string>
+    <string name="ui_anadir_prenda">Añadir prenda</string>
     <string name="ui_filtrar_por_categoria">Filtrar por categoría</string>
     <string name="ui_perfiles">Perfiles</string>
     <string name="ui_toca_un_perfil_para_ajustar_su_temperatura">Toca un perfil para ajustar su temperatura o cambiar la rotación.</string>
-    <string name="ui_crear_perfil">+ Crear perfil</string>
+    <string name="ui_crear_perfil">Crear perfil</string>
     <string name="ui_hoy">Hoy</string>
     <string name="ui_simbolo_7">—</string>
     <string name="ui_configurar_ubicacion">Configurar ubicación</string>
@@ -120,8 +120,8 @@
     <string name="ui_continuar_con_google">Continuar con Google</string>
     <string name="ui_crear_una_cuenta">Crear una cuenta</string>
     <string name="ui_prenda">Prenda</string>
-    <string name="ui_tomar_foto">Tomar foto</string>
-    <string name="ui_elegir_de_la_galeria">Elegir de la galería</string>
+    <string name="ui_tomar_foto">Cámara</string>
+    <string name="ui_elegir_de_la_galeria">Galería</string>
     <string name="ui_nombre_de_la_prenda">Nombre de la prenda</string>
     <string name="ui_disponible_para">Disponible para</string>
     <string name="ui_categoria">Categoría</string>
@@ -133,4 +133,7 @@
     <string name="ui_confirmar_contrasena">Confirmar contraseña</string>
     <string name="ui_crear_cuenta">Crear cuenta</string>
     <string name="ui_ya_tengo_cuenta_iniciar_sesion">Ya tengo cuenta · Iniciar sesión</string>
+    <string name="sin_foto">Sin foto</string>
+    <string name="foto_prenda">Foto de la prenda</string>
+    <string name="quitar_foto">Quitar foto</string>
 </resources>

@@ -2,6 +2,7 @@
     android:id="@+id/scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:fillViewport="true"
     android:background="@color/paper">
@@ -19,11 +20,13 @@
             android:layout_marginBottom="8dp"
             android:fontFamily="serif"
             android:layout_marginTop="12dp"/>
-        <ImageView
+        <com.google.android.material.imageview.ShapeableImageView
+            app:shapeAppearanceOverlay="@style/ImagenRedonda"
+            android:layout_marginBottom="8dp"
             android:id="@+id/portada"
             android:layout_width="match_parent"
             android:layout_height="130dp"
-            android:src="@drawable/tejidos"
+            android:src="@drawable/punto"
             android:scaleType="centerCrop"
             android:importantForAccessibility="no"/>
         <TextView
@@ -83,20 +86,19 @@
                 android:inputType="textPassword"
                 android:minHeight="54dp"/>
         </LinearLayout>
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Accion"
             android:id="@+id/btnRegister"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_crear_cuenta"
-            android:textAllCaps="false"
-            android:minHeight="54dp" />
-        <Button
+            app:icon="@drawable/ic_siguiente"
+            app:iconGravity="textEnd"/>
+        <com.google.android.material.button.MaterialButton
+            style="@style/Enlace"
             android:id="@+id/tvVolverLoginForm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/ui_ya_tengo_cuenta_iniciar_sesion"
-            android:textAllCaps="false"
-            android:minHeight="54dp"
-            style="@style/Widget.MaterialComponents.Button.TextButton"/>
+            android:text="@string/ui_ya_tengo_cuenta_iniciar_sesion"/>
     </LinearLayout>
 </ScrollView>

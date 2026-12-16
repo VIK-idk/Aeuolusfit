@@ -8,6 +8,11 @@ import com.google.firebase.firestore.*;
 import java.util.*;
 
 public class PrendaActivity extends FormularioFoto {
+    @Override protected void mostrarFoto(android.graphics.Bitmap bitmap){
+        super.mostrarFoto(bitmap);
+        findViewById(R.id.sinFoto).setVisibility(bitmap==null?android.view.View.VISIBLE:android.view.View.GONE);
+        findViewById(R.id.quitar).setVisibility(bitmap==null?android.view.View.GONE:android.view.View.VISIBLE);
+    }
     private void listo(){
         findViewById(R.id.camara).setEnabled(true);
         findViewById(R.id.galeria).setEnabled(true);
@@ -30,6 +35,10 @@ public class PrendaActivity extends FormularioFoto {
         DocumentReference ref=id==null ? prendas.document() : prendas.document(id);
         iniciar(R.layout.prenda,id==null ? "Nueva prenda" : "Editar prenda");
         foto=findViewById(R.id.foto);
+        findViewById(R.id.quitar).setOnClickListener(v->{
+            if(procesando)return;
+            imagen="";cambio=true;mostrarFoto(null);
+        });
         accion(R.id.galeria,v->elegir.launch("image/*"));
         accion(R.id.camara,v->tomar());
         EditText nombre=findViewById(R.id.nombre);

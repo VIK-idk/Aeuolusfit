@@ -66,7 +66,7 @@ public class OnboardingActivity extends Formulario {
         ui.paso.setText("AEOLUSFIT     /     0"+(pagina+1)+"   DE   03");
         ui.titulo.setText(titulos[pagina]);
         ui.detalle.setText(textos[pagina]);
-        ui.portada.setImageResource(pagina==1?R.drawable.tejidos:R.drawable.perchas);
+        ui.portada.setImageResource(pagina==0?R.drawable.paisaje:pagina==1?R.drawable.conjunto:R.drawable.punto);
         ui.portada.setVisibility(pagina==2&&!repetir?View.GONE:View.VISIBLE);
         ui.datos.setVisibility(pagina==2&&!repetir?View.VISIBLE:View.GONE);
         ui.atras.setVisibility(pagina==0?View.GONE:View.VISIBLE);

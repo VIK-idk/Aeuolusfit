@@ -66,7 +66,7 @@ abstract class FormularioFoto extends Formulario {
                         ByteArrayOutputStream bytes=new ByteArrayOutputStream();
                         mini.compress(Bitmap.CompressFormat.JPEG,82,bytes);
                         String encoded=Base64.encodeToString(bytes.toByteArray(),Base64.NO_WRAP);
-                        runOnUiThread(() -> { imagen=encoded; cambio=true; foto.setImageBitmap(mini); });
+                        runOnUiThread(() -> { imagen=encoded; cambio=true; mostrarFoto(mini); });
                     } catch(Exception e) { runOnUiThread(()->aviso("No se pudo leer la imagen")); }
                 finally {
                         if("file".equals(uri.getScheme())&&archivo!=null)archivo.delete();
@@ -76,11 +76,13 @@ abstract class FormularioFoto extends Formulario {
     }
 
 
+    protected void mostrarFoto(Bitmap bitmap){foto.setImageBitmap(bitmap);}
+
     protected void cargarMiniatura(String str) {
-        if (str==null || cambio) return;
+        if (str==null || str.isEmpty() || cambio) return;
         try {
             byte[] data=Base64.decode(str, Base64.DEFAULT);
-            foto.setImageBitmap(BitmapFactory.decodeByteArray(data,0,data.length));
+            mostrarFoto(BitmapFactory.decodeByteArray(data,0,data.length));
         } catch (IllegalArgumentException ex) { aviso("Imagen no disponible"); }
     }
 }

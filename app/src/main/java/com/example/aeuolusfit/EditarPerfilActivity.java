@@ -59,8 +59,7 @@ public class EditarPerfilActivity extends Formulario {
         if (!nuevo) accion(R.id.eliminar,v -> new AlertDialog.Builder(this)
                 .setTitle("¿Eliminar este perfil?")
                 .setMessage("Se retirará del M5Stack. Sus prendas quedarán en Sin perfil para que puedas reasignarlas.")
-                .setNegativeButton("Cancelar",null).setPositiveButton("Eliminar",(d,i)->aplicar(true)).show())
-                .setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xff934a40));
+                .setNegativeButton("Cancelar",null).setPositiveButton("Eliminar",(d,i)->aplicar(true)).show());
     }
 
     @Override protected void onSaveInstanceState(Bundle b){

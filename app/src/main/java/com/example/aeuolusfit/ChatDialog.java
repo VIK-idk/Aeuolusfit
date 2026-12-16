@@ -1,6 +1,5 @@
 package com.example.aeuolusfit;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.*;
 import android.widget.*;
@@ -12,9 +11,13 @@ import java.util.*;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.*;
 import java.text.SimpleDateFormat;
+import com.google.firebase.ai.type.GenerateContentResponse;
+import com.google.common.util.concurrent.*;
+import androidx.core.content.ContextCompat;
 
 public class ChatDialog extends DialogFragment {
     private ListenerRegistration registro;
+    private ListenableFuture<GenerateContentResponse> consulta;
     public ChatDialog(){super(R.layout.dialog_chat_ia);}
     @Override public void onStart(){
         super.onStart();
@@ -30,7 +33,7 @@ public class ChatDialog extends DialogFragment {
             if(vm.perfil==null||!id.equals(vm.perfil.getId()))dismissAllowingStateLoss();
             else ui.tvTituloChatIA.setText("Para "+vm.perfil.getNombre());
         });
-        ui.tvSubtituloChatIA.setText(BuildConfig.ASISTENTE_URL.isEmpty()?"Asistente local · Ropa y tiempo":"Asistente en línea · Ropa y tiempo");
+        ui.tvSubtituloChatIA.setText("Gemini · Ropa, tiempo y preguntas generales");
         ui.btnCerrarChat.setOnClickListener(x->dismiss());
         List<MensajeChat> mensajes=new ArrayList<>();
         AdaptadorChat adapter=new AdaptadorChat(mensajes);
@@ -38,8 +41,11 @@ public class ChatDialog extends DialogFragment {
         ui.rvMensajesChat.setAdapter(adapter);
         FirebaseFirestore db=FirebaseFirestore.getInstance();
         CollectionReference chat=db.collection("usuarios").document(uid).collection("familiares").document(id).collection("mensajesChat");
+        ui.btnEnviarMensajeChat.setEnabled(false);
         registro=chat.orderBy("timestamp").limitToLast(20).addSnapshotListener((s,e)->{
-            if(s==null||getView()!=v)return;
+            if(getView()!=v)return;
+            if(consulta == null) ui.btnEnviarMensajeChat.setEnabled(true);
+            if(s==null)return;
             mensajes.clear();
             SimpleDateFormat fmt=new SimpleDateFormat("HH:mm",Locale.getDefault());
             for(QueryDocumentSnapshot d:s){
@@ -54,26 +60,48 @@ public class ChatDialog extends DialogFragment {
             if(texto.isEmpty()||vm.perfil==null||!id.equals(vm.perfil.getId())||!uid.equals(FirebaseAuth.getInstance().getUid()))return;
             if(texto.length()>1500){ui.etMensajeChat.setError("Máximo 1500 caracteres");return;}
             ui.etMensajeChat.setText("");
-            String q=Municipios.normalizar(texto);
-            String respuesta=q.contains("lluv")||q.contains("paraguas")||q.contains("tiempo")?
-                    vm.ciudad+" · "+vm.prevision:q.contains("temperatura")||q.contains("grados")?
-                    vm.fuente+(vm.temperatura==null?"":" · "+vm.temperatura+" °C · Ajuste "+vm.perfil.ajuste+" °C"):
-                    q.contains("frio")?"Añade una capa ligera. Si sueles pasar frío, pulsa Frío en Hoy.":
-                    q.contains("calor")?"Prueba tejidos transpirables. Puedes ajustar tu perfil con Calor en Hoy.":vm.consejo;
             ui.btnEnviarMensajeChat.setEnabled(false);
+            ui.tvEstadoEscribiendo.setText("Gemini está respondiendo…");
             ui.tvEstadoEscribiendo.setVisibility(View.VISIBLE);
-            AsistenteRepository.responder(texto,vm.consejo,vm.prevision,respuesta,resultado->{
-                if(getView()!=v||vm.perfil==null||!id.equals(vm.perfil.getId())||!uid.equals(FirebaseAuth.getInstance().getUid()))return;
-                ui.btnEnviarMensajeChat.setEnabled(true);
-                ui.tvEstadoEscribiendo.setVisibility(View.GONE);
-                long ahora=System.currentTimeMillis();
-                WriteBatch batch=db.batch();
-                batch.set(chat.document(),mensaje(texto,true,ahora));
-                batch.set(chat.document(),mensaje(resultado,false,ahora+1));
-                batch.commit().addOnFailureListener(e->{
-                    if(getView()==v)Toast.makeText(requireContext(),"No se pudo guardar el mensaje",Toast.LENGTH_SHORT).show();
-                });
-            });
+            consulta = AsistenteRepository.responder(texto, vm.consejo, vm.prevision, mensajes);
+            Futures.addCallback(consulta, new FutureCallback<GenerateContentResponse>() {
+                @Override public void onSuccess(GenerateContentResponse respuesta) {
+                    if (!vigente()) return;
+                    String resultado = respuesta.getText();
+                    if (resultado == null || resultado.isBlank()) {
+                        mostrarError("Gemini no devolvió texto. Prueba a reformular la pregunta.");
+                        return;
+                    }
+                    ui.tvEstadoEscribiendo.setVisibility(View.GONE);
+                    long ahora=System.currentTimeMillis();
+                    WriteBatch batch = db.batch();
+                    batch.set(chat.document(), mensaje(texto, true, ahora));
+                    batch.set(chat.document(), mensaje(resultado.substring(0, Math.min(11000, resultado.length())), false, ahora + 1));
+                    batch.commit().addOnSuccessListener(ignorado -> {
+                        if (vigente()) ui.btnEnviarMensajeChat.setEnabled(true);
+                    }).addOnFailureListener(error -> {
+                        if (vigente()) mostrarError("No se pudo guardar la conversación.");
+                    });
+                }
+
+                @Override public void onFailure(Throwable error) {
+                    if (!vigente()) return;
+                    android.util.Log.w("AeolusGemini", error.getClass().getSimpleName());
+                    mostrarError("Gemini no está disponible. Comprueba la conexión o vuelve a intentarlo.");
+                }
+
+                private boolean vigente() {
+                    return getView() == v && vm.perfil != null && id.equals(vm.perfil.getId())
+                            && uid.equals(FirebaseAuth.getInstance().getUid());
+                }
+
+                private void mostrarError(String mensaje) {
+                    ui.btnEnviarMensajeChat.setEnabled(true);
+                    ui.tvEstadoEscribiendo.setText(mensaje);
+                    ui.tvEstadoEscribiendo.setVisibility(View.VISIBLE);
+                    if (ui.etMensajeChat.getText().length() == 0) ui.etMensajeChat.setText(texto);
+                }
+            }, ContextCompat.getMainExecutor(requireContext()));
         });
     }
     private Map<String,Object> mensaje(String texto,boolean usuario,long ms){
@@ -81,5 +109,9 @@ public class ChatDialog extends DialogFragment {
         d.put("texto",texto);d.put("esUsuario",usuario);d.put("timestamp",ms);
         return d;
     }
-    @Override public void onDestroyView(){if(registro!=null)registro.remove();super.onDestroyView();}
+    @Override public void onDestroyView() {
+        if (registro != null) registro.remove();
+        super.onDestroyView();
+        if (consulta != null) consulta.cancel(true);
+    }
 }

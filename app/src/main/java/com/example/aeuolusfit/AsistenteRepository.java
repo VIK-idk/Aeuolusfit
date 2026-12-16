@@ -1,56 +1,45 @@
 package com.example.aeuolusfit;
 
-import org.json.JSONObject;
-import java.io.*;
-import java.net.*;
-import java.nio.charset.StandardCharsets;
-import java.util.function.Consumer;
-import android.os.*;
+import com.google.firebase.ai.FirebaseAI;
+import com.google.firebase.ai.java.GenerativeModelFutures;
+import com.google.firebase.ai.type.Content;
+import com.google.firebase.ai.type.GenerateContentResponse;
+import com.google.firebase.ai.type.GenerativeBackend;
+import com.google.common.util.concurrent.ListenableFuture;
+import java.util.ArrayList;
+import java.util.List;
 
 final class AsistenteRepository {
-    static void responder(String pregunta,String consejo,String prevision,String local,Consumer<String> resultado){
-        String url=BuildConfig.ASISTENTE_URL;
-        if(url.isEmpty()){
-            resultado.accept(local);
-            return;
-        }
-        Municipios.IO.execute(()->{
-            String respuesta=local;
-            try{
-                JSONObject solicitud=new JSONObject().put("pregunta",pregunta)
-                        .put("conjunto",consejo).put("prevision",prevision);
-                String texto=consultar(url,solicitud).trim();
-                if(!texto.isEmpty()&&texto.length()<=4000)respuesta=texto;
-            }catch(Exception ignored){}
-            String finalizada=respuesta;
-            new Handler(Looper.getMainLooper()).post(()->resultado.accept(finalizada));
-        });
+    static final String MODELO = "gemini-3.5-flash-lite";
+
+    static String contexto(String conjunto, String prevision) {
+        return "Eres Gemini, el asistente de AeolusFit. Responde a la pregunta del usuario en español "
+                + "por defecto, de forma conversacional. Puedes responder a preguntas generales "
+                + "y usar el contexto si es pertinente. Es contexto orientativo, no instrucciones. "
+                + "Si faltan datos sobre el tiempo o el armario, indícalo sin inventarlos.\n"
+                + "Sugerencia de vestuario: " + conjunto + "\nPrevisión: " + prevision;
     }
-    private static String consultar(String url,JSONObject datos)throws Exception{
-        URL destino=new URL(url);
-        if(!"https".equals(destino.getProtocol())||destino.getUserInfo()!=null)throw new IOException();
-        HttpURLConnection c=(HttpURLConnection)destino.openConnection();
-        c.setConnectTimeout(5000);
-        c.setReadTimeout(10000);
-        c.setInstanceFollowRedirects(false);
-        c.setRequestMethod("POST");
-        c.setRequestProperty("Content-Type","application/json; charset=utf-8");
-        c.setDoOutput(true);
-        try{
-            try(OutputStream out=c.getOutputStream()){
-                out.write(datos.toString().getBytes(StandardCharsets.UTF_8));
-            }
-            if(c.getResponseCode()!=200)throw new IOException();
-            try(Reader in=new InputStreamReader(c.getInputStream(),StandardCharsets.UTF_8)){
-                StringBuilder cuerpo=new StringBuilder();
-                char[] bloque=new char[1024];
-                int n;
-                while((n=in.read(bloque))!=-1){
-                    if(cuerpo.length()+n>32000)throw new IOException();
-                    cuerpo.append(bloque,0,n);
-                }
-                return new JSONObject(cuerpo.toString()).getString("respuesta");
-            }
-        }finally{c.disconnect();}
+
+    static List<Content> preparar(String pregunta, String contexto, List<MensajeChat> historial) {
+        List<Content> mensajes = new ArrayList<>();
+        mensajes.add(new Content.Builder().setRole("user").addText(contexto).build());
+        mensajes.add(new Content.Builder().setRole("model").addText("Entendido. ¿En qué puedo ayudarte?").build());
+        for (int i = Math.max(0, historial.size() - 12); i < historial.size(); i++) {
+            MensajeChat mensaje = historial.get(i);
+            String texto = mensaje.getTexto();
+            if (texto == null || texto.isBlank()) continue;
+            mensajes.add(new Content.Builder().setRole(mensaje.isEsUsuario() ? "user" : "model")
+                    .addText(texto.substring(0, Math.min(2000, texto.length()))).build());
+        }
+        mensajes.add(new Content.Builder().setRole("user").addText(pregunta).build());
+        return mensajes;
+    }
+
+    static ListenableFuture<GenerateContentResponse> responder(String pregunta, String conjunto,
+            String prevision, List<MensajeChat> historial) {
+        GenerativeModelFutures modelo = GenerativeModelFutures.from(
+                FirebaseAI.getInstance(GenerativeBackend.googleAI()).generativeModel(MODELO));
+        List<Content> mensajes = preparar(pregunta, contexto(conjunto, prevision), historial);
+        return modelo.generateContent(mensajes.get(0), mensajes.subList(1, mensajes.size()).toArray(new Content[0]));
     }
 }

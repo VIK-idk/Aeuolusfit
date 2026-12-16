@@ -11,9 +11,6 @@ android {
         applicationId = "com.example.aeuolusfit"
         minSdk = 24
         targetSdk = 34
-        val asistente = providers.gradleProperty("aeolusAsistenteUrl").orElse("").get()
-        require(asistente.isEmpty() || asistente.matches(Regex("https://[a-zA-Z0-9._/-]+")))
-        buildConfigField("String", "ASISTENTE_URL", "\"$asistente\"")
         versionCode = 1
         versionName = "1.0"
 
@@ -33,7 +30,6 @@ android {
     testOptions { unitTests.isIncludeAndroidResources = true }
     buildFeatures {
         viewBinding = true
-        buildConfig = true
     }
 
     compileOptions {
@@ -56,7 +52,9 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
 
     // Firebase y Google Sign-In
-    implementation(platform("com.google.firebase:firebase-bom:33.9.0"))
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+    implementation("com.google.firebase:firebase-ai")
+    implementation("com.google.guava:guava:33.4.8-android")
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.android.gms:play-services-auth:21.3.0")

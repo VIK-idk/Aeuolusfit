@@ -1,0 +1,15 @@
+<resources>
+    <string name="foto_conjunto">Conjunto de hoy</string>
+    <string name="foto_titulo">Conjunto de hoy · %1$s</string>
+    <string name="foto_ampliar">Ampliar foto del conjunto de hoy</string>
+    <string name="foto_confirmar">Confirmar conjunto</string>
+    <string name="foto_borrar">Borrar foto</string>
+    <string name="foto_ayuda">Cómo hacer la foto</string>
+    <string name="foto_info">Selecciona el perfil en Hoy y espera a verlo en el M5Stack. Con permiso de la persona, encuadra solo la ropa y pulsa BOOT en la cámara.\n\nLa luz parpadea cinco segundos. Pulsa BOOT otra vez para cancelar. Una luz fija al terminar indica que se ha guardado. Cuatro destellos rápidos indican un error.\n\nLa nueva foto sustituye a la anterior. La Raspberry programa su borrado tras 24 horas. Solo la cuenta vinculada puede revisarla.</string>
+    <string name="foto_vacia">Todavía no hay foto de hoy. Pulsa BOOT en la cámara cuando estés listo.</string>
+    <string name="foto_error">No se puede consultar la foto. Comprueba la conexión.</string>
+    <string name="foto_pendiente">Pendiente de revisar · %1$s</string>
+    <string name="foto_ok">Conjunto confirmado · Foto de las %1$s</string>
+    <string name="foto_borrado">Se eliminará la foto y su confirmación. Las prendas del armario se conservarán.</string>
+    <string name="foto_validar">Confirma solo si has comprobado que es el conjunto que lleva %1$s.</string>
+</resources>

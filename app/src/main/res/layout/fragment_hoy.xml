@@ -87,6 +87,7 @@
             app:icon="@drawable/ic_gps"/>
         </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+        <include android:id="@+id/fotoHoy" layout="@layout/foto_hoy"/>
         <TextView
             android:id="@+id/titulo"
             android:layout_width="match_parent"

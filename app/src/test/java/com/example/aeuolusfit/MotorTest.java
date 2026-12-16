@@ -6,6 +6,15 @@ import java.util.*;
 import static org.junit.Assert.*;
 
 public class MotorTest {
+    @Test public void fotoSoloDeHoy(){
+        Calendar c=Calendar.getInstance();
+        c.set(2026,11,16,0,1,0);
+        long ahora=c.getTimeInMillis();
+        assertTrue(FotoHoy.deHoy(ahora-30000,ahora));
+        assertFalse(FotoHoy.deHoy(ahora-120000,ahora));
+        assertFalse(FotoHoy.deHoy(ahora+60000,ahora));
+        assertFalse(FotoHoy.deHoy(0,ahora));
+    }
     @Test public void limiteDeUnaHora(){
         long ahora=9_000_000;
         assertTrue(Motor.usarSensor(0.,ahora-3600000,ahora));

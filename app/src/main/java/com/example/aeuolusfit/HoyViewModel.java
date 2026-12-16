@@ -22,6 +22,7 @@ public class HoyViewModel extends AndroidViewModel {
     private boolean actualizarPerfiles,actualizarPrendas;
     final MutableLiveData<String> aviso=new MutableLiveData<>();
     final String uid=FirebaseAuth.getInstance().getUid();
+    final FotoHoy fotoHoy=new FotoHoy(uid);
     private final FirebaseFirestore db=FirebaseFirestore.getInstance();
     private final List<ListenerRegistration> escuchas=new ArrayList<>();
     private final Handler main=new Handler(Looper.getMainLooper());
@@ -139,6 +140,7 @@ public class HoyViewModel extends AndroidViewModel {
                 "Necesitamos una lectura del sensor o una previsión de tu localidad.":
                 Motor.sugerir(temperatura+perfil.ajuste,tiempo!=null&&tiempo.lluvia>=40,visibles());
         String actual=perfil==null?null:perfil.getId();
+        fotoHoy.seleccionar(actual);
         boolean cambio=!Objects.equals(actual,ultimoPerfil);
         ultimoPerfil=actual;
         if(cambio||actualizarPerfiles)revisionPerfiles.setValue(++revision);

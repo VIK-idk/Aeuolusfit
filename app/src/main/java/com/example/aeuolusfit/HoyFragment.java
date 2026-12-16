@@ -11,10 +11,17 @@ import com.example.aeuolusfit.databinding.*;
 import java.util.*;
 
 public class HoyFragment extends Fragment {
+    private PanelFoto panelFoto;
+    @Override public void onDestroyView(){
+        if(panelFoto!=null)panelFoto.cerrar();
+        panelFoto=null;
+        super.onDestroyView();
+    }
     public HoyFragment(){super(R.layout.fragment_hoy);}
     @Override public void onViewCreated(View v,Bundle saved){
         FragmentHoyBinding ui=FragmentHoyBinding.bind(v);
         HoyViewModel vm=new ViewModelProvider(requireActivity()).get(HoyViewModel.class);
+        panelFoto=new PanelFoto(this,ui.fotoHoy,vm);
         AdaptadorPerfilesChip chips=new AdaptadorPerfilesChip(vm.perfiles);
         ui.chips.setLayoutManager(new LinearLayoutManager(requireContext(),LinearLayoutManager.HORIZONTAL,false));
         ui.chips.setAdapter(chips);

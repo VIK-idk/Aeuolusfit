@@ -89,6 +89,7 @@ public class EditarPerfilActivity extends Formulario {
             List<String> ids = DatosInicialesFirestore.ids(doc);
             if (!nuevo && !ids.contains(id)) throw new IllegalStateException("Perfil eliminado");
             if (borrar) {
+                tx.set(config.getParent().collection("familiares").document(id),FotoHoy.borrar(),SetOptions.merge());
                 tx.update(ref,id,FieldValue.delete());
                 ids.remove(id);
             } else {

@@ -1,9 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/paper">
 <ScrollView
     android:id="@+id/scroll"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_height="0dp"
+    android:layout_weight="1"
     android:fillViewport="true"
     android:background="@color/paper">
     <LinearLayout
@@ -93,13 +98,6 @@
             android:text="@string/ui_usar_mi_ubicacion"
             app:icon="@drawable/ic_gps"/>
         </LinearLayout>
-        <com.google.android.material.button.MaterialButton
-            style="@style/Accion"
-            android:id="@+id/guardar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/ui_guardar_cambios"
-            app:icon="@drawable/ic_guardar"/>
         </LinearLayout>
         <com.google.android.material.button.MaterialButton style="@style/Alternativa" android:id="@+id/filaTema" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="@string/ui_apariencia" app:icon="@drawable/ic_siguiente" app:iconGravity="end"/>
         <LinearLayout android:id="@+id/seccionTema" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@drawable/sheet" android:visibility="gone">
@@ -117,7 +115,7 @@
             android:layout_height="52dp"
             android:contentDescription="@string/ui_tema"/>
         </LinearLayout>
-        <com.google.android.material.button.MaterialButton style="@style/Alternativa" android:id="@+id/filaAcceso" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="@string/ui_acceso" app:icon="@drawable/ic_siguiente" app:iconGravity="end"/>
+        <com.google.android.material.button.MaterialButton style="@style/Alternativa" android:id="@+id/filaAcceso" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="@string/ajustes_seguridad" app:icon="@drawable/ic_siguiente" app:iconGravity="end"/>
         <LinearLayout android:id="@+id/seccionAcceso" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@drawable/sheet" android:visibility="gone">
         <com.google.android.material.button.MaterialButton
             style="@style/Alternativa"
@@ -212,12 +210,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_acerca_de_aeolusfit"/>
+        </LinearLayout>
         <com.google.android.material.button.MaterialButton
             style="@style/Riesgo"
             android:id="@+id/salir"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_cerrar_sesion"/>
-        </LinearLayout>
     </LinearLayout>
 </ScrollView>
+    <LinearLayout android:id="@+id/barraGuardar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical"
+        android:background="@color/sheet" android:paddingStart="@dimen/gutter" android:paddingEnd="@dimen/gutter"
+        android:paddingTop="4dp" android:paddingBottom="4dp" android:visibility="gone">
+        <com.google.android.material.button.MaterialButton
+            style="@style/Accion"
+            android:id="@+id/guardar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_guardar_cambios"
+            app:icon="@drawable/ic_guardar"/>
+    </LinearLayout>
+</LinearLayout>

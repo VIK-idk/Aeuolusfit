@@ -33,7 +33,21 @@ public class ChatDialog extends DialogFragment {
             if(vm.perfil==null||!id.equals(vm.perfil.getId()))dismissAllowingStateLoss();
             else ui.tvTituloChatIA.setText("Para "+vm.perfil.getNombre());
         });
-        ui.tvSubtituloChatIA.setText("Gemini · Ropa, tiempo y preguntas generales");
+        ui.tvSubtituloChatIA.setText("Gemini · Ayuda con AeolusFit");
+        String guia;
+        try (java.io.InputStream archivo = getResources().openRawResource(R.raw.guia_asistente);
+             java.io.BufferedReader lector = new java.io.BufferedReader(
+                     new java.io.InputStreamReader(archivo, java.nio.charset.StandardCharsets.UTF_8))) {
+            StringBuilder contenido = new StringBuilder();
+            String linea;
+            while ((linea = lector.readLine()) != null) contenido.append(linea).append('\n');
+            guia = contenido.toString();
+        } catch (java.io.IOException error) {
+            ui.tvEstadoEscribiendo.setText("No se pudo cargar la guía de AeolusFit.");
+            ui.tvEstadoEscribiendo.setVisibility(View.VISIBLE);
+            ui.btnEnviarMensajeChat.setEnabled(false);
+            return;
+        }
         ui.btnCerrarChat.setOnClickListener(x->dismiss());
         List<MensajeChat> mensajes=new ArrayList<>();
         AdaptadorChat adapter=new AdaptadorChat(mensajes);
@@ -63,7 +77,7 @@ public class ChatDialog extends DialogFragment {
             ui.btnEnviarMensajeChat.setEnabled(false);
             ui.tvEstadoEscribiendo.setText("Gemini está respondiendo…");
             ui.tvEstadoEscribiendo.setVisibility(View.VISIBLE);
-            consulta = AsistenteRepository.responder(texto, vm.consejo, vm.prevision, mensajes);
+            consulta = AsistenteRepository.responder(texto, vm.consejo, vm.prevision, guia, mensajes);
             Futures.addCallback(consulta, new FutureCallback<GenerateContentResponse>() {
                 @Override public void onSuccess(GenerateContentResponse respuesta) {
                     if (!vigente()) return;

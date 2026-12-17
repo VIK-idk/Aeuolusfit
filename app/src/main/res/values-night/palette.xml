@@ -1,0 +1,13 @@
+<resources>
+    <color name="paper">#000000</color>
+    <color name="sheet">#151515</color>
+    <color name="ink">#FAFAFA</color>
+    <color name="leaf">#F4F1EB</color>
+    <color name="onleaf">#101010</color>
+    <color name="muted">#BDBDBD</color>
+    <color name="warning">#FFB188</color>
+    <color name="outline">#373737</color>
+    <color name="danger">#FFAAA6</color>
+    <color name="chip">#262626</color>
+    <bool name="lightBars">false</bool>
+</resources>

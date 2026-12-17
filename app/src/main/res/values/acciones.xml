@@ -1,0 +1,67 @@
+<resources>
+    <style name="Accion" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="backgroundTint">@color/leaf</item>
+        <item name="android:textColor">@color/onleaf</item>
+        <item name="iconTint">@color/onleaf</item>
+        <item name="iconSize">21dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">10dp</item>
+    </style>
+    <style name="Alternativa" parent="Accion">
+        <item name="backgroundTint">@color/paper</item>
+        <item name="strokeColor">@color/outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="iconTint">@color/ink</item>
+    </style>
+    <style name="Enlace" parent="Accion">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:textColor">@color/leaf</item>
+        <item name="iconTint">@color/leaf</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:layout_marginBottom">2dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+    <style name="Riesgo" parent="Enlace">
+        <item name="android:textColor">@color/danger</item>
+        <item name="iconTint">@color/danger</item>
+        <item name="android:layout_marginTop">16dp</item>
+    </style>
+    <style name="Voto" parent="Alternativa">
+        <item name="android:layout_marginStart">3dp</item>
+        <item name="android:layout_marginEnd">3dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:paddingStart">1dp</item>
+        <item name="android:paddingEnd">1dp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+    <style name="SobreFoto" parent="Accion">
+        <item name="backgroundTint">@android:color/white</item>
+        <item name="android:textColor">@android:color/black</item>
+        <item name="iconTint">@android:color/black</item>
+    </style>
+    <style name="ImagenRedonda" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
+</resources>

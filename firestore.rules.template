@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function own(uid) { return request.auth != null && request.auth.uid == uid; }
+    function validText(t, max) { return t is string && t.size() > 0 && t.size() <= max; }
+    function fields(keys) { return request.resource.data.keys().hasOnly(keys); }
+    function account(uid) {
+      let d = request.resource.data;
+      return own(uid)
+        && d.get('edad', 1) is int && d.get('edad', 1) >= 1 && d.get('edad', 1) <= 120
+        && d.get('fotoMiniatura', '') is string && d.get('fotoMiniatura', '').size() <= 180000
+        && d.get('onboardingCompletado', false) is bool
+        && d.get('historialMemoriaIA', []) is list;
+    }
+    match /usuarios/{uid} {
+      allow get: if own(uid);
+      allow create, update: if account(uid);
+      match /configuracion/{key} {
+        allow get: if own(uid) && key in ['perfiles','estado_actual','iot'];
+        allow create, update: if own(uid) && (
+          (key == 'perfiles'
+            && request.resource.data.get('versionPerfiles', 2) == 2)
+          || (key == 'estado_actual' && request.resource.data.perfilActivo is string
+            && request.resource.data.perfilActivo.size() <= 100)
+          || (key == 'iot' && fields(['armarioConectado','moduloConectado','codigoArmario','codigoModulo']))
+        );
+      }
+      match /moviles/{id} {
+        allow get, delete: if own(uid);
+        allow create, update: if own(uid) && validText(request.resource.data.token,4096)
+          && fields(['token','puerta','humedad','desconexion','reconexion','lluvia','conjunto']);
+      }
+      match /familiares/{perfil} {
+        allow get: if own(uid);
+        allow create, update: if own(uid) && request.resource.data.get('historialMemoriaIA', []) is list;
+        match /mensajesChat/{id} {
+          allow read: if own(uid);
+          allow create: if own(uid) && fields(['esUsuario','texto','timestamp'])
+            && validText(request.resource.data.texto,12000)
+            && request.resource.data.esUsuario is bool && request.resource.data.timestamp is int;
+        }
+      }
+    }
+    match /prendas/{id} {
+      allow read, delete: if own(resource.data.uidUsuario);
+      allow create: if garment();
+      allow update: if own(resource.data.uidUsuario) && garment();
+      function garment() {
+        return own(request.resource.data.uidUsuario)
+        && validText(request.resource.data.nombre,100)
+        && validText(request.resource.data.categoria,80)
+        && request.resource.data.get('fotoMiniatura','') is string
+        && request.resource.data.get('fotoMiniatura','').size() <= 180000;
+      }
+    }
+    match /dispositivos_iot/M001 {
+      allow get: if own('__M001_UID__');
+      // Firebase Admin escribe mediante IAM. Ningún cliente escribe telemetría.
+    }
+  }
+}

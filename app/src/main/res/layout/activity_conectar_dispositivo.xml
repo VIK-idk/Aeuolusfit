@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paper"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Cabecera: <- Armario y Logo AeolusFit -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:layout_toStartOf="@id/marcaWizard"
+                android:id="@+id/tvVolverArmarioTop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_armario"
+                android:textSize="15sp"
+                android:textColor="@color/muted"
+                android:padding="4dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <LinearLayout
+                android:id="@+id/marcaWizard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView android:importantForAccessibility="no"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/sello"
+                    app:tint="@color/leaf"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/ui_aeolusfit"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:textColor="@color/leaf"/>
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- Barra de progreso de 3 pasos -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+            <!-- Paso 1 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:orientation="vertical">
+                <View
+                    android:id="@+id/barraPaso1"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:background="@color/outline"/>
+                <TextView
+                    android:id="@+id/tvLabelPaso1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/ui_1_preparar_ndispositivo"
+                    android:textSize="12sp"
+                    android:textColor="@color/muted"/>
+            </LinearLayout>
+
+            <!-- Paso 2 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:orientation="vertical">
+                <View
+                    android:id="@+id/barraPaso2"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:background="@color/outline"/>
+                <TextView
+                    android:id="@+id/tvLabelPaso2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/ui_2_conectar"
+                    android:textSize="12sp"
+                    android:textColor="@color/muted"/>
+            </LinearLayout>
+
+            <!-- Paso 3 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:orientation="vertical">
+                <View
+                    android:id="@+id/barraPaso3"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:background="@color/outline"/>
+                <TextView
+                    android:id="@+id/tvLabelPaso3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/ui_3_comprobar_nconexion"
+                    android:textSize="12sp"
+                    android:textColor="@color/muted"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Título y Subtítulo del paso -->
+        <TextView
+            android:id="@+id/tvTituloWizard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/ui_conecta_tu_hogar"
+            android:fontFamily="serif"
+            android:textSize="32sp"
+            android:textColor="@color/ink"/>
+
+        <TextView
+            android:id="@+id/tvSubtituloWizard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/ui_un_pequeno_paso_para_cuidar_de_tu_dia_te_a"
+            android:textSize="15sp"
+            android:textColor="@color/muted"/>
+
+        <!-- Ilustración Central con Badge de Estado -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/sheet"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="16dp">
+
+                <ImageView android:importantForAccessibility="no"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/coleccion"
+                    android:scaleType="fitCenter"/>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardBadgeEstadoWizard"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentEnd="true"
+                    android:visibility="gone"
+                    app:cardCornerRadius="24dp"
+                    app:cardBackgroundColor="@color/paper"
+                    app:cardElevation="2dp">
+                    <TextView
+                        android:id="@+id/tvIconoBadgeWizard"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="@string/ui_simbolo"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/leaf"/>
+                </com.google.android.material.card.MaterialCardView>
+            </RelativeLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- SECCIÓN PASO 0: Selector "¿Qué quieres conectar?" -->
+        <LinearLayout
+            android:id="@+id/layoutSelectorDispositivo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_que_quieres_conectar"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="@color/ink"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Opción 1: Armario inteligente -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardElegirArmario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/sheet"
+                app:cardCornerRadius="16dp"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="@color/leaf"
+                app:cardElevation="0dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp">
+                    <LinearLayout
+                        android:layout_toStartOf="@id/rbArmario"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ui_armario_inteligente"
+                            android:textStyle="bold"
+                            android:textSize="16sp"
+                            android:textColor="@color/ink"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/ui_iluminacion_y_ajustes_del_armario"
+                            android:textSize="13sp"
+                            android:textColor="@color/muted"/>
+                    </LinearLayout>
+                    <RadioButton
+                        android:id="@+id/rbArmario"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:checked="true"
+                        android:clickable="false"/>
+                </RelativeLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Opción 2: Módulo exterior -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardElegirModulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/paper"
+                app:cardCornerRadius="16dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/outline"
+                app:cardElevation="0dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp">
+                    <LinearLayout
+                        android:layout_toStartOf="@id/rbModulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ui_modulo_exterior"
+                            android:textStyle="bold"
+                            android:textSize="16sp"
+                            android:textColor="@color/ink"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/ui_el_tiempo_desde_tu_hogar"
+                            android:textSize="13sp"
+                            android:textColor="@color/muted"/>
+                    </LinearLayout>
+                    <RadioButton
+                        android:id="@+id/rbModulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:checked="false"
+                        android:clickable="false"/>
+                </RelativeLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- SECCIÓN PASOS 1 A 5: Detalles e Instrucciones -->
+        <LinearLayout
+            android:id="@+id/layoutPasosDetalle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Tarjeta Resumen Dispositivo Elegido -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardResumenDispositivoWizard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/paper"
+                app:cardCornerRadius="16dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/outline"
+                app:cardElevation="0dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView
+                        android:id="@+id/tvNombreDispositivoElegido"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_armario_inteligente"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:textColor="@color/ink"/>
+                    <TextView
+                        android:id="@+id/tvSubestadoDispositivoElegido"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/ui_dispositivo_elegido"
+                        android:textSize="13sp"
+                        android:textColor="@color/muted"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Instrucción 1 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
+                android:gravity="top">
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    app:cardCornerRadius="10dp"
+                    app:cardBackgroundColor="@color/sheet"
+                    app:cardElevation="0dp">
+                    <TextView
+                        android:id="@+id/tvIconoInst1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="@string/ui_simbolo_2"
+                        android:textColor="@color/leaf"
+                        android:textStyle="bold"/>
+                </com.google.android.material.card.MaterialCardView>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/tvTituloInst1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_comprueba_que_esta_encendido"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:textColor="@color/ink"/>
+                    <TextView
+                        android:id="@+id/tvDescInst1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/ui_antes_de_continuar_asegurate_de_que_tu_arm"
+                        android:textSize="13sp"
+                        android:textColor="@color/muted"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Instrucción 2 (Opcional según el paso) -->
+            <LinearLayout
+                android:id="@+id/layoutInstruccion2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
+                android:gravity="top">
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    app:cardCornerRadius="10dp"
+                    app:cardBackgroundColor="@color/sheet"
+                    app:cardElevation="0dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="@string/ui_simbolo_3"
+                        android:textColor="@color/leaf"/>
+                </com.google.android.material.card.MaterialCardView>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_quedate_cerca"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:textColor="@color/ink"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/ui_acerca_el_movil_al_armario_y_sigue_los_pas"
+                        android:textSize="13sp"
+                        android:textColor="@color/muted"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Píldora Informativa Inferior -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardBannerInfoWizard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/sheet"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp">
+                <TextView
+                    android:id="@+id/tvBannerInfoWizard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="14dp"
+                    android:text="@string/ui_no_necesitas_hacerlo_deprisa_te_guiaremos_"
+                    android:textSize="13sp"
+                    android:textColor="@color/leaf"/>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Botón Principal: Continuar / Reintentar -->
+        <com.google.android.material.button.MaterialButton
+            style="@style/Accion"
+            android:id="@+id/btnContinuarWizard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_continuar"
+            app:icon="@drawable/ic_siguiente"
+            app:iconGravity="textEnd"/>
+
+        <!-- Enlace Secundario: Volver / Volver a Armario -->
+        <TextView
+            android:id="@+id/tvVolverInferiorWizard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:padding="8dp"
+            android:gravity="center"
+            android:text="@string/ui_volver_a_armario"
+            android:textSize="14sp"
+            android:textColor="@color/muted"
+            android:clickable="true"
+            android:focusable="true"/>
+
+    </LinearLayout>
+</ScrollView>

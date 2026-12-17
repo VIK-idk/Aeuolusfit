@@ -1,0 +1,45 @@
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp">
+    <ScrollView
+        android:layout_width="220dp"
+        android:layout_height="match_parent" >
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_perfiles"
+                android:fontFamily="serif"
+                android:textSize="32sp"
+                android:textColor="@color/ink"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:text="@string/ui_toca_un_perfil_para_ajustar_su_temperatura"
+                android:textSize="14sp"
+                android:textColor="@color/muted"/>
+            <com.google.android.material.button.MaterialButton
+            style="@style/Accion"
+            android:id="@+id/btnAnadirFamiliar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_crear_perfil"
+            app:icon="@drawable/ic_mas"/>
+        </LinearLayout>
+    </ScrollView>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvListaFamilia"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"/>
+</LinearLayout>

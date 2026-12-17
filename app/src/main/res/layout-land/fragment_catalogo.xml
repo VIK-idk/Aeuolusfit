@@ -1,0 +1,60 @@
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp">
+    <ScrollView
+        android:layout_width="220dp"
+        android:layout_height="match_parent" >
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_armario_2"
+                android:textColor="@color/ink"
+                android:textSize="30sp"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="serif"
+                android:layout_marginTop="12dp"/>
+            <TextView
+                android:id="@+id/perfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ink"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"
+                android:lineSpacingExtra="3dp"/>
+            <com.google.android.material.button.MaterialButton
+            style="@style/Accion"
+            android:id="@+id/crear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_anadir_prenda"
+            app:icon="@drawable/ic_mas"/>
+            <Spinner android:popupBackground="@drawable/sheet"
+                android:id="@+id/filtro"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:contentDescription="@string/ui_filtrar_por_categoria"/>
+            <TextView
+                android:id="@+id/resumen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ink"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp"
+                android:lineSpacingExtra="3dp"/>
+        </LinearLayout>
+    </ScrollView>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/lista"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"/>
+</LinearLayout>

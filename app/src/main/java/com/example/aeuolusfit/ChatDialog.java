@@ -21,6 +21,7 @@ public class ChatDialog extends DialogFragment {
     public ChatDialog(){super(R.layout.dialog_chat_ia);}
     @Override public void onStart(){
         super.onStart();
+        requireDialog().getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         requireDialog().getWindow().setLayout(-1,-1);
         requireDialog().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
     }
@@ -73,11 +74,16 @@ public class ChatDialog extends DialogFragment {
             String texto=ui.etMensajeChat.getText().toString().trim();
             if(texto.isEmpty()||vm.perfil==null||!id.equals(vm.perfil.getId())||!uid.equals(FirebaseAuth.getInstance().getUid()))return;
             if(texto.length()>1500){ui.etMensajeChat.setError("Máximo 1500 caracteres");return;}
+            List<MensajeChat> historial = new ArrayList<>(mensajes);
+            long enviado = System.currentTimeMillis();
+            chat.document().set(mensaje(texto, true, enviado)).addOnFailureListener(error -> {
+                if (getView() == v) Toast.makeText(requireContext(), "No se pudo guardar tu mensaje.", Toast.LENGTH_SHORT).show();
+            });
             ui.etMensajeChat.setText("");
             ui.btnEnviarMensajeChat.setEnabled(false);
             ui.tvEstadoEscribiendo.setText("Gemini está respondiendo…");
             ui.tvEstadoEscribiendo.setVisibility(View.VISIBLE);
-            consulta = AsistenteRepository.responder(texto, vm.consejo, vm.prevision, guia, mensajes);
+            consulta = AsistenteRepository.responder(texto, vm.consejo, vm.prevision, guia, vm.perfil, historial);
             Futures.addCallback(consulta, new FutureCallback<GenerateContentResponse>() {
                 @Override public void onSuccess(GenerateContentResponse respuesta) {
                     if (!vigente()) return;
@@ -87,11 +93,8 @@ public class ChatDialog extends DialogFragment {
                         return;
                     }
                     ui.tvEstadoEscribiendo.setVisibility(View.GONE);
-                    long ahora=System.currentTimeMillis();
-                    WriteBatch batch = db.batch();
-                    batch.set(chat.document(), mensaje(texto, true, ahora));
-                    batch.set(chat.document(), mensaje(resultado.substring(0, Math.min(11000, resultado.length())), false, ahora + 1));
-                    batch.commit().addOnSuccessListener(ignorado -> {
+                    long ahora = Math.max(enviado + 1, System.currentTimeMillis());
+                    chat.document().set(mensaje(resultado.substring(0, Math.min(11000, resultado.length())), false, ahora)).addOnSuccessListener(ignorado -> {
                         if (vigente()) ui.btnEnviarMensajeChat.setEnabled(true);
                     }).addOnFailureListener(error -> {
                         if (vigente()) mostrarError("No se pudo guardar la conversación.");
@@ -113,7 +116,6 @@ public class ChatDialog extends DialogFragment {
                     ui.btnEnviarMensajeChat.setEnabled(true);
                     ui.tvEstadoEscribiendo.setText(mensaje);
                     ui.tvEstadoEscribiendo.setVisibility(View.VISIBLE);
-                    if (ui.etMensajeChat.getText().length() == 0) ui.etMensajeChat.setText(texto);
                 }
             }, ContextCompat.getMainExecutor(requireContext()));
         });

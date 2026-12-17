@@ -91,7 +91,7 @@
                 android:textSize="16sp"
                 android:layout_marginBottom="8dp"
                 android:lineSpacingExtra="3dp"/>
-            <Spinner
+            <Spinner android:popupBackground="@drawable/sheet"
                 android:id="@+id/propietario"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
@@ -104,7 +104,7 @@
                 android:textSize="16sp"
                 android:layout_marginBottom="8dp"
                 android:lineSpacingExtra="3dp"/>
-            <Spinner
+            <Spinner android:popupBackground="@drawable/sheet"
                 android:id="@+id/categoria"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
@@ -117,7 +117,7 @@
                 android:textSize="16sp"
                 android:layout_marginBottom="8dp"
                 android:lineSpacingExtra="3dp"/>
-            <Spinner
+            <Spinner android:popupBackground="@drawable/sheet"
                 android:id="@+id/clima"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"

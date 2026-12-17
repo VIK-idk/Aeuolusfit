@@ -73,7 +73,7 @@ public class PrendaActivity extends FormularioFoto {
                 etiquetas.add(Objects.toString(doc.getString(key+".avatar"),"")+" "+doc.getString(key+".nombre"));
             }
             propietario.setTag(ids);
-            propietario.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,etiquetas));
+            propietario.setAdapter(new Opciones<>(this,etiquetas));
             propietario.setSelection(Math.max(0,ids.indexOf(b!=null&&b.containsKey("dueño")?b.getString("dueño"):getIntent().getStringExtra("perfil"))));
             if(id==null){listo();return;}
             ref.get().addOnSuccessListener(this,d->{
@@ -94,7 +94,7 @@ public class PrendaActivity extends FormularioFoto {
     }
     private Spinner opciones(int id,String... valores){
         Spinner s=findViewById(id);
-        s.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,new ArrayList<>(Arrays.asList(valores))));
+        s.setAdapter(new Opciones<>(this,new ArrayList<>(Arrays.asList(valores))));
         return s;
     }
     @SuppressWarnings("unchecked")

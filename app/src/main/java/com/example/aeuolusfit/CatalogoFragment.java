@@ -28,7 +28,7 @@ public class CatalogoFragment extends Fragment {
         ui.crear.setOnClickListener(x->startActivity(new Intent(requireContext(),PrendaActivity.class)
                 .putExtra("perfil",vm.perfil==null?"":vm.perfil.getId())));
         String[] opciones={"Todas las categorías","Sin perfil · Reasignar","Camiseta","Pantalón","Jersey","Chaqueta","Abrigo","Calzado","Accesorios","Otros"};
-        ui.filtro.setAdapter(new ArrayAdapter<>(requireContext(),android.R.layout.simple_spinner_dropdown_item,opciones));
+        ui.filtro.setAdapter(new Opciones<>(requireContext(),opciones));
         Runnable mostrar=()->{
             int pos=ui.filtro.getSelectedItemPosition();
             prendas.clear();

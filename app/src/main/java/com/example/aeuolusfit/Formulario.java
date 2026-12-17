@@ -31,7 +31,7 @@ abstract class Formulario extends androidx.appcompat.app.AppCompatActivity {
             runOnUiThread(()->{
                 if(isDestroyed())return;
                 municipios=lista;
-                ciudad.setAdapter(new ArrayAdapter<Municipios>(this,android.R.layout.simple_dropdown_item_1line,lista){
+                ciudad.setAdapter(new ArrayAdapter<Municipios>(this,R.layout.opcion_desplegable,lista){
                     @Override public Filter getFilter(){return filtro;}
                     final Filter filtro=new Filter(){
                         protected FilterResults performFiltering(CharSequence texto){

@@ -83,7 +83,7 @@
                 android:hint="@string/ui_edad"
                 android:inputType="number"
                 android:minHeight="54dp"/>
-            <AutoCompleteTextView
+            <AutoCompleteTextView android:popupBackground="@drawable/sheet"
                 android:id="@+id/ciudad"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
@@ -109,7 +109,7 @@
             android:textSize="16sp"
             android:layout_marginBottom="8dp"
             android:lineSpacingExtra="3dp"/>
-        <Spinner
+        <Spinner android:popupBackground="@drawable/sheet"
             android:id="@+id/modo"
             android:layout_width="match_parent"
             android:layout_height="52dp"

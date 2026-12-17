@@ -97,7 +97,7 @@ public class MiPerfilActivity extends FormularioFoto {
         for (EditText campo : campos) campo.addTextChangedListener(cambios);
         Spinner modo=findViewById(R.id.modo);
         SharedPreferences prefs=getSharedPreferences("aspecto",0);
-        modo.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"Sistema","Claro","Oscuro"}));
+        modo.setAdapter(new Opciones<>(this,new String[]{"Sistema","Claro","Oscuro"}));
         modo.setSelection(prefs.getInt("modo",0));
         modo.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
             public void onNothingSelected(AdapterView<?> v){}

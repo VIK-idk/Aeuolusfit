@@ -247,19 +247,6 @@
         <TextView android:id="@+id/entornoMovil" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="14dp"
             android:textSize="14sp" android:textColor="@color/leaf"/>
-        <com.google.android.material.button.MaterialButton
-            style="@style/Alternativa"
-            android:id="@+id/monitorPuerta"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/ui_vigilar_puerta_durante_2_min"/>
-        <com.google.android.material.button.MaterialButton
-            style="@style/Alternativa"
-            android:id="@+id/guiaCamara"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/foto_hogar"
-            app:icon="@drawable/ic_camera"/>
         <!-- Botón inferior: + Conectar dispositivo -->
         <com.google.android.material.button.MaterialButton
             style="@style/Accion"

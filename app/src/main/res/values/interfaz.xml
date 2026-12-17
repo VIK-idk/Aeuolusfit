@@ -66,7 +66,7 @@
     <string name="ui_simbolo_5">➤</string>
     <string name="ui_perfil">Perfil</string>
     <string name="ui_cambiar_avatar">Cambiar avatar</string>
-    <string name="ui_incluir_en_la_rotacion_del_m5stack">Incluir en la rotación del M5Stack</string>
+    <string name="ui_incluir_en_la_rotacion_del_m5stack">Incluir en la rotación de la pantalla</string>
     <string name="ui_aprender_con_mis_respuestas_en_hoy">Aprender con mis respuestas en Hoy</string>
     <string name="ui_guardar_perfil">Guardar perfil</string>
     <string name="ui_eliminar_perfil">Eliminar perfil</string>

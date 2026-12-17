@@ -41,7 +41,7 @@ public class AdaptadorFamiliaLista extends RecyclerView.Adapter<AdaptadorFamilia
         Familiar familiar = listaFamiliares.get(position);
         ((TextView)holder.itemView.findViewById(R.id.tvInicialFamiliarItem)).setText(familiar.getInicial());
         ((TextView)holder.itemView.findViewById(R.id.tvEdadFamiliarItem)).setText(
-                familiar.rotacion ? "En rotación · M5Stack" : "Fuera de rotación");
+                familiar.rotacion ? "En rotación · pantalla" : "Fuera de rotación");
         holder.tvNombre.setText(familiar.isSeleccionado()?familiar.getNombre()+"  ✓":familiar.getNombre());
         holder.tvSensacion.setText(familiar.getSensacionTermica());
 

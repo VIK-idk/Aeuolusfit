@@ -85,17 +85,6 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
         view.findViewById(R.id.abrirCatalogo).setOnClickListener(v->((androidx.viewpager2.widget.ViewPager2)requireActivity().findViewById(R.id.viewpager)).setCurrentItem(1));
         entorno=view.findViewById(R.id.entornoMovil);
         sensores=requireContext().getSystemService(SensorManager.class);
-        view.findViewById(R.id.monitorPuerta).setOnClickListener(v->{
-            if(sinAcceso || !Lectura.reciente(System.currentTimeMillis(),armario)){
-                android.widget.Toast.makeText(requireContext(),"Se necesita una lectura reciente de la puerta.",android.widget.Toast.LENGTH_LONG).show();
-                return;
-            }
-            if(!androidx.core.app.NotificationManagerCompat.from(requireContext()).areNotificationsEnabled()){
-                android.widget.Toast.makeText(requireContext(),"Activa las notificaciones desde Cuenta y ajustes.",android.widget.Toast.LENGTH_LONG).show();
-                return;
-            }
-            ContextCompat.startForegroundService(requireContext(),new Intent(requireContext(),MonitorArmario.class));
-        });
 
         return view;
     }
@@ -123,8 +112,6 @@ public class ArmarioFragment extends Fragment implements SensorEventListener {
 
     @Override public void onViewCreated(@NonNull View view,Bundle estadoVista){
         HoyViewModel vm=new androidx.lifecycle.ViewModelProvider(requireActivity()).get(HoyViewModel.class);
-        view.findViewById(R.id.guiaCamara).setOnClickListener(v->
-                new GuiaFotoDialog().show(getChildFragmentManager(),"guiaFoto"));
         vm.modulo.observe(getViewLifecycleOwner(),doc->{
             sinAcceso=doc==null;
             if(doc==null){

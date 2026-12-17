@@ -30,7 +30,7 @@ public class OnboardingActivity extends Formulario {
         repetir=getIntent().getBooleanExtra("repetir",false);
         if(estado!=null)pagina=estado.getInt("pagina");
         prepararCiudad();
-        ui.uso.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"Personal","Familiar"}));
+        ui.uso.setAdapter(new Opciones<>(this,new String[]{"Personal","Familiar"}));
         ui.grados.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
             public void onStartTrackingTouch(SeekBar s){}
             public void onStopTrackingTouch(SeekBar s){}

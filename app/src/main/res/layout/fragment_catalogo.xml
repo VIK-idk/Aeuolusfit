@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:text="@string/ui_anadir_prenda"
             app:icon="@drawable/ic_mas"/>
-    <Spinner
+    <Spinner android:popupBackground="@drawable/sheet"
         android:id="@+id/filtro"
         android:layout_width="match_parent"
         android:layout_height="48dp"

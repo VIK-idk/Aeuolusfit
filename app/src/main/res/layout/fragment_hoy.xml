@@ -36,13 +36,13 @@
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"
                 android:importantForAccessibility="no"
-                android:src="@drawable/paisaje"/>
+                android:src="@drawable/paisaje"
+                android:foreground="@drawable/velo"/>
             <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp"
-            android:background="@drawable/velo"
             android:layout_gravity="bottom">
             <TextView
                 android:id="@+id/ciudad"
